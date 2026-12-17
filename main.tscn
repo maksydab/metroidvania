@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://g7co1gwsufqb"]
+
+[ext_resource type="Script" uid="uid://co6mhc8uh5hvc" path="res://Scripts/game/random/switch_scene_on_load.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://di28qh1tmdx8l" path="res://Scenes/Menus/title_screen.tscn" id="2_0xm2m"]
+
+[node name="Main" type="Node2D" unique_id=1282460265]
+script = ExtResource("1_ig7tw")
+scene = ExtResource("2_0xm2m")

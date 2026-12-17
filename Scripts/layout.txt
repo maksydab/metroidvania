@@ -1,0 +1,8 @@
+This is scripts directory, stuff that is reused many times
+and is important we put into main.
+
+stuff that is misc, enemies, in game scripts and so on we put in misc
+
+stuff that is utilitarian for other code we put in utils
+
+for state machine direct logic not the states of player go to Utils

@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bkjgr5r5bkgdc"]
+
+[ext_resource type="Script" uid="uid://befhle01o4hti" path="res://Scripts/systems/UI/components/Selectable/Selectable.gd" id="1_prqyb"]
+[ext_resource type="Texture2D" uid="uid://dlbed7371j4wj" path="res://Graphics/misc/UI/components/selector/0.png" id="2_o6paf"]
+[ext_resource type="Texture2D" uid="uid://dcntpnb60d82g" path="res://Graphics/misc/UI/components/selector/3.png" id="2_sfs4y"]
+[ext_resource type="Texture2D" uid="uid://cejkhu82h7pk" path="res://Graphics/misc/UI/components/selector/1.png" id="3_mgk6d"]
+[ext_resource type="Texture2D" uid="uid://uimrf4myd4mk" path="res://Graphics/misc/UI/components/selector/2.png" id="4_rn8p3"]
+[ext_resource type="AudioStream" uid="uid://bf5tj3k88hgf5" path="res://assets/sounds/ui/hover_button-ilikejanuary.wav" id="6_mgk6d"]
+
+[node name="Selectable" type="Control" unique_id=478655083]
+custom_minimum_size = Vector2(11.53, 48)
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -5.7650146
+offset_right = 5.7650146
+offset_bottom = 48.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+script = ExtResource("1_prqyb")
+select_frames = Array[Texture2D]([ExtResource("2_o6paf"), ExtResource("3_mgk6d"), ExtResource("4_rn8p3"), ExtResource("2_sfs4y")])
+deselect_frames = Array[Texture2D]([ExtResource("2_sfs4y"), ExtResource("4_rn8p3"), ExtResource("3_mgk6d"), ExtResource("2_o6paf")])
+
+[node name="left" type="TextureRect" parent="." unique_id=472501622]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -32.234985
+offset_top = -13.0
+offset_right = -5.2349854
+offset_bottom = 14.0
+grow_vertical = 2
+texture = ExtResource("2_sfs4y")
+
+[node name="right" type="TextureRect" parent="." unique_id=1541236201]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 6.2349854
+offset_top = -14.0
+offset_right = 34.234985
+offset_bottom = 14.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("2_sfs4y")
+flip_h = true
+
+[node name="sfx" type="AudioStreamPlayer2D" parent="." unique_id=1882452563]
+stream = ExtResource("6_mgk6d")
