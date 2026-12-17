@@ -1,11 +1,13 @@
+class_name LevelSystem
 extends Node
 
+var player: CharacterBody2D
 
-# Called when the node enters the scene tree for the first time.
+var current_level: Node2D
+var to_door_id: int = 0
+
+const PLAYER = preload("res://Scripts/systems/Player/Player.tscn")
+
 func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	player = PLAYER.instantiate()
+	add_child(player)

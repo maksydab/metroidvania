@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://bllcto72dokta"]
+
+[ext_resource type="Script" uid="uid://drb4544idxev5" path="res://Scripts/systems/UI/components/save_choose/save_choose.gd" id="1_3wppj"]
+[ext_resource type="Texture2D" uid="uid://r37inxju1cb0" path="res://Graphics/misc/UI/components/corner/corner-acxle010.png" id="2_orsc2"]
+[ext_resource type="AudioStream" uid="uid://bf5tj3k88hgf5" path="res://assets/sounds/ui/hover_button-ilikejanuary.wav" id="3_4jb86"]
+[ext_resource type="Texture2D" uid="uid://ccpmtktm0hscd" path="res://Graphics/misc/UI/components/corner/corner-acxle000.png" id="3_h58am"]
+[ext_resource type="Texture2D" uid="uid://c816i3n1h1nsh" path="res://Graphics/misc/UI/components/corner/corner-acxle001.png" id="4_bpd2j"]
+[ext_resource type="Texture2D" uid="uid://cwj3v3hm0a1o0" path="res://Graphics/misc/UI/components/corner/corner-acxle002.png" id="5_f541b"]
+[ext_resource type="Texture2D" uid="uid://bg1ahsrtfl26f" path="res://Graphics/misc/UI/components/corner/corner-acxle003.png" id="6_5pjub"]
+[ext_resource type="Texture2D" uid="uid://l2g3qc1blhw4" path="res://Graphics/misc/UI/components/corner/corner-acxle004.png" id="7_b532a"]
+[ext_resource type="Texture2D" uid="uid://bimu4asw8jret" path="res://Graphics/misc/UI/components/corner/corner-acxle005.png" id="8_hjkyp"]
+[ext_resource type="Texture2D" uid="uid://ujy8m2jwx2gj" path="res://Graphics/misc/UI/components/corner/corner-acxle006.png" id="9_lrxj8"]
+[ext_resource type="Texture2D" uid="uid://dqs3ni3rhgqpt" path="res://Graphics/misc/UI/components/corner/corner-acxle007.png" id="10_pssup"]
+[ext_resource type="Texture2D" uid="uid://1ubqmt0vsr7m" path="res://Graphics/misc/UI/components/corner/corner-acxle008.png" id="11_gmrae"]
+[ext_resource type="Texture2D" uid="uid://cr8plpij0adi1" path="res://Graphics/misc/UI/components/corner/corner-acxle009.png" id="12_n0h8v"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_3wppj"]
+size = Vector2(256, 426)
+
+[node name="save_choose" type="Control" unique_id=1515235622]
+custom_minimum_size = Vector2(204.8, 340.8)
+layout_mode = 3
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -170.40001
+offset_right = 204.8
+offset_bottom = 170.39996
+grow_vertical = 2
+script = ExtResource("1_3wppj")
+select_frames = Array[Texture2D]([ExtResource("2_orsc2"), ExtResource("3_h58am"), ExtResource("4_bpd2j"), ExtResource("5_f541b"), ExtResource("6_5pjub"), ExtResource("7_b532a"), ExtResource("8_hjkyp"), ExtResource("9_lrxj8"), ExtResource("10_pssup"), ExtResource("11_gmrae"), ExtResource("12_n0h8v")])
+deselect_frames = Array[Texture2D]([ExtResource("12_n0h8v"), ExtResource("11_gmrae"), ExtResource("10_pssup"), ExtResource("9_lrxj8"), ExtResource("8_hjkyp"), ExtResource("7_b532a"), ExtResource("6_5pjub"), ExtResource("5_f541b"), ExtResource("4_bpd2j"), ExtResource("3_h58am"), ExtResource("2_orsc2")])
+metadata/_custom_type_script = "uid://befhle01o4hti"
+
+[node name="left" type="TextureRect" parent="." unique_id=1716544559]
+layout_mode = 1
+offset_left = -27.0
+offset_top = -31.0
+offset_right = 83.0
+offset_bottom = 66.0
+texture = ExtResource("2_orsc2")
+expand_mode = 1
+
+[node name="right" type="TextureRect" parent="." unique_id=257412274]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -101.0
+offset_top = -72.0
+offset_right = 31.0
+offset_bottom = 33.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("2_orsc2")
+expand_mode = 1
+flip_h = true
+flip_v = true
+
+[node name="sfx" type="AudioStreamPlayer2D" parent="." unique_id=2076330526]
+stream = ExtResource("3_4jb86")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2134058662]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("PlaceholderTexture2D_3wppj")
+expand_mode = 1

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bmwi1cku2n7s6" path="res://Graphics/misc/UI/special/title.png" id="1_tpqjk"]
 [ext_resource type="PackedScene" uid="uid://bkjgr5r5bkgdc" path="res://Scripts/systems/UI/components/Selectable/Selectable.tscn" id="2_ry43i"]
 [ext_resource type="PackedScene" uid="uid://datl15mq5h2yv" path="res://Scripts/systems/UI/components/button/button.tscn" id="3_o1bum"]
+[ext_resource type="PackedScene" uid="uid://bllcto72dokta" path="res://Scripts/systems/UI/components/save_choose/save_choose.tscn" id="5_uo7yt"]
 
 [node name="Title Screen" type="Control" unique_id=1027097092]
 layout_mode = 3
@@ -14,7 +15,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3w6n8")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=61768787]
+[node name="main" type="VBoxContainer" parent="." unique_id=61768787]
 propagate_maximum_size = false
 layout_mode = 1
 anchors_preset = 8
@@ -30,17 +31,17 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=899923874 groups=["Selectable"]]
+[node name="TextureRect" type="TextureRect" parent="main" unique_id=899923874 groups=["Selectable"]]
 custom_maximum_size = Vector2(-1, 512)
 layout_mode = 2
 texture = ExtResource("1_tpqjk")
 expand_mode = 5
 
-[node name="Selectable" parent="VBoxContainer" unique_id=478655083 instance=ExtResource("2_ry43i")]
+[node name="Selectable" parent="main" unique_id=478655083 instance=ExtResource("2_ry43i")]
 custom_minimum_size = Vector2(69.25, 48)
 layout_mode = 2
 
-[node name="Button" parent="VBoxContainer/Selectable" unique_id=1965329110 instance=ExtResource("3_o1bum")]
+[node name="Button" parent="main/Selectable" unique_id=1965329110 instance=ExtResource("3_o1bum")]
 layout_mode = 1
 anchors_preset = 8
 anchor_top = 0.5
@@ -52,12 +53,12 @@ offset_bottom = 16.5
 grow_vertical = 2
 text = "Play"
 
-[node name="Selectable2" parent="VBoxContainer" unique_id=1276203014 instance=ExtResource("2_ry43i")]
+[node name="Selectable2" parent="main" unique_id=1276203014 instance=ExtResource("2_ry43i")]
 custom_minimum_size = Vector2(100, 48)
 layout_mode = 2
 row = 1
 
-[node name="Button" parent="VBoxContainer/Selectable2" unique_id=745816339 instance=ExtResource("3_o1bum")]
+[node name="Button" parent="main/Selectable2" unique_id=745816339 instance=ExtResource("3_o1bum")]
 layout_mode = 1
 anchors_preset = 8
 anchor_top = 0.5
@@ -69,12 +70,12 @@ offset_bottom = 16.5
 grow_vertical = 2
 text = "Settings"
 
-[node name="Selectable3" parent="VBoxContainer" unique_id=1283750069 instance=ExtResource("2_ry43i")]
+[node name="Selectable3" parent="main" unique_id=1283750069 instance=ExtResource("2_ry43i")]
 custom_minimum_size = Vector2(70, 48)
 layout_mode = 2
 row = 2
 
-[node name="Button" parent="VBoxContainer/Selectable3" unique_id=1452839838 instance=ExtResource("3_o1bum")]
+[node name="Button" parent="main/Selectable3" unique_id=1452839838 instance=ExtResource("3_o1bum")]
 layout_mode = 1
 anchors_preset = 8
 anchor_top = 0.5
@@ -86,16 +87,36 @@ offset_bottom = 16.5
 grow_vertical = 2
 text = "Quit"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1115983378]
+[node name="choose_save" type="HBoxContainer" parent="." unique_id=1115983378]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 50.0
-offset_top = 41.0
-offset_right = -45.0
-offset_bottom = -36.0
+offset_left = 28.5
+offset_top = 131.0
+offset_right = -27.5
+offset_bottom = -143.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
 
-[connection signal="pressed" from="VBoxContainer/Selectable/Button" to="." method="_on_play_pressed"]
+[node name="save_choose" parent="choose_save" unique_id=1515235622 instance=ExtResource("5_uo7yt")]
+layout_mode = 2
+
+[node name="save_choose2" parent="choose_save" unique_id=1718283241 instance=ExtResource("5_uo7yt")]
+layout_mode = 2
+
+[node name="save_choose3" parent="choose_save" unique_id=572555277 instance=ExtResource("5_uo7yt")]
+layout_mode = 2
+
+[node name="save_choose4" parent="choose_save" unique_id=1846288455 instance=ExtResource("5_uo7yt")]
+layout_mode = 2
+
+[node name="settings" type="VBoxContainer" parent="." unique_id=107977560]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="pressed" from="main/Selectable/Button" to="." method="_on_play_pressed"]
