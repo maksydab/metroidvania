@@ -1,4 +1,3 @@
-
 @tool
 class_name Selectable
 extends Control
@@ -67,7 +66,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		if event.is_pressed():
 			mouse_active = false
-			input_timer = 0.0
 
 	if input_timer > 0.0:
 		return
@@ -78,7 +76,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	var old_row = p_row
 	var old_col = p_col
 
-	# Navigation
 	if Input.is_action_just_pressed("abs_down"):
 		p_row += 1
 
@@ -140,6 +137,9 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	if input_timer > 0.0:
+		input_timer = maxf(0.0, input_timer - delta)
+
 	var frames = select_frames if is_selected else deselect_frames
 	if frames.is_empty():
 		return
@@ -148,10 +148,8 @@ func _process(delta: float) -> void:
 		return
 
 	timer += delta
-
 	if timer >= frame_speed:
 		timer -= frame_speed
 		current_frame += 1
-
 		$left.texture = frames[current_frame]
 		$right.texture = frames[current_frame]

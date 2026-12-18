@@ -1,11 +1,21 @@
+
 extends Node
 
-var save = SaveSystem.new()
-# Called when the node enters the scene tree for the first time.
+var save: SaveSystem
+var level: LevelSystem
+var inputs: InputSystem
+var settings: Settings
+
 func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	settings = Settings.new()
+	settings.name = "Settings"
+	add_child(settings)
+	save = SaveSystem.new()
+	save.name = "SaveSystem"
+	add_child(save)
+	level = LevelSystem.new()
+	level.name = "LevelSystem"
+	add_child(level)
+	inputs = InputSystem.new()
+	inputs.name = "InputSystem"
+	add_child(inputs)

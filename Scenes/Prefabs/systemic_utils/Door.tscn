@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://c1irncbhjpuns"]
-
-[ext_resource type="Script" uid="uid://djrmgu4xgepej" path="res://Scripts/systems/Levels/Level_subsystems/doors.gd" id="1_l60ru"]
-
-[node name="Door" type="Area2D" unique_id=204680543]
-script = ExtResource("1_l60ru")

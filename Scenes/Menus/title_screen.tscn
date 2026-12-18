@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bkjgr5r5bkgdc" path="res://Scripts/systems/UI/components/Selectable/Selectable.tscn" id="2_ry43i"]
 [ext_resource type="PackedScene" uid="uid://datl15mq5h2yv" path="res://Scripts/systems/UI/components/button/button.tscn" id="3_o1bum"]
 [ext_resource type="PackedScene" uid="uid://bllcto72dokta" path="res://Scripts/systems/UI/components/save_choose/save_choose.tscn" id="5_uo7yt"]
+[ext_resource type="PackedScene" uid="uid://bjlefb8wc14fb" path="res://Scripts/systems/UI/components/Key_choice/key_choice.tscn" id="6_qrrr1"]
 
 [node name="Title Screen" type="Control" unique_id=1027097092]
 layout_mode = 3
@@ -58,7 +59,7 @@ custom_minimum_size = Vector2(100, 48)
 layout_mode = 2
 row = 1
 
-[node name="Button" parent="main/Selectable2" unique_id=745816339 instance=ExtResource("3_o1bum")]
+[node name="Settings" parent="main/Selectable2" unique_id=745816339 instance=ExtResource("3_o1bum")]
 layout_mode = 1
 anchors_preset = 8
 anchor_top = 0.5
@@ -115,8 +116,335 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="settings" type="VBoxContainer" parent="." unique_id=107977560]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 130.0
+offset_bottom = -159.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Selectable" parent="settings" unique_id=780218704 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(117.675, 48)
+layout_mode = 2
+
+[node name="Controller" parent="settings/Selectable" unique_id=202610393 instance=ExtResource("3_o1bum")]
+layout_mode = 1
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -102.0
+offset_top = -16.5
+offset_right = 102.0
+offset_bottom = 16.5
+grow_vertical = 2
+text = "Controller"
+
+[node name="Selectable2" parent="settings" unique_id=2104983165 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(112.365, 48)
+layout_mode = 2
+row = 1
+
+[node name="keyboard" parent="settings/Selectable2" unique_id=485749019 instance=ExtResource("3_o1bum")]
+layout_mode = 1
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -102.0
+offset_top = -16.5
+offset_right = 102.0
+offset_bottom = 16.5
+grow_vertical = 2
+text = "Keyboard"
+
+[node name="Selectable3" parent="settings" unique_id=2063439359 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(112.365, 48)
+layout_mode = 2
+row = 2
+
+[node name="Audio" parent="settings/Selectable3" unique_id=866384714 instance=ExtResource("3_o1bum")]
+layout_mode = 1
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -102.0
+offset_top = -16.5
+offset_right = 102.0
+offset_bottom = 16.5
+grow_vertical = 2
+text = "Audio"
+
+[node name="Controller_change" type="GridContainer" parent="." unique_id=1240446883]
+visible = false
+custom_minimum_size = Vector2(500, 450)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 367.0
+offset_top = 118.0
+offset_right = -345.0
+offset_bottom = -141.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 2
+
+[node name="Selectable" parent="Controller_change" unique_id=1759642229 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(215.39, 48)
+layout_mode = 2
+numcols = 2
+
+[node name="Key" parent="Controller_change/Selectable" unique_id=421876162 instance=ExtResource("6_qrrr1")]
+layout_mode = 1
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -16.5
+offset_right = 34.0
+offset_bottom = 16.5
+grow_vertical = 2
+device_type = "controller"
+display_name = "Up"
+
+[node name="Selectable2" parent="Controller_change" unique_id=132473570 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(215.39, 48)
+layout_mode = 2
+column = 1
+numcols = 2
+
+[node name="Key" parent="Controller_change/Selectable2" unique_id=1531781637 instance=ExtResource("6_qrrr1")]
+layout_mode = 1
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -16.5
+offset_right = 34.0
+offset_bottom = 16.5
+grow_vertical = 2
+action = "move_down"
+device_type = "controller"
+display_name = "Down"
+
+[node name="Selectable3" parent="Controller_change" unique_id=51456373 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(215.39, 48)
+layout_mode = 2
+row = 1
+numcols = 2
+
+[node name="Key" parent="Controller_change/Selectable3" unique_id=249538377 instance=ExtResource("6_qrrr1")]
+layout_mode = 1
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -16.5
+offset_right = 34.0
+offset_bottom = 16.5
+grow_vertical = 2
+action = "move_left"
+device_type = "controller"
+display_name = "Left"
+
+[node name="Selectable4" parent="Controller_change" unique_id=1147231232 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(215.39, 48)
+layout_mode = 2
+row = 1
+column = 1
+numcols = 2
+
+[node name="Key" parent="Controller_change/Selectable4" unique_id=1375815296 instance=ExtResource("6_qrrr1")]
+layout_mode = 1
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -16.5
+offset_right = 34.0
+offset_bottom = 16.5
+grow_vertical = 2
+action = "move_right"
+device_type = "controller"
+display_name = "Right"
+
+[node name="Selectable5" parent="Controller_change" unique_id=1688875982 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(215.39, 48)
+layout_mode = 2
+row = 2
+numcols = 2
+
+[node name="Key" parent="Controller_change/Selectable5" unique_id=2116488831 instance=ExtResource("6_qrrr1")]
+layout_mode = 1
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -16.5
+offset_right = 34.0
+offset_bottom = 16.5
+grow_vertical = 2
+action = "interact"
+device_type = "controller"
+display_name = "Int"
+
+[node name="Selectable6" parent="Controller_change" unique_id=1555335994 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(215.39, 48)
+layout_mode = 2
+row = 2
+column = 1
+numcols = 2
+
+[node name="Key" parent="Controller_change/Selectable6" unique_id=1847041345 instance=ExtResource("6_qrrr1")]
+layout_mode = 1
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -16.5
+offset_right = 34.0
+offset_bottom = 16.5
+grow_vertical = 2
+action = "jump"
+device_type = "controller"
+display_name = "Jump"
+
+[node name="keyboard_change" type="GridContainer" parent="." unique_id=1369394169]
+visible = false
+custom_minimum_size = Vector2(500, 450)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 367.0
+offset_top = 118.0
+offset_right = -345.0
+offset_bottom = -141.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 2
+
+[node name="Selectable" parent="keyboard_change" unique_id=1759271763 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(215.39, 48)
+layout_mode = 2
+numcols = 2
+
+[node name="Key" parent="keyboard_change/Selectable" unique_id=57311716 instance=ExtResource("6_qrrr1")]
+layout_mode = 1
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -16.5
+offset_right = 34.0
+offset_bottom = 16.5
+grow_vertical = 2
+display_name = "Up"
+
+[node name="Selectable2" parent="keyboard_change" unique_id=179839338 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(215.39, 48)
+layout_mode = 2
+column = 1
+numcols = 2
+
+[node name="Key" parent="keyboard_change/Selectable2" unique_id=1506162193 instance=ExtResource("6_qrrr1")]
+layout_mode = 1
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -16.5
+offset_right = 34.0
+offset_bottom = 16.5
+grow_vertical = 2
+action = "move_down"
+display_name = "Down"
+
+[node name="Selectable3" parent="keyboard_change" unique_id=1721937656 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(215.39, 48)
+layout_mode = 2
+row = 1
+numcols = 2
+
+[node name="Key" parent="keyboard_change/Selectable3" unique_id=1755958656 instance=ExtResource("6_qrrr1")]
+layout_mode = 1
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -16.5
+offset_right = 34.0
+offset_bottom = 16.5
+grow_vertical = 2
+action = "move_left"
+display_name = "Left"
+
+[node name="Selectable4" parent="keyboard_change" unique_id=1974846903 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(215.39, 48)
+layout_mode = 2
+row = 1
+column = 1
+numcols = 2
+
+[node name="Key" parent="keyboard_change/Selectable4" unique_id=14969627 instance=ExtResource("6_qrrr1")]
+layout_mode = 1
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -16.5
+offset_right = 34.0
+offset_bottom = 16.5
+grow_vertical = 2
+action = "move_right"
+display_name = "Right"
+
+[node name="Selectable5" parent="keyboard_change" unique_id=482522284 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(215.39, 48)
+layout_mode = 2
+row = 2
+numcols = 2
+
+[node name="Key" parent="keyboard_change/Selectable5" unique_id=1447870197 instance=ExtResource("6_qrrr1")]
+layout_mode = 1
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -16.5
+offset_right = 34.0
+offset_bottom = 16.5
+grow_vertical = 2
+action = "interact"
+display_name = "Int"
+
+[node name="Selectable6" parent="keyboard_change" unique_id=1066123596 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(215.39, 48)
+layout_mode = 2
+row = 2
+column = 1
+numcols = 2
+
+[node name="Key" parent="keyboard_change/Selectable6" unique_id=923082179 instance=ExtResource("6_qrrr1")]
+layout_mode = 1
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -16.5
+offset_right = 34.0
+offset_bottom = 16.5
+grow_vertical = 2
+action = "jump"
+display_name = "Jump"
 
 [connection signal="pressed" from="main/Selectable/Button" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="main/Selectable2/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="settings/Selectable/Controller" to="." method="_on_controller_pressed"]
+[connection signal="pressed" from="settings/Selectable2/keyboard" to="." method="_on_keyboard_pressed"]

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c1irncbhjpuns"]
+
+[ext_resource type="Script" uid="uid://djrmgu4xgepej" path="res://Scripts/systems/Levels/Level_subsystems/Door.gd" id="1_lwqmr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lwqmr"]
+
+[node name="Door" type="Area2D" unique_id=204680543]
+script = ExtResource("1_lwqmr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=678066905]
+position = Vector2(-27, 0)
+shape = SubResource("RectangleShape2D_lwqmr")

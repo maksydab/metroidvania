@@ -34,3 +34,5 @@ This is a metroidvania
 In `Scripts` we keep all our `.gd` files, we divide that directory into 
 - `systems` - where we keep most our reusable systems + UI components in `systems/UI/components/`
 - `game` - where we keep most our non reused / in game minor stuff
+## More info
+go to `docs` for more info

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://rqpheftd4hod"]
+
+[ext_resource type="Theme" uid="uid://h46qe4f5emwh" path="res://assets/misc/theme.tres" id="2_6r2yl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iluwd"]
+size = Vector2(92, 49)
+
+[node name="Bench" type="Area2D" unique_id=2062521872]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2110711177]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_iluwd")
+
+[node name="Label" type="Label" parent="." unique_id=689134999]
+offset_left = -20.0
+offset_top = -86.0
+offset_right = 20.0
+offset_bottom = -39.0
+theme = ExtResource("2_6r2yl")
+text = "Rest
+"
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
