@@ -19,6 +19,7 @@ const DEFAULT_SETTINGS := {
 				"move_down": KEY_S,
 				"move_left": KEY_A,
 				"move_right": KEY_D,
+				"jump": KEY_SPACE,
 				"interact": KEY_E,
 				"confirm": KEY_ENTER,
 				"escape": KEY_ESCAPE
@@ -30,6 +31,7 @@ const DEFAULT_SETTINGS := {
 				"move_down": JOY_BUTTON_DPAD_DOWN,
 				"move_left": JOY_BUTTON_DPAD_LEFT,
 				"move_right": JOY_BUTTON_DPAD_RIGHT,
+				"jump": JOY_BUTTON_X,
 				"interact": JOY_BUTTON_X,
 				"confirm": JOY_BUTTON_A,
 				"escape": JOY_BUTTON_START

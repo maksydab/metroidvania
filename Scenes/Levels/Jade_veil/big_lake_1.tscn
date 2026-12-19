@@ -1,3 +1,37 @@
 [gd_scene format=3 uid="uid://b1lhxib3rnss7"]
 
+[ext_resource type="Texture2D" uid="uid://d0ny5uw26ubxf" path="res://icon.svg" id="1_of50j"]
+[ext_resource type="PackedScene" uid="uid://c1irncbhjpuns" path="res://Scripts/systems/Levels/Level_subsystems/Door.tscn" id="2_rinbk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rinbk"]
+size = Vector2(128, 128)
+
+[sub_resource type="Gradient" id="Gradient_wbvcy"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_of50j"]
+gradient = SubResource("Gradient_wbvcy")
+
 [node name="JadeVeil_1_BigLake" type="Node2D" unique_id=503557919]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=810053654]
+position = Vector2(623, 1299)
+scale = Vector2(21.618107, 1.6979617)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=58268317]
+shape = SubResource("RectangleShape2D_rinbk")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=2085958892]
+modulate = Color(0, 0, 0, 1)
+texture = ExtResource("1_of50j")
+
+[node name="Doors" type="Node2D" parent="." unique_id=322738145]
+
+[node name="Door" parent="Doors" unique_id=204680543 instance=ExtResource("2_rinbk")]
+position = Vector2(-679, 1108)
+scale = Vector2(1.9060689, -11.911624)
+
+[node name="Sprite2D" type="Sprite2D" parent="Doors/Door" unique_id=51172595]
+position = Vector2(-15.2145605, 0.3358074)
+scale = Vector2(1, 0.3121951)
+texture = SubResource("GradientTexture2D_of50j")

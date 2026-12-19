@@ -7,6 +7,19 @@
 [ext_resource type="PackedScene" uid="uid://bllcto72dokta" path="res://Scripts/systems/UI/components/save_choose/save_choose.tscn" id="5_uo7yt"]
 [ext_resource type="PackedScene" uid="uid://bjlefb8wc14fb" path="res://Scripts/systems/UI/components/Key_choice/key_choice.tscn" id="6_qrrr1"]
 
+[sub_resource type="Gradient" id="Gradient_qrrr1"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qrrr1"]
+gradient = SubResource("Gradient_qrrr1")
+fill = 1
+fill_from = Vector2(0.51282054, 0.4957265)
+fill_to = Vector2(0.8119658, 0.16239317)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qrrr1"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 98, 0)
+
 [node name="Title Screen" type="Control" unique_id=1027097092]
 layout_mode = 3
 anchors_preset = 15
@@ -15,6 +28,45 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3w6n8")
+
+[node name="visuals" type="Control" parent="." unique_id=1709253923]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="visuals" unique_id=596160846]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.27142745, 0.116193764, 0.36115262, 1)
+
+[node name="Sprite2D" type="TextureRect" parent="visuals" unique_id=2895110]
+modulate = Color(0.4756745, 0.23674154, 0.61856496, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -314.0
+offset_top = -41.0
+offset_right = -1426.497
+offset_bottom = -671.3672
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(20.662111, 19.128908)
+texture = SubResource("GradientTexture2D_qrrr1")
+expand_mode = 1
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="visuals" unique_id=790738736]
+position = Vector2(1193, 1127)
+rotation = -0.39247587
+visibility_rect = Rect2(-1250, -2900, 2500, 3000)
+process_material = SubResource("ParticleProcessMaterial_qrrr1")
 
 [node name="main" type="VBoxContainer" parent="." unique_id=61768787]
 propagate_maximum_size = false
