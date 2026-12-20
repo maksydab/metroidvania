@@ -7,6 +7,7 @@
 [node name="Interactable" type="Area2D" unique_id=1440087694 node_paths=PackedStringArray("text")]
 script = ExtResource("1_vi41d")
 text = NodePath("Label")
+text_fade_duration = 0.1
 
 [node name="Label" type="Label" parent="." unique_id=1217128441]
 offset_left = -20.0

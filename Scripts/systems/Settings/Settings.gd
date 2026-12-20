@@ -1,4 +1,3 @@
-
 class_name Settings
 extends Node
 
@@ -20,6 +19,7 @@ const DEFAULT_SETTINGS := {
 				"move_left": KEY_A,
 				"move_right": KEY_D,
 				"jump": KEY_SPACE,
+				"sprint": KEY_SHIFT,
 				"interact": KEY_E,
 				"confirm": KEY_ENTER,
 				"escape": KEY_ESCAPE
@@ -32,6 +32,7 @@ const DEFAULT_SETTINGS := {
 				"move_left": JOY_BUTTON_DPAD_LEFT,
 				"move_right": JOY_BUTTON_DPAD_RIGHT,
 				"jump": JOY_BUTTON_X,
+				"sprint": JOY_BUTTON_RIGHT_SHOULDER,
 				"interact": JOY_BUTTON_X,
 				"confirm": JOY_BUTTON_A,
 				"escape": JOY_BUTTON_START

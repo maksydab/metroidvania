@@ -13,5 +13,6 @@ func deselect():
 	is_selected=false
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if is_selected and Input.is_action_just_pressed("abs_confirm"):
+	if is_selected and Input.is_action_just_pressed("abs_confirm") and is_visible_in_tree():
+		await get_tree().process_frame
 		special()

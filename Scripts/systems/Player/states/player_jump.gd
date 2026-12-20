@@ -1,28 +1,18 @@
 class_name PlayerJump
-extends State
-#soup
-var player: Player:
-	get:
-		if _player == null:
-			_player = this_node as Player
-		return _player
+extends PlayerState
 
-var input: InputSystem:
-	get:
-		if _input == null and player != null:
-			_input = player.input_system
-		return _input
+func on_enter() -> void:
+	var prev := prev_state_name()
+	if prev != "Turning":
+		force_anim("jump")
+	if prev != "WallJump":
+		player.velocity.y = stats.jump_velocity
+	player.stop_coyote()
 
-var _player: Player
-var _input: InputSystem
-
-const BUFFER_TIME := 0.1
-var _buffer: float = 0.0
-
-func physics_update(dt: float) -> void:
-	if input == null:
-		return
-	if input.is_just_pressed("confirm"):
-		_buffer = BUFFER_TIME
+func physics_update(delta: float) -> void:
+	player.velocity.y = move_toward(player.velocity.y, 0.0, stats.jump_deceleration * delta)
+	if player.is_sprinting and stats.can_sprint:
+		player.handle_sprint(delta)
 	else:
-		_buffer = maxf(_buffer - dt, 0.0)
+		player.handle_movement()
+	_air_jump_transitions()

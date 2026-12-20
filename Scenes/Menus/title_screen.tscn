@@ -2,23 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bvghvj5nwnq17" path="res://Scripts/game/ingame/menus/main_menu.gd" id="1_3w6n8"]
 [ext_resource type="Texture2D" uid="uid://bmwi1cku2n7s6" path="res://Graphics/misc/UI/special/title.png" id="1_tpqjk"]
+[ext_resource type="PackedScene" uid="uid://dhjhfn4veyamy" path="res://Scenes/Menus/background.tscn" id="2_5l772"]
 [ext_resource type="PackedScene" uid="uid://bkjgr5r5bkgdc" path="res://Scripts/systems/UI/components/Selectable/Selectable.tscn" id="2_ry43i"]
 [ext_resource type="PackedScene" uid="uid://datl15mq5h2yv" path="res://Scripts/systems/UI/components/button/button.tscn" id="3_o1bum"]
 [ext_resource type="PackedScene" uid="uid://bllcto72dokta" path="res://Scripts/systems/UI/components/save_choose/save_choose.tscn" id="5_uo7yt"]
 [ext_resource type="PackedScene" uid="uid://bjlefb8wc14fb" path="res://Scripts/systems/UI/components/Key_choice/key_choice.tscn" id="6_qrrr1"]
-
-[sub_resource type="Gradient" id="Gradient_qrrr1"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_qrrr1"]
-gradient = SubResource("Gradient_qrrr1")
-fill = 1
-fill_from = Vector2(0.51282054, 0.4957265)
-fill_to = Vector2(0.8119658, 0.16239317)
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qrrr1"]
-particle_flag_disable_z = true
-gravity = Vector3(0, 98, 0)
 
 [node name="Title Screen" type="Control" unique_id=1027097092]
 layout_mode = 3
@@ -29,44 +17,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3w6n8")
 
-[node name="visuals" type="Control" parent="." unique_id=1709253923]
+[node name="background" parent="." unique_id=526980713 instance=ExtResource("2_5l772")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="visuals" unique_id=596160846]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.27142745, 0.116193764, 0.36115262, 1)
-
-[node name="Sprite2D" type="TextureRect" parent="visuals" unique_id=2895110]
-modulate = Color(0.4756745, 0.23674154, 0.61856496, 1)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -314.0
-offset_top = -41.0
-offset_right = -1426.497
-offset_bottom = -671.3672
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(20.662111, 19.128908)
-texture = SubResource("GradientTexture2D_qrrr1")
-expand_mode = 1
-
-[node name="GPUParticles2D" type="GPUParticles2D" parent="visuals" unique_id=790738736]
-position = Vector2(1193, 1127)
-rotation = -0.39247587
-visibility_rect = Rect2(-1250, -2900, 2500, 3000)
-process_material = SubResource("ParticleProcessMaterial_qrrr1")
 
 [node name="main" type="VBoxContainer" parent="." unique_id=61768787]
 propagate_maximum_size = false
@@ -85,6 +37,7 @@ grow_vertical = 2
 alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="main" unique_id=899923874 groups=["Selectable"]]
+visible = false
 custom_maximum_size = Vector2(-1, 512)
 layout_mode = 2
 texture = ExtResource("1_tpqjk")
@@ -94,7 +47,7 @@ expand_mode = 5
 custom_minimum_size = Vector2(69.25, 48)
 layout_mode = 2
 
-[node name="Button" parent="main/Selectable" unique_id=1965329110 instance=ExtResource("3_o1bum")]
+[node name="play" parent="main/Selectable" unique_id=1965329110 instance=ExtResource("3_o1bum")]
 layout_mode = 1
 anchors_preset = 8
 anchor_top = 0.5
@@ -496,7 +449,7 @@ grow_vertical = 2
 action = "jump"
 display_name = "Jump"
 
-[connection signal="pressed" from="main/Selectable/Button" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="main/Selectable/play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="main/Selectable2/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="settings/Selectable/Controller" to="." method="_on_controller_pressed"]
 [connection signal="pressed" from="settings/Selectable2/keyboard" to="." method="_on_keyboard_pressed"]

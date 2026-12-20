@@ -25,4 +25,21 @@ func change_level(new_level: PackedScene, spawn_door_id: int) -> void:
 				player.global_position = spawn.global_position
 				break
 	else:
-		pass
+		to_door_id = spawn_door_id
+
+		if current_level:
+			current_level.queue_free()
+
+		get_tree().change_scene_to_packed(new_level)
+		await get_tree().process_frame
+		if not is_instance_valid(player):
+			player = PLAYER.instantiate()
+			add_child(player)
+
+		var spawn_points = get_tree().current_scene.get_node("Benches")
+		for spawn in spawn_points.get_children():
+			for child in spawn.get_children():
+				if child.has_method("interact"):
+					if child.bench_id == to_door_id:
+						player.global_position = child.global_position
+						break

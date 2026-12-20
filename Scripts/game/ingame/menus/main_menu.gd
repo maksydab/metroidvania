@@ -1,48 +1,59 @@
 extends Node
 
 @onready var panels = [$main, $choose_save, $settings, $Controller_change, $keyboard_change]
+var parent_map: Dictionary = {}
+var current: Node = null
 
-var history: Array = []
+func _ready() -> void:
+	parent_map = {
+		$main: null,
+		$choose_save: $main,
+		$settings: $main,
+		$Controller_change: $settings,
+		$keyboard_change: $settings,
+	}
+	hideall()
+	goto($main)
 
-func hideall():
+func hideall() -> void:
 	for node in panels:
 		node.visible = false
 
-func _ready() -> void:
-	hideall()
-	$main.visible = true
-
-func _process(delta: float) -> void:
-	pass
-
 func goto(node: Node) -> void:
-	history.append(get_current())
 	hideall()
-	node.visible = true
+	current = node
+	if node:
+		node.visible = true
 
-func get_current() -> Node:
-	for node in panels:
-		if node.visible:
-			return node
-	return null
+func goto_deferred(node: Node) -> void:
+	call_deferred("goto", node)
+
+func goto_parent() -> void:
+	if current == null:
+		return
+	var parent = parent_map.get(current, null)
+	if parent:
+		goto_deferred(parent)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("abs_escape"):
-		if history.size() > 0:
-			var prev = history.pop_back()
-			hideall()
-			if prev:
-				prev.visible = true
+		goto_parent()
 		get_viewport().set_input_as_handled()
 
 func _on_play_pressed() -> void:
-	goto($choose_save)
+	print("PLAY pressed")
+	goto_deferred($choose_save)
+	get_viewport().set_input_as_handled()
 
 func _on_settings_pressed() -> void:
-	goto($settings)
+	print("SETTINGS pressed")
+	goto_deferred($settings)
+	get_viewport().set_input_as_handled()
 
 func _on_controller_pressed() -> void:
-	goto($Controller_change)
+	goto_deferred($Controller_change)
+	get_viewport().set_input_as_handled()
 
 func _on_keyboard_pressed() -> void:
-	goto($keyboard_change)
+	goto_deferred($keyboard_change)
+	get_viewport().set_input_as_handled()

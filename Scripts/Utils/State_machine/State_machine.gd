@@ -25,6 +25,7 @@ func _setup_state(s: State, parent: State) -> void:
 	for c in s.get_children():
 		if c is State:
 			_setup_state(c, s)
+
 func add_state(state_name: String, state: State, parent_state: State = null) -> void:
 	state.name = state_name
 	if parent_state == null:
@@ -44,6 +45,7 @@ func start(state_name: String = "") -> void:
 		return
 	_setup_all()
 	switch_state(state_name)
+
 func switch_state(state_name: String, from: State = null) -> void:
 	var target := _resolve_state(state_name, from if from else current)
 	if target == null:
@@ -121,11 +123,10 @@ func _switch_within(state: State, target: State) -> void:
 	if state == target:
 		return
 	var next := _direct_child_on_path(state, target)
-	if not state.parallel:
-		for c in state.active_children.duplicate():
-			if c != next:
-				c.exit()
-				state.active_children.erase(c)
+	for c in state.active_children.duplicate():
+		if c != next:
+			c.exit()
+			state.active_children.erase(c)
 	if next in state.active_children:
 		_switch_within(next, target)
 	else:
@@ -157,7 +158,6 @@ func _resolve_state(state_name: String, from: State) -> State:
 			if c is State and c.name == state_name:
 				return c
 		s = parent
-	# global fallback (unique names across tree)
 	return _find_first_by_name(self, state_name)
 
 func _find_first_by_name(node: Node, state_name: String) -> State:
@@ -194,6 +194,7 @@ func _direct_child_on_path(state: State, target: State) -> State:
 		if s == null:
 			return null
 	return s
+
 func _process(dt: float) -> void:
 	for c in active_children.duplicate():
 		if c in active_children:

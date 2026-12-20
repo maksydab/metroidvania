@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dqyrk04i0l3nq"]
+
+[ext_resource type="Texture2D" uid="uid://dkjp3560smkr0" path="res://Graphics/level/benches/jade_veil.png" id="1_o8q6d"]
+[ext_resource type="Script" uid="uid://71umkpkv7plc" path="res://Scripts/systems/Levels/Level_subsystems/bench_sprite.gd" id="2_ryv61"]
+
+[node name="BenchSprite" type="Sprite2D" unique_id=659313702]
+texture = ExtResource("1_o8q6d")
+script = ExtResource("2_ryv61")

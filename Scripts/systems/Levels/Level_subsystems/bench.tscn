@@ -1,24 +1,34 @@
 [gd_scene format=3 uid="uid://rqpheftd4hod"]
 
+[ext_resource type="Script" uid="uid://dw3oo3d12fs6k" path="res://Scripts/systems/Levels/Level_subsystems/Interactable.gd" id="1_iluwd"]
 [ext_resource type="Theme" uid="uid://h46qe4f5emwh" path="res://assets/misc/theme.tres" id="2_6r2yl"]
+[ext_resource type="Texture2D" uid="uid://blt4lwiu0gfa7" path="res://Graphics/misc/UI/arrow_placeholder.png" id="3_tdsje"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_iluwd"]
-size = Vector2(92, 49)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tdsje"]
+size = Vector2(164, 91.5)
 
-[node name="Bench" type="Area2D" unique_id=2062521872]
+[node name="Bench" type="Area2D" unique_id=727159080 node_paths=PackedStringArray("text")]
+script = ExtResource("1_iluwd")
+text = NodePath("Label")
+anim = Array[Texture2D]([ExtResource("3_tdsje")])
+metadata/_custom_type_script = "uid://dw3oo3d12fs6k"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2110711177]
-position = Vector2(0, -1)
-shape = SubResource("RectangleShape2D_iluwd")
-
-[node name="Label" type="Label" parent="." unique_id=689134999]
-offset_left = -20.0
-offset_top = -86.0
-offset_right = 20.0
-offset_bottom = -39.0
+[node name="Label" type="Label" parent="." unique_id=1337062790]
+offset_left = -33.0
+offset_top = -166.0
+offset_right = 33.08696
+offset_bottom = -128.0
 theme = ExtResource("2_6r2yl")
-text = "Rest
-"
+theme_override_font_sizes/font_size = 31
+text = "Rest"
 horizontal_alignment = 1
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1948941607]
+position = Vector2(-0.99999905, -118)
+scale = Vector2(0.5803572, 0.5803572)
+texture = ExtResource("3_tdsje")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1545013193]
+shape = SubResource("RectangleShape2D_tdsje")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

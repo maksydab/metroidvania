@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b0gji14gxajr4"]
+
+[ext_resource type="Script" uid="uid://ul71wh0bck2a" path="res://Scenes/Prefabs/post_processing/blur_layer.gd" id="1_wlcfd"]
+[ext_resource type="Shader" uid="uid://bblk03rw54bcc" path="res://Scripts/shader/mipmap_blur.gdshader" id="2_l3xrj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wlcfd"]
+shader = ExtResource("2_l3xrj")
+
+[node name="blur_layer" type="Control" unique_id=1734950868]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wlcfd")
+
+[node name="back_buffer_copy" type="BackBufferCopy" parent="." unique_id=362598083]
+copy_mode = 2
+rect = Rect2(0, 0, 1920, 1080)
+
+[node name="blur_screen" type="ColorRect" parent="." unique_id=1859654505]
+material = SubResource("ShaderMaterial_wlcfd")
+instance_shader_parameters/blur_amount = 2.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

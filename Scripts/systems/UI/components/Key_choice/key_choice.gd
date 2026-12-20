@@ -144,8 +144,11 @@ func _get_controller_layout(device: int) -> String:
 	return "generic"
 
 func _process(_delta: float) -> void:
-	if is_listening and not _listen_armed and not Input.is_action_pressed("abs_confirm"):
+	if is_listening and not _listen_armed and not Input.is_action_pressed("abs_confirm") and is_visible_in_tree():
 		_listen_armed = true
+	if not is_visible_in_tree():
+		_listen_armed = false
+		is_listening=false
 
 func _input(event: InputEvent) -> void:
 	if is_listening:
@@ -153,7 +156,7 @@ func _input(event: InputEvent) -> void:
 		if _listen_armed:
 			capture_input(event)
 		return
-	if is_selected and event.is_action_pressed("abs_confirm"):
+	if is_selected and event.is_action_pressed("abs_confirm") and is_visible_in_tree():
 		get_viewport().set_input_as_handled()
 		start_listening()
 

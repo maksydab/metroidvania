@@ -1,11 +1,11 @@
-
-extends Node
+class_name Interactable
+extends Area2D
 
 @export var text: Label
 @export var anim: Array[Texture2D]
 @export var text_contents: String = "Rest"
-@export var frame_duration: float = 0.06
-@export var text_fade_duration: float = 0.3
+@export var frame_duration: float = 0.03
+@export var text_fade_duration: float = 0.1
 @onready var icon: Sprite2D = $Icon
 
 var selected: bool = false
@@ -20,9 +20,10 @@ func _ready() -> void:
 	text.visible = false
 
 	icon.visible = false
-
 	if anim.size() > 0:
 		icon.texture = anim[0]
+	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
 
 
 func _on_body_entered(body: Node2D) -> void:

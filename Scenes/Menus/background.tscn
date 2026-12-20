@@ -1,0 +1,346 @@
+[gd_scene format=3 uid="uid://dhjhfn4veyamy"]
+
+[ext_resource type="Texture2D" uid="uid://dhfkbimh6okiu" path="res://Graphics/misc/particles/particle1.png" id="1_a17fv"]
+[ext_resource type="PackedScene" uid="uid://b0gji14gxajr4" path="res://Scenes/Prefabs/post_processing/blur_layer.tscn" id="1_ht41h"]
+[ext_resource type="Texture2D" uid="uid://nsrp2f0lffp0" path="res://Graphics/misc/particles/particle2.png" id="2_8vjjl"]
+[ext_resource type="Texture2D" uid="uid://0syt18nnh2js" path="res://Graphics/misc/particles/particle3.png" id="3_pmh33"]
+[ext_resource type="Texture2D" uid="uid://drl1nduyvddhr" path="res://Graphics/misc/particles/particle4.png" id="4_gvixm"]
+[ext_resource type="Texture2D" uid="uid://jxrqffqxvsye" path="res://Graphics/misc/UI/special/main_menu_bg_blank.png" id="6_8vjjl"]
+[ext_resource type="Texture2D" uid="uid://cl3n0s3it5tdv" path="res://Graphics/misc/UI/special/main_menu_bg_scissor.webp" id="7_pmh33"]
+
+[sub_resource type="Gradient" id="Gradient_a17fv"]
+offsets = PackedFloat32Array(0.020661157, 1)
+colors = PackedColorArray(0.65882355, 0.4, 0.6509804, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_a17fv"]
+gradient = SubResource("Gradient_a17fv")
+fill = 1
+fill_from = Vector2(0.87606835, 0.8888889)
+fill_to = Vector2(0.41452992, 0)
+
+[sub_resource type="Curve" id="Curve_5vw27"]
+_data = [Vector2(0, 0.5147745), 0.0, 0.0, 0, 0, Vector2(0.76492536, 0.5046656), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_kek77"]
+curve = SubResource("Curve_5vw27")
+
+[sub_resource type="Curve" id="Curve_lquwl"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_7mycd"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_272bh"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_5vw27"]
+curve_x = SubResource("Curve_lquwl")
+curve_y = SubResource("Curve_7mycd")
+curve_z = SubResource("Curve_272bh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kek77"]
+lifetime_randomness = 0.04
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(2000, 1, 1)
+angle_min = 1.0728835e-05
+angle_max = 46.10001
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = 57.599983
+directional_velocity_min = -342.54
+directional_velocity_max = -17.830015
+directional_velocity_curve = SubResource("CurveXYZTexture_5vw27")
+gravity = Vector3(0, -10, 0)
+scale_min = 0.099999994
+scale_max = 0.5
+color = Color(0.99977916, 0.8170268, 1, 1)
+alpha_curve = SubResource("CurveTexture_kek77")
+hue_variation_min = -0.020000022
+hue_variation_max = 0.009999977
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4c57u"]
+lifetime_randomness = 0.04
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(2000, 1, 1)
+angle_min = 1.0728835e-05
+angle_max = 46.10001
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = 57.599983
+directional_velocity_min = -342.54
+directional_velocity_max = -17.830015
+directional_velocity_curve = SubResource("CurveXYZTexture_5vw27")
+gravity = Vector3(0, -10, 0)
+scale_min = 0.099999994
+scale_max = 0.5
+color = Color(1, 0.827451, 1, 0.5372549)
+alpha_curve = SubResource("CurveTexture_kek77")
+hue_variation_min = -0.020000022
+hue_variation_max = 0.009999977
+
+[sub_resource type="Curve" id="Curve_efxa6"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7761194, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_dg77c"]
+curve = SubResource("Curve_efxa6")
+
+[sub_resource type="Curve" id="Curve_ycdy4"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_w48qg"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_vivmo"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_2cqfq"]
+curve_x = SubResource("Curve_ycdy4")
+curve_y = SubResource("Curve_w48qg")
+curve_z = SubResource("Curve_vivmo")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yaehf"]
+lifetime_randomness = 0.04
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(2000, 1, 1)
+angle_min = 1.0728835e-05
+angle_max = 46.10001
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = 57.599983
+directional_velocity_min = -502.54
+directional_velocity_max = -333.12
+directional_velocity_curve = SubResource("CurveXYZTexture_2cqfq")
+gravity = Vector3(0, -10, 0)
+scale_min = 0.099999994
+scale_max = 0.5
+color = Color(1, 0.827451, 1, 0.5372549)
+alpha_curve = SubResource("CurveTexture_dg77c")
+hue_variation_min = -0.020000022
+hue_variation_max = 0.009999977
+
+[sub_resource type="Curve" id="Curve_074og"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7761194, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_cegan"]
+curve = SubResource("Curve_074og")
+
+[sub_resource type="Curve" id="Curve_82xsv"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_getpj"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ryguw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_d13ii"]
+curve_x = SubResource("Curve_82xsv")
+curve_y = SubResource("Curve_getpj")
+curve_z = SubResource("Curve_ryguw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1u8w0"]
+lifetime_randomness = 0.04
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(2000, 1, 1)
+angle_min = 1.0728835e-05
+angle_max = 46.10001
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = 57.599983
+directional_velocity_min = -502.54
+directional_velocity_max = -333.12
+directional_velocity_curve = SubResource("CurveXYZTexture_d13ii")
+gravity = Vector3(0, -10, 0)
+scale_min = 0.099999994
+scale_max = 0.5
+color = Color(1, 0.827451, 1, 0.5372549)
+alpha_curve = SubResource("CurveTexture_cegan")
+hue_variation_min = -0.020000022
+hue_variation_max = 0.009999977
+
+[node name="background" type="Control" unique_id=526980713]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background_gradient" type="TextureRect" parent="." unique_id=1331837065]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_a17fv")
+
+[node name="bg_far" type="Node2D" parent="." unique_id=1775059238]
+
+[node name="crystal_particles" type="GPUParticles2D" parent="bg_far" unique_id=1918766088]
+position = Vector2(1727, 1276)
+rotation = -0.35591727
+amount = 100
+texture = ExtResource("1_a17fv")
+lifetime = 9.0
+preprocess = 10.0
+visibility_rect = Rect2(-2000, -3900, 4000, 4000)
+trail_sections = 5
+process_material = SubResource("ParticleProcessMaterial_kek77")
+
+[node name="orb_particles" type="GPUParticles2D" parent="bg_far" unique_id=4501879]
+position = Vector2(1750, 1290)
+rotation = -0.35591727
+amount = 50
+texture = ExtResource("2_8vjjl")
+lifetime = 18.39
+preprocess = 10.0
+visibility_rect = Rect2(-2000, -3900, 4000, 4000)
+trail_sections = 5
+process_material = SubResource("ParticleProcessMaterial_4c57u")
+
+[node name="ellipse_particles" type="GPUParticles2D" parent="bg_far" unique_id=1873527908]
+position = Vector2(1750, 1290)
+rotation = -0.35591727
+amount = 50
+texture = ExtResource("3_pmh33")
+lifetime = 18.39
+preprocess = 10.0
+visibility_rect = Rect2(-2000, -3900, 4000, 4000)
+trail_sections = 5
+process_material = SubResource("ParticleProcessMaterial_yaehf")
+
+[node name="fragment_particles" type="GPUParticles2D" parent="bg_far" unique_id=769461153]
+position = Vector2(1719, 1272)
+rotation = -0.35591727
+amount = 50
+texture = ExtResource("4_gvixm")
+lifetime = 18.39
+preprocess = 10.0
+visibility_rect = Rect2(-2000, -3900, 4000, 4000)
+trail_sections = 5
+process_material = SubResource("ParticleProcessMaterial_1u8w0")
+
+[node name="far_blur" parent="." unique_id=1734950868 instance=ExtResource("1_ht41h")]
+layout_mode = 1
+
+[node name="bg_mid" type="Node2D" parent="." unique_id=1818864219]
+modulate = Color(0.70588666, 0.7058868, 0.7058864, 1)
+
+[node name="rocks" type="Sprite2D" parent="bg_mid" unique_id=1885543482]
+position = Vector2(824.5, 272.99997)
+scale = Vector2(0.43603513, 0.4755859)
+texture = ExtResource("6_8vjjl")
+
+[node name="crystal_particles" type="GPUParticles2D" parent="bg_mid" unique_id=918138707]
+position = Vector2(1727, 1276)
+rotation = -0.35591727
+amount = 100
+texture = ExtResource("1_a17fv")
+lifetime = 9.0
+preprocess = 10.0
+visibility_rect = Rect2(-2000, -3900, 4000, 4000)
+trail_sections = 5
+process_material = SubResource("ParticleProcessMaterial_kek77")
+
+[node name="orb_particles" type="GPUParticles2D" parent="bg_mid" unique_id=242534934]
+position = Vector2(1750, 1290)
+rotation = -0.35591727
+amount = 50
+texture = ExtResource("2_8vjjl")
+lifetime = 18.39
+preprocess = 10.0
+visibility_rect = Rect2(-2000, -3900, 4000, 4000)
+trail_sections = 5
+process_material = SubResource("ParticleProcessMaterial_4c57u")
+
+[node name="ellipse_particles" type="GPUParticles2D" parent="bg_mid" unique_id=952378694]
+position = Vector2(1750, 1290)
+rotation = -0.35591727
+amount = 50
+texture = ExtResource("3_pmh33")
+lifetime = 18.39
+preprocess = 10.0
+visibility_rect = Rect2(-2000, -3900, 4000, 4000)
+trail_sections = 5
+process_material = SubResource("ParticleProcessMaterial_yaehf")
+
+[node name="fragment_particles" type="GPUParticles2D" parent="bg_mid" unique_id=1912576664]
+position = Vector2(1719, 1272)
+rotation = -0.35591727
+amount = 50
+texture = ExtResource("4_gvixm")
+lifetime = 18.39
+preprocess = 10.0
+visibility_rect = Rect2(-2000, -3900, 4000, 4000)
+trail_sections = 5
+process_material = SubResource("ParticleProcessMaterial_1u8w0")
+
+[node name="mid_blur" parent="." unique_id=1057080111 instance=ExtResource("1_ht41h")]
+layout_mode = 1
+blur_strength = 1.0
+
+[node name="main_subject" type="Node2D" parent="." unique_id=118239056]
+
+[node name="scissor_in_rocks" type="Sprite2D" parent="main_subject" unique_id=195176116]
+position = Vector2(928.00006, 428.99997)
+scale = Vector2(0.58203137, 0.58203137)
+texture = ExtResource("7_pmh33")
+
+[node name="fg_particles" type="Node2D" parent="main_subject" unique_id=619577782]
+
+[node name="crystal_particles" type="GPUParticles2D" parent="main_subject/fg_particles" unique_id=2078011386]
+position = Vector2(1727, 1276)
+rotation = -0.35591727
+amount = 100
+texture = ExtResource("1_a17fv")
+lifetime = 9.0
+preprocess = 10.0
+visibility_rect = Rect2(-2000, -3900, 4000, 4000)
+trail_sections = 5
+process_material = SubResource("ParticleProcessMaterial_kek77")
+
+[node name="orb_particles" type="GPUParticles2D" parent="main_subject/fg_particles" unique_id=1732131514]
+position = Vector2(1750, 1290)
+rotation = -0.35591727
+amount = 50
+texture = ExtResource("2_8vjjl")
+lifetime = 18.39
+preprocess = 10.0
+visibility_rect = Rect2(-2000, -3900, 4000, 4000)
+trail_sections = 5
+process_material = SubResource("ParticleProcessMaterial_4c57u")
+
+[node name="ellipse_particles" type="GPUParticles2D" parent="main_subject/fg_particles" unique_id=1506523989]
+position = Vector2(1750, 1290)
+rotation = -0.35591727
+amount = 50
+texture = ExtResource("3_pmh33")
+lifetime = 18.39
+preprocess = 10.0
+visibility_rect = Rect2(-2000, -3900, 4000, 4000)
+trail_sections = 5
+process_material = SubResource("ParticleProcessMaterial_yaehf")
+
+[node name="fragment_particles" type="GPUParticles2D" parent="main_subject/fg_particles" unique_id=1875862348]
+position = Vector2(1719, 1272)
+rotation = -0.35591727
+amount = 50
+texture = ExtResource("4_gvixm")
+lifetime = 18.39
+preprocess = 10.0
+visibility_rect = Rect2(-2000, -3900, 4000, 4000)
+trail_sections = 5
+process_material = SubResource("ParticleProcessMaterial_1u8w0")
