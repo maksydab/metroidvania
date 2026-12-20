@@ -146,7 +146,8 @@ func _process(delta: float) -> void:
 
 	if current_frame >= frames.size() - 1:
 		return
-
+	if not is_visible_in_tree():
+		deselect()
 	timer += delta
 	if timer >= frame_speed:
 		timer -= frame_speed

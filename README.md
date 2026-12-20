@@ -4,6 +4,10 @@ This is a metroidvania
 - A player controller
 - a nice level system
 - Unified ui system
+- nice ui
+- unfinished levels
+- save system
+
 ## who made it
 ### Programmers
 - maksydab - main programming and engine handling
