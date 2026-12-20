@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://by3miqgrrgvyx"]
+
+[ext_resource type="Script" uid="uid://bewq7hfchjaog" path="res://Scenes/Prefabs/post_processing/dynamic_parallax_layer.gd" id="1_fk720"]
+[ext_resource type="Shader" uid="uid://bblk03rw54bcc" path="res://Scripts/shader/mipmap_blur.gdshader" id="1_gqxr8"]
+[ext_resource type="Script" uid="uid://f2r3510psg6t" path="res://Scripts/systems/Levels/Level_subsystems/set_editable_on_ready.gd" id="3_r0d6m"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0hypa"]
+shader = ExtResource("1_gqxr8")
+
+[node name="dynamic_parallax_layer" type="CanvasLayer" unique_id=1112037658]
+editor_description = "Do NOT parent background elements to this node. Instead, parent them to its child blur_group."
+layer = 0
+follow_viewport_enabled = true
+script = ExtResource("1_fk720")
+
+[node name="blur_group" type="CanvasGroup" parent="." unique_id=114761977]
+editor_description = "Add background elements like sprites here."
+material = SubResource("ShaderMaterial_0hypa")
+instance_shader_parameters/blur_amount = 0
+use_mipmaps = true
+metadata/_edit_lock_ = true
+
+[node name="set_editable_on_ready" type="Node" parent="." unique_id=2030164617]
+script = ExtResource("3_r0d6m")

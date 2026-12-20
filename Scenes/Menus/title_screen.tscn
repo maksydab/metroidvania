@@ -37,7 +37,6 @@ grow_vertical = 2
 alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="main" unique_id=899923874 groups=["Selectable"]]
-visible = false
 custom_maximum_size = Vector2(-1, 512)
 layout_mode = 2
 texture = ExtResource("1_tpqjk")
@@ -113,12 +112,15 @@ layout_mode = 2
 
 [node name="save_choose2" parent="choose_save" unique_id=1718283241 instance=ExtResource("5_uo7yt")]
 layout_mode = 2
+save_slot = 1
 
 [node name="save_choose3" parent="choose_save" unique_id=572555277 instance=ExtResource("5_uo7yt")]
 layout_mode = 2
+save_slot = 2
 
 [node name="save_choose4" parent="choose_save" unique_id=1846288455 instance=ExtResource("5_uo7yt")]
 layout_mode = 2
+save_slot = 3
 
 [node name="settings" type="VBoxContainer" parent="." unique_id=107977560]
 visible = false

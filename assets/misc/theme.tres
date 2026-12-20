@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://h46qe4f5emwh"]
 
-[ext_resource type="FontFile" uid="uid://c5csp8runcn1i" path="res://assets/fonts/Cardo/Cardo-Regular.ttf" id="1_j5brd"]
+[ext_resource type="FontFile" uid="uid://ckclixhln2yis" path="res://assets/fonts/Cinzel/Cinzel-VariableFont_wght.ttf" id="1_j5brd"]
 
 [resource]
 default_font = ExtResource("1_j5brd")

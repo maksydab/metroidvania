@@ -1,0 +1,8 @@
+[gd_resource type="Environment" format=3 uid="uid://cv8cuduipit5n"]
+
+[resource]
+background_mode = 3
+background_canvas_max_layer = 4
+tonemap_mode = 4
+tonemap_exposure = 0.83
+tonemap_white = 41.83

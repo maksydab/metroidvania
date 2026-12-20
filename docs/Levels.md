@@ -6,3 +6,6 @@ Get a `res://Scripts/systems/Levels/Level_subsystems/Door.tscn` and put it in yo
 	- DoorID - it's own id
 	- destination level - the scene it points to
 	- Destination Door ID - to which door in the destinated scene it points to
+## How to use mythical benches
+Each bench consists of the bench and a bench sprite, in bench sprite you need to set a bench_id and the scene.
+In scene you pass in a scene path and in the bench_id you pass a negative number that is unique to this bench in this room, they can repeat across rooms tho.

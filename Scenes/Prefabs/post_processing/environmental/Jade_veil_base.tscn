@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ccwfur6djffv5"]
+
+[ext_resource type="Environment" uid="uid://cv8cuduipit5n" path="res://Scenes/Prefabs/post_processing/environmental/JAdeVeil_env.tres" id="1_uijfn"]
+
+[node name="JadeVeilBase" type="WorldEnvironment" unique_id=1654836636]
+environment = ExtResource("1_uijfn")

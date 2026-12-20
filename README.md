@@ -1,5 +1,9 @@
 # Metroidvania
 This is a metroidvania
+## Features
+- A player controller
+- a nice level system
+- Unified ui system
 ## who made it
 ### Programmers
 - maksydab - main programming and engine handling
