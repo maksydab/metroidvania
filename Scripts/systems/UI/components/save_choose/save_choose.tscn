@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://dqs3ni3rhgqpt" path="res://Graphics/misc/UI/components/corner/corner-acxle007.png" id="10_pssup"]
 [ext_resource type="Texture2D" uid="uid://1ubqmt0vsr7m" path="res://Graphics/misc/UI/components/corner/corner-acxle008.png" id="11_gmrae"]
 [ext_resource type="Texture2D" uid="uid://cr8plpij0adi1" path="res://Graphics/misc/UI/components/corner/corner-acxle009.png" id="12_n0h8v"]
+[ext_resource type="Theme" uid="uid://h46qe4f5emwh" path="res://assets/misc/theme.tres" id="14_orsc2"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_3wppj"]
 size = Vector2(256, 426)
@@ -63,6 +64,7 @@ flip_v = true
 stream = ExtResource("3_4jb86")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2134058662]
+modulate = Color(0, 0, 0, 0.5372549)
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
@@ -72,3 +74,19 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("PlaceholderTexture2D_3wppj")
 expand_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=2056413600]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.999996
+offset_top = -11.5
+offset_right = 19.999996
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("14_orsc2")
+text = "Save"

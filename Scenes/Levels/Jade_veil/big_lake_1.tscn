@@ -56,7 +56,7 @@ scale = Vector2(0.946161, 0.946161)
 position = Vector2(3.1707194, -14.796736)
 scale = Vector2(0.62949413, 0.62949413)
 scene = "res://Scenes/Levels/Jade_veil/big_lake_1.tscn"
-bench_id = -1
+bench_id = -2
 
 [node name="Doors" type="Node2D" parent="." unique_id=322738145]
 
