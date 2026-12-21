@@ -1,9 +1,13 @@
 # Metroidvania
 This is a metroidvania
 ## Features
-- A player controller
-- a nice level system
+- A player controller - it is based upon a state machine
+- a nice level system - this one is by far the simplest system, but also one of the more important ones
 - Unified ui system
+- nice ui
+- unfinished levels
+- save system
+
 ## who made it
 ### Programmers
 - maksydab - main programming and engine handling
@@ -40,3 +44,6 @@ In `Scripts` we keep all our `.gd` files, we divide that directory into
 - `game` - where we keep most our non reused / in game minor stuff
 ## More info
 go to `docs` for more info
+## What this is
+This is a rewrite of an hk fangame that i was working on for quiet some time, this time i put more thought into the design of the systems so that development later down the line isn't a horrible horrible pain.
+The game plans to be a lot more with areas npcs and so on, but currently i could only get done so much. This version is currently only the groundworks for the far bigger game this plans to be.
