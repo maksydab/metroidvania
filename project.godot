@@ -325,3 +325,4 @@ abs_escape={
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+environment/defaults/default_clear_color=Color(0.24220842, 0.45981175, 0.43699855, 1)
