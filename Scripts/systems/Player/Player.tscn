@@ -10,13 +10,20 @@
 
 [sub_resource type="Resource" id="Resource_3wppj"]
 script = ExtResource("2_xfnku")
-coyote_time = 0.3
+can_dubble_jump = false
+can_dash = false
+can_float = false
+can_wall_slide = false
+can_wall_climb = false
+can_sprint = false
+float_cooldown = 0.3
 dash_cooldwon = 0.45
-walk_velocity = 500.0
+walk_velocity = 550.0
 sprint_velocity = 750.0
-jump_velocity = -750.0
-double_jump_velocity = -750.0
-fall_gravity = 1950.0
+jump_velocity = -800.0
+double_jump_velocity = -550.0
+fall_gravity = 2600.0
+fall_velocity = 2000.0
 float_gravity = 800.0
 float_velocity = 400.0
 float_acceleration = 800.0
@@ -28,8 +35,8 @@ dash_velocity = 1200.0
 metadata/_custom_type_script = "uid://cw5aiepjv0dbg"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rinbk"]
-radius = 27.0
-height = 116.0
+radius = 21.0
+height = 114.0
 
 [sub_resource type="Animation" id="Animation_xfnku"]
 length = 0.001
@@ -379,6 +386,9 @@ _data = {
 &"walk": SubResource("Animation_pxfvi")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aga07"]
+size = Vector2(39, 18)
+
 [node name="Player" type="CharacterBody2D" unique_id=958394304 groups=["player"]]
 z_index = 1
 script = ExtResource("1_7bpgx")
@@ -395,6 +405,7 @@ hframes = 4
 vframes = 5
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1608902686]
+position = Vector2(0, -210)
 zoom = Vector2(0.6, 0.6)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1495334528]
@@ -411,3 +422,8 @@ target_position = Vector2(53, 32)
 [node name="ledge_pace" type="RayCast2D" parent="." unique_id=60934567]
 position = Vector2(-1, -66)
 target_position = Vector2(0, -32)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1289648702]
+z_as_relative = false
+position = Vector2(0.5, 56)
+shape = SubResource("RectangleShape2D_aga07")
