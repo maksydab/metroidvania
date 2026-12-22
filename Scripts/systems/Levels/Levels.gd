@@ -8,6 +8,7 @@ const PLAYER = preload("res://Scripts/systems/Player/Player.tscn")
 
 func change_level(new_level: PackedScene, spawn_door_id: int) -> void:
 	if spawn_door_id >= 0:
+		print("change level: ",new_level,spawn_door_id)
 		to_door_id = spawn_door_id
 
 		if current_level:

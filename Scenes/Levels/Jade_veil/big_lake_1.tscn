@@ -2,12 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://dyf86klvfp7q0" path="res://Graphics/level/jade_veil/Map of the jade/rn_image_picker_lib_temp_18fbed1f-85a6-4967-b7dc-f1e05d1b62eb.png" id="1_lxdxm"]
 [ext_resource type="Texture2D" uid="uid://d0ny5uw26ubxf" path="res://icon.svg" id="1_of50j"]
-[ext_resource type="PackedScene" uid="uid://bs0o0w5iw4ru0" path="res://Scripts/systems/Player/Player.tscn" id="2_mbxmv"]
 [ext_resource type="PackedScene" uid="uid://rqpheftd4hod" path="res://Scripts/systems/Levels/Level_subsystems/bench.tscn" id="3_wbvcy"]
 [ext_resource type="PackedScene" uid="uid://dqyrk04i0l3nq" path="res://Scripts/systems/Levels/Level_subsystems/bench_sprite.tscn" id="4_8minm"]
 [ext_resource type="PackedScene" uid="uid://c1irncbhjpuns" path="res://Scripts/systems/Levels/Level_subsystems/Door.tscn" id="5_hplbh"]
 [ext_resource type="PackedScene" uid="uid://csbgg8hfd4ql0" path="res://Scenes/Prefabs/post_processing/dynamic_parallax_layer.tscn" id="5_ne3w6"]
 [ext_resource type="Texture2D" uid="uid://lm7vfi482l6" path="res://Graphics/level/jade_veil/jade veil, sprites/jade_veil/background6-bremy.png" id="8_1dkuk"]
+[ext_resource type="Texture2D" uid="uid://c2rcbc68pd6mr" path="res://Graphics/level/jade_veil/backs/background2-bremy.png" id="8_6c002"]
 [ext_resource type="Texture2D" uid="uid://0iludpp5evp" path="res://Graphics/level/jade_veil/jade veil, sprites/jade_veil/background3-bremy.png" id="8_7ap3e"]
 [ext_resource type="Texture2D" uid="uid://koqo22rj3brc" path="res://Graphics/level/jade_veil/jade veil, sprites/jade_veil/bush7-bremy.png" id="8_aq54n"]
 [ext_resource type="Texture2D" uid="uid://b8dbtmmafitdu" path="res://Graphics/level/jade_veil/jade veil, sprites/jade_veil/crystalcluster1-bremy.png" id="8_eys4j"]
@@ -32,6 +32,12 @@
 [ext_resource type="Texture2D" uid="uid://ci3c75i6d3qib" path="res://Graphics/level/jade_veil/jade veil, sprites/jade_veil/moss(m)-bremy.png" id="22_gwvnm"]
 [ext_resource type="Texture2D" uid="uid://bl7wgwh3ukbah" path="res://Graphics/level/jade_veil/jade veil, sprites/jade_veil/edge11-bremy.png" id="23_3ge4v"]
 [ext_resource type="Texture2D" uid="uid://by4nr063cwq8s" path="res://Graphics/level/jade_veil/jade veil, sprites/jade_veil/longmossyrock1-bremy.png" id="24_hplbh"]
+[ext_resource type="Texture2D" uid="uid://dhhbkvrmmb55s" path="res://Graphics/level/jade_veil/decorations/crystal1-bremy.png" id="32_kbsrg"]
+[ext_resource type="Texture2D" uid="uid://c1wujexajc3fl" path="res://Graphics/level/jade_veil/jade veil, sprites/jade_veil/column1-bremy.png" id="33_iq0op"]
+[ext_resource type="Texture2D" uid="uid://cagbaru13ykld" path="res://Graphics/level/jade_veil/jade veil, sprites/jade_veil/bush5-bremy.png" id="34_iq0op"]
+[ext_resource type="Texture2D" uid="uid://dhfkbimh6okiu" path="res://Graphics/misc/particles/particle1.png" id="36_6c002"]
+[ext_resource type="Texture2D" uid="uid://0syt18nnh2js" path="res://Graphics/misc/particles/particle3.png" id="37_6bx2x"]
+[ext_resource type="Texture2D" uid="uid://nsrp2f0lffp0" path="res://Graphics/misc/particles/particle2.png" id="38_06rkk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jcd48"]
 texture = ExtResource("1_of50j")
@@ -45,6 +51,64 @@ tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_jcd48")
 
+[sub_resource type="Curve" id="Curve_8hn6u"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9330358, 1), 0.0, 0.0, 0, 0, Vector2(0.9955358, 0.011235952), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_4cnqt"]
+curve = SubResource("Curve_8hn6u")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dk0nl"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(2000, 1, 1)
+angle_min = -60.49999
+angle_max = 60.400013
+use_rotation_3d = true
+direction = Vector3(0, 1, 0)
+spread = 14.268
+initial_velocity_min = 57.25
+initial_velocity_max = 145.03
+gravity = Vector3(0, 0, 0)
+scale_min = 0.14999999
+scale_max = 0.29999998
+color = Color(0.7643357, 0.91887516, 0.864537, 0.44705883)
+alpha_curve = SubResource("CurveTexture_4cnqt")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c4hp1"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(2000, 1, 1)
+angle_min = -60.49999
+angle_max = 60.400013
+use_rotation_3d = true
+direction = Vector3(0, 1, 0)
+spread = 14.268
+initial_velocity_min = 248.09999
+initial_velocity_max = 374.05
+gravity = Vector3(0, 0, 0)
+scale_min = 0.14999999
+scale_max = 0.5
+color = Color(1, 1, 1, 0.44705883)
+alpha_curve = SubResource("CurveTexture_4cnqt")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c4xc5"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(2000, 1, 1)
+angle_min = -60.49999
+angle_max = 60.400013
+use_rotation_3d = true
+direction = Vector3(0, 1, 0)
+spread = 14.268
+initial_velocity_min = 274.82
+initial_velocity_max = 400.77
+gravity = Vector3(0, 0, 0)
+scale_min = 2.0
+scale_max = 2.5
+color = Color(0.8117647, 1, 1, 0.05490196)
+alpha_curve = SubResource("CurveTexture_4cnqt")
+
 [node name="JadeVeil_1_BigLake" type="Node2D" unique_id=503557919]
 
 [node name="map" type="Sprite2D" parent="." unique_id=1444290133]
@@ -54,9 +118,6 @@ position = Vector2(5600, -2051)
 scale = Vector2(3.2, 3.2)
 texture = ExtResource("1_lxdxm")
 metadata/_edit_lock_ = true
-
-[node name="Player" parent="." unique_id=958394304 instance=ExtResource("2_mbxmv")]
-position = Vector2(-2563, 1220)
 
 [node name="Benches" type="Node2D" parent="." unique_id=173756734]
 position = Vector2(8281, -5138)
@@ -75,7 +136,11 @@ bench_id = -1
 position = Vector2(6557, 0)
 
 [node name="Door" parent="Doors" unique_id=204680543 instance=ExtResource("5_hplbh")]
-position = Vector2(-4365, 819)
+position = Vector2(-8995, -739)
+rotation = 1.5568327
+scale = Vector2(14.922479, 60.30181)
+door_id = 1
+destination_door_id = 1
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=907852462]
 modulate = Color(0, 0, 0, 1)
@@ -104,62 +169,83 @@ rotation = -0.77936137
 scale = Vector2(2, 2)
 texture = ExtResource("8_owrmw")
 
-[node name="Bigbush4Bremy9" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="1" unique_id=537764848]
+[node name="Bigbush4Bremy10" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="1" unique_id=1579649310]
 modulate = Color(0.9214111, 1.3727317, 1.3373387, 1)
-position = Vector2(-26.390137, 428.84)
+position = Vector2(-2546.65, 934.21155)
+rotation = -0.77936137
+scale = Vector2(7.5745792, 7.5745792)
+texture = ExtResource("8_6c002")
+
+[node name="Bigbush4Bremy11" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="2" unique_id=1448085307]
+modulate = Color(0.9214111, 1.3727317, 1.3373387, 1)
+position = Vector2(-2617.903, -1444.861)
+rotation = -1.9815708
+scale = Vector2(7.5745792, 7.5745792)
+texture = ExtResource("8_6c002")
+
+[node name="Bigbush4Bremy12" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="3" unique_id=1397105910]
+modulate = Color(0.9214111, 1.3727317, 1.3373387, 1)
+position = Vector2(302.16748, 845.80457)
+rotation = -1.9815708
+scale = Vector2(7.5745792, 7.5745792)
+texture = ExtResource("8_6c002")
+
+[node name="Bigbush4Bremy9" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="4" unique_id=537764848]
+modulate = Color(0.9214111, 1.3727317, 1.3373387, 1)
+position = Vector2(141.18733, 775.8706)
 rotation = -2.6156178
 scale = Vector2(2, 2)
 texture = ExtResource("8_owrmw")
 
-[node name="Bigbush4Bremy5" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="2" unique_id=2028915032]
+[node name="Bigbush4Bremy5" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="5" unique_id=2028915032]
 modulate = Color(0.9214111, 1.3727317, 1.3373387, 1)
 position = Vector2(-1811.6842, -383.9768)
 rotation = -1.3166173
 scale = Vector2(2, 2)
 texture = ExtResource("8_owrmw")
 
-[node name="Bigbush4Bremy" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="3" unique_id=623098961]
+[node name="Bigbush4Bremy" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="6" unique_id=623098961]
 modulate = Color(0.9214111, 1.3727317, 1.3373387, 1)
 position = Vector2(-1367.0101, 1163.806)
 scale = Vector2(2, 2)
 texture = ExtResource("8_owrmw")
 
-[node name="Bigbush4Bremy2" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="4" unique_id=1733932748]
+[node name="Bigbush4Bremy2" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="7" unique_id=1733932748]
 modulate = Color(0.9214111, 1.3727317, 1.3373387, 1)
 position = Vector2(609.6128, 1076.7184)
 rotation = 0.3174427
 scale = Vector2(2, 2)
 texture = ExtResource("8_owrmw")
 
-[node name="Bigbush4Bremy3" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="5" unique_id=587276965]
+[node name="Bigbush4Bremy3" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="8" unique_id=587276965]
 modulate = Color(0.9214111, 1.3727317, 1.3373387, 1)
 position = Vector2(2161.354, 690.10266)
 rotation = 0.3174427
 scale = Vector2(2, 2)
 texture = ExtResource("8_owrmw")
 
-[node name="Bigbush4Bremy4" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="6" unique_id=2122352495]
+[node name="Bigbush4Bremy4" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="9" unique_id=2122352495]
 modulate = Color(0.9214111, 1.3727317, 1.3373387, 1)
 position = Vector2(-3085.0095, 1311.591)
 rotation = 0.933403
 scale = Vector2(2, 2)
 texture = ExtResource("8_owrmw")
 
-[node name="Bigbush4Bremy7" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="7" unique_id=481173912]
+[node name="Bigbush4Bremy7" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="10" unique_id=481173912]
 modulate = Color(0.9214111, 1.3727317, 1.3373387, 1)
 position = Vector2(1184.9181, 100.28235)
 rotation = -2.3075619
 scale = Vector2(2.7949932, 3.1078045)
 texture = ExtResource("8_owrmw")
 
-[node name="Bigbush4Bremy8" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="8" unique_id=21346228]
+[node name="Bigbush4Bremy8" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="11" unique_id=21346228]
 modulate = Color(0.9214111, 1.3727317, 1.3373387, 1)
 position = Vector2(-3300.0894, 182.09207)
 rotation = -3.8650203
 scale = Vector2(2, 2)
 texture = ExtResource("8_owrmw")
 
-[node name="Bush7Bremy71" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="9" unique_id=1177094903]
+[node name="Bush7Bremy71" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="12" unique_id=1177094903]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(497.13757, 1244.0093)
 rotation = 0.2665977
@@ -167,7 +253,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy72" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="10" unique_id=2092217276]
+[node name="Bush7Bremy72" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="13" unique_id=2092217276]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(708.5759, 1023.9381)
 rotation = -2.8940296
@@ -175,7 +261,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_v = true
 
-[node name="Bush7Bremy73" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="11" unique_id=2033552874]
+[node name="Bush7Bremy73" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="14" unique_id=2033552874]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(885.9232, 1109.0234)
 rotation = 0.2665977
@@ -183,7 +269,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy74" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="12" unique_id=418827624]
+[node name="Bush7Bremy74" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="15" unique_id=418827624]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(1011.7545, 1170.4924)
 rotation = 0.2665977
@@ -191,7 +277,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy75" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="13" unique_id=1836885115]
+[node name="Bush7Bremy75" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="16" unique_id=1836885115]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(1386.7555, 972.3284)
 rotation = 0.2665977
@@ -199,7 +285,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy76" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="14" unique_id=1703577068]
+[node name="Bush7Bremy76" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="17" unique_id=1703577068]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(1854.8989, 793.7193)
 rotation = 0.3700837
@@ -207,7 +293,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy77" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="15" unique_id=735079889]
+[node name="Bush7Bremy77" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="18" unique_id=735079889]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(1482.7208, 1006.2286)
 rotation = 0.2665977
@@ -215,7 +301,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy78" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="16" unique_id=2101018167]
+[node name="Bush7Bremy78" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="19" unique_id=2101018167]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(2344.2444, 944.1988)
 rotation = 1.0531907
@@ -223,7 +309,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy79" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="17" unique_id=95315097]
+[node name="Bush7Bremy79" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="20" unique_id=95315097]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(2287.9583, 1041.8381)
 rotation = 1.0531907
@@ -231,14 +317,14 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy80" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="18" unique_id=267806126]
+[node name="Bush7Bremy80" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="21" unique_id=267806126]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(-337.96637, 1187.7229)
 rotation = -0.51880044
 scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 
-[node name="Bush7Bremy81" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="19" unique_id=1728042549]
+[node name="Bush7Bremy81" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="22" unique_id=1728042549]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(2822.1028, 1099.2732)
 rotation = 0.44377846
@@ -246,7 +332,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy82" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="20" unique_id=392075526]
+[node name="Bush7Bremy82" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="23" unique_id=392075526]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(889.0736, 1179.8179)
 rotation = 0.2665977
@@ -254,7 +340,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy83" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="21" unique_id=1779709086]
+[node name="Bush7Bremy83" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="24" unique_id=1779709086]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(880.80286, 1231.3733)
 rotation = 0.2665977
@@ -262,7 +348,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy84" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="22" unique_id=108593023]
+[node name="Bush7Bremy84" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="25" unique_id=108593023]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(1855.1287, 861.62823)
 rotation = 0.3700837
@@ -270,7 +356,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy85" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="23" unique_id=524537312]
+[node name="Bush7Bremy85" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="26" unique_id=524537312]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(1482.9506, 1074.1375)
 rotation = 0.2665977
@@ -278,7 +364,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy86" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="24" unique_id=742692842]
+[node name="Bush7Bremy86" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="27" unique_id=742692842]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(2344.474, 1012.1077)
 rotation = 1.0531907
@@ -286,7 +372,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy87" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="25" unique_id=336826493]
+[node name="Bush7Bremy87" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="28" unique_id=336826493]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(2822.3325, 1167.1821)
 rotation = 0.44377846
@@ -294,7 +380,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy54" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="26" unique_id=1545244702]
+[node name="Bush7Bremy54" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="29" unique_id=1545244702]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(-2075.1143, 1409.494)
 rotation = 0.5235988
@@ -302,7 +388,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy55" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="27" unique_id=533723093]
+[node name="Bush7Bremy55" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="30" unique_id=533723093]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(-5121.278, 799.1115)
 rotation = -0.0044547007
@@ -310,7 +396,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_v = true
 
-[node name="Bush7Bremy56" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="28" unique_id=1368383551]
+[node name="Bush7Bremy56" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="31" unique_id=1368383551]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(-1686.3285, 1274.5082)
 rotation = 0.5235988
@@ -318,7 +404,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy57" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="29" unique_id=1583517843]
+[node name="Bush7Bremy57" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="32" unique_id=1583517843]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(-1560.4973, 1335.9772)
 rotation = 0.5235988
@@ -326,7 +412,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy58" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="30" unique_id=263850851]
+[node name="Bush7Bremy58" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="33" unique_id=263850851]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(-1185.4963, 1137.8131)
 rotation = 0.5235988
@@ -334,7 +420,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy59" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="31" unique_id=1069666913]
+[node name="Bush7Bremy59" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="34" unique_id=1069666913]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(-717.35284, 959.2041)
 rotation = 0.6270848
@@ -342,7 +428,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy60" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="32" unique_id=895921240]
+[node name="Bush7Bremy60" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="35" unique_id=895921240]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(-1089.531, 1171.7133)
 rotation = 0.5235988
@@ -350,7 +436,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy61" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="33" unique_id=727624771]
+[node name="Bush7Bremy61" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="36" unique_id=727624771]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(-228.00735, 1109.6836)
 rotation = 1.3101918
@@ -358,7 +444,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy62" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="34" unique_id=103716302]
+[node name="Bush7Bremy62" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="37" unique_id=103716302]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(-284.29358, 1207.323)
 rotation = 1.3101918
@@ -366,14 +452,14 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy63" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="35" unique_id=814660810]
+[node name="Bush7Bremy63" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="38" unique_id=814660810]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(-2910.218, 1353.2075)
 rotation = -0.26179937
 scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 
-[node name="Bush7Bremy64" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="36" unique_id=963978689]
+[node name="Bush7Bremy64" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="39" unique_id=963978689]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(249.85103, 1264.7579)
 rotation = 0.70077956
@@ -381,7 +467,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy65" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="37" unique_id=1918623108]
+[node name="Bush7Bremy65" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="40" unique_id=1918623108]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(-1683.1782, 1345.3026)
 rotation = 0.5235988
@@ -389,7 +475,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy66" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="38" unique_id=449786357]
+[node name="Bush7Bremy66" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="41" unique_id=449786357]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(-1691.449, 1396.858)
 rotation = 0.5235988
@@ -397,7 +483,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy67" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="39" unique_id=688826559]
+[node name="Bush7Bremy67" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="42" unique_id=688826559]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(-717.12317, 1027.113)
 rotation = 0.6270848
@@ -405,7 +491,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy68" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="40" unique_id=411851624]
+[node name="Bush7Bremy68" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="43" unique_id=411851624]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(-1089.3013, 1239.6222)
 rotation = 0.5235988
@@ -413,7 +499,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy69" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="41" unique_id=1631641957]
+[node name="Bush7Bremy69" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="44" unique_id=1631641957]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(-227.77766, 1177.5925)
 rotation = 1.3101918
@@ -421,7 +507,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Bush7Bremy70" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="42" unique_id=1592642799]
+[node name="Bush7Bremy70" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="45" unique_id=1592642799]
 modulate = Color(1.7311165, 1.7311165, 1.7311165, 1)
 position = Vector2(250.08073, 1332.6669)
 rotation = 0.70077956
@@ -429,19 +515,16 @@ scale = Vector2(2, 2)
 texture = ExtResource("8_aq54n")
 flip_h = true
 
-[node name="Background3Bremy" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="43" unique_id=129453781]
+[node name="Background3Bremy" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="46" unique_id=129453781]
 modulate = Color(0.45356065, 0.94689053, 0.7251636, 1)
 position = Vector2(-3833.1707, 1019.9796)
 texture = ExtResource("8_7ap3e")
 
-[node name="Background6Bremy" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="44" unique_id=3093717]
+[node name="Background6Bremy" type="Sprite2D" parent="decor/Backgrounds/far/blur_group" index="47" unique_id=3093717]
 modulate = Color(0.78920984, 0.96104246, 0.92954475, 1)
 position = Vector2(-4442.783, 956.64325)
 scale = Vector2(0.99, 0.99)
 texture = ExtResource("8_1dkuk")
-
-[node name="set_editable_on_ready" parent="decor/Backgrounds/far" index="1" unique_id=2030164617]
-script = null
 
 [node name="med" parent="decor/Backgrounds" unique_id=1481708466 instance=ExtResource("5_ne3w6")]
 layer = -20
@@ -449,7 +532,6 @@ follow_viewport_scale = 0.8705506
 _distance = 2.0
 
 [node name="blur_group" parent="decor/Backgrounds/med" index="0" unique_id=114761977]
-modulate = Color(1.6852883, 1.6852883, 1.6852883, 1)
 instance_shader_parameters/blur_amount = 1.6
 
 [node name="Bush7Bremy" type="Sprite2D" parent="decor/Backgrounds/med/blur_group" index="0" unique_id=1043546203]
@@ -927,9 +1009,6 @@ rotation = -0.9749106
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("8_aq54n")
 flip_h = true
-
-[node name="set_editable_on_ready" parent="decor/Backgrounds/med" index="1" unique_id=2030164617]
-script = null
 
 [node name="backgrounds" type="Node" parent="decor/Backgrounds" unique_id=733711942]
 
@@ -1665,189 +1744,191 @@ texture = ExtResource("12_4lgvm")
 z_index = 12
 metadata/_edit_lock_ = true
 
-[node name="Bush7Bremy68" type="Sprite2D" parent="decor/Foregrounds" unique_id=1522639576]
+[node name="stationary" type="Node2D" parent="decor/Foregrounds" unique_id=883758361]
+
+[node name="Bush7Bremy68" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1522639576]
 modulate = Color(0.05713474, 0.45119876, 0.5394669, 1)
 position = Vector2(-1559.5426, 1473.488)
 rotation = -0.76325655
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("8_aq54n")
 
-[node name="Bush7Bremy69" type="Sprite2D" parent="decor/Foregrounds" unique_id=409513250]
+[node name="Bush7Bremy69" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=409513250]
 modulate = Color(0.05713474, 0.45119876, 0.5394669, 1)
 position = Vector2(-2076, 1505)
-rotation = -0.6298371
+rotation = -0.62983704
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("8_aq54n")
 
-[node name="Bush7Bremy70" type="Sprite2D" parent="decor/Foregrounds" unique_id=1840183844]
+[node name="Bush7Bremy70" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1840183844]
 modulate = Color(0.05713474, 0.45119876, 0.5394669, 1)
 position = Vector2(-2469.0002, 1516.9999)
-rotation = -0.6298371
+rotation = -0.62983704
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("8_aq54n")
 
-[node name="Bush7Bremy71" type="Sprite2D" parent="decor/Foregrounds" unique_id=1505866378]
+[node name="Bush7Bremy71" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1505866378]
 modulate = Color(0.05713474, 0.45119876, 0.5394669, 1)
 position = Vector2(-3047.9998, 1498.9999)
-rotation = -0.6298371
+rotation = -0.62983704
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("8_aq54n")
 
-[node name="Bush7Bremy66" type="Sprite2D" parent="decor/Foregrounds" unique_id=1047613362]
+[node name="Bush7Bremy66" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1047613362]
 modulate = Color(0.05713474, 0.45119876, 0.5394669, 1)
 position = Vector2(-407, 1068)
 rotation = -0.66379696
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("8_aq54n")
 
-[node name="Ground5Bremy7" type="Sprite2D" parent="decor/Foregrounds" unique_id=453473202]
+[node name="Ground5Bremy7" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=453473202]
 modulate = Color(0.29282537, 0.5521007, 0.5753648, 1)
 position = Vector2(558, 1081)
 texture = ExtResource("15_70gv0")
 
-[node name="Ground5Bremy" type="Sprite2D" parent="decor/Foregrounds" unique_id=35386815]
+[node name="Ground5Bremy" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=35386815]
 modulate = Color(0.35563233, 0.57609355, 0.5884181, 1)
 position = Vector2(1208, 1050)
 texture = ExtResource("15_70gv0")
 
-[node name="Ground5Bremy2" type="Sprite2D" parent="decor/Foregrounds" unique_id=2117350044]
+[node name="Ground5Bremy2" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=2117350044]
 modulate = Color(0.35563233, 0.57609355, 0.5884181, 1)
 position = Vector2(1595, 1050)
 texture = ExtResource("15_70gv0")
 
-[node name="Ground5Bremy3" type="Sprite2D" parent="decor/Foregrounds" unique_id=1576037758]
+[node name="Ground5Bremy3" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1576037758]
 modulate = Color(0.35563233, 0.57609355, 0.5884181, 1)
 position = Vector2(1875, 967)
 texture = ExtResource("15_70gv0")
 
-[node name="Longmossyrock1Bremy" type="Sprite2D" parent="decor/Foregrounds" unique_id=1989763018]
+[node name="Longmossyrock1Bremy" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1989763018]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1686, 1072)
 rotation = 1.3089969
 texture = ExtResource("24_hplbh")
 
-[node name="Mosscurve1Bremy7" type="Sprite2D" parent="decor/Foregrounds" unique_id=1815599527]
+[node name="Mosscurve1Bremy7" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1815599527]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-1429.5426, 1316.4882)
 scale = Vector2(0.9999997, 0.9999997)
 texture = ExtResource("9_gnqll")
 flip_h = true
 
-[node name="Mosscurve1Bremy8" type="Sprite2D" parent="decor/Foregrounds" unique_id=709372390]
+[node name="Mosscurve1Bremy8" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=709372390]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-1426, 1378)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("9_gnqll")
 flip_h = true
 
-[node name="Mosscurve1Bremy10" type="Sprite2D" parent="decor/Foregrounds" unique_id=1249828941]
+[node name="Mosscurve1Bremy10" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1249828941]
 modulate = Color(0.21666539, 0.4053126, 0.4396651, 1)
 position = Vector2(-966, 1158)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("9_gnqll")
 flip_h = true
 
-[node name="Mosscurve1Bremy9" type="Sprite2D" parent="decor/Foregrounds" unique_id=750332115]
+[node name="Mosscurve1Bremy9" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=750332115]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-2079.0002, 1488.0001)
 rotation = -0.5235988
-scale = Vector2(1.2, 1.2)
+scale = Vector2(1.1999999, 1.1999999)
 texture = ExtResource("9_gnqll")
 
-[node name="Mosscurve1Bremy6" type="Sprite2D" parent="decor/Foregrounds" unique_id=1847850437]
+[node name="Mosscurve1Bremy6" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1847850437]
 position = Vector2(-3018, 1328)
 texture = ExtResource("9_gnqll")
 
-[node name="Mosswall1Bremy" type="Sprite2D" parent="decor/Foregrounds" unique_id=1146389536]
+[node name="Mosswall1Bremy" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1146389536]
 position = Vector2(-4940, 1374)
 rotation = -1.5707964
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy2" type="Sprite2D" parent="decor/Foregrounds" unique_id=816409165]
+[node name="Mosswall1Bremy2" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=816409165]
 position = Vector2(-4702, 1375)
 rotation = -1.5707964
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy3" type="Sprite2D" parent="decor/Foregrounds" unique_id=1684048214]
+[node name="Mosswall1Bremy3" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1684048214]
 position = Vector2(-4400, 1376)
 rotation = -1.5707964
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy4" type="Sprite2D" parent="decor/Foregrounds" unique_id=358171429]
+[node name="Mosswall1Bremy4" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=358171429]
 position = Vector2(-4198, 1376)
 rotation = -1.5707964
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy5" type="Sprite2D" parent="decor/Foregrounds" unique_id=1474684122]
+[node name="Mosswall1Bremy5" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1474684122]
 position = Vector2(-3947, 1188)
 rotation = -1.5707964
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy6" type="Sprite2D" parent="decor/Foregrounds" unique_id=1009272368]
+[node name="Mosswall1Bremy6" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1009272368]
 position = Vector2(-3716, 1186)
 rotation = -1.5707964
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy7" type="Sprite2D" parent="decor/Foregrounds" unique_id=1026916569]
+[node name="Mosswall1Bremy7" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1026916569]
 position = Vector2(-3427, 1189)
 rotation = -1.5707964
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy8" type="Sprite2D" parent="decor/Foregrounds" unique_id=727439491]
+[node name="Mosswall1Bremy8" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=727439491]
 position = Vector2(-3324, 1187)
 rotation = -1.5707964
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosscurve1Bremy4" type="Sprite2D" parent="decor/Foregrounds" unique_id=764353245]
+[node name="Mosscurve1Bremy4" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=764353245]
 modulate = Color(0.2784314, 0.4627451, 0.53333336, 1)
 position = Vector2(-4261, 1273)
 rotation = -0.22772898
 texture = ExtResource("9_gnqll")
 flip_h = true
 
-[node name="Mosswall1Bremy9" type="Sprite2D" parent="decor/Foregrounds" unique_id=23366256]
+[node name="Mosswall1Bremy9" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=23366256]
 self_modulate = Color(0.27450982, 0.58431375, 0.6901961, 1)
 position = Vector2(-4940, 1412)
 rotation = -1.5707964
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy10" type="Sprite2D" parent="decor/Foregrounds" unique_id=1913117104]
+[node name="Mosswall1Bremy10" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1913117104]
 modulate = Color(0.27450982, 0.58431375, 0.6901961, 1)
 position = Vector2(-4702, 1413)
 rotation = -1.5707964
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy11" type="Sprite2D" parent="decor/Foregrounds" unique_id=1051118551]
+[node name="Mosswall1Bremy11" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1051118551]
 modulate = Color(0.27450982, 0.58431375, 0.6901961, 1)
 position = Vector2(-4400, 1414)
 rotation = -1.5707964
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy12" type="Sprite2D" parent="decor/Foregrounds" unique_id=285653892]
+[node name="Mosswall1Bremy12" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=285653892]
 modulate = Color(0.27450982, 0.58431375, 0.6901961, 1)
 position = Vector2(-4198, 1414)
 rotation = -1.5707964
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy13" type="Sprite2D" parent="decor/Foregrounds" unique_id=829402085]
+[node name="Mosswall1Bremy13" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=829402085]
 modulate = Color(0.27450982, 0.58431375, 0.6901961, 1)
 position = Vector2(-3947, 1226)
 rotation = -1.5707964
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy14" type="Sprite2D" parent="decor/Foregrounds" unique_id=15355964]
+[node name="Mosswall1Bremy14" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=15355964]
 modulate = Color(0.27450982, 0.58431375, 0.6901961, 1)
 position = Vector2(-3716, 1224)
 rotation = -1.5707964
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy15" type="Sprite2D" parent="decor/Foregrounds" unique_id=1780243290]
+[node name="Mosswall1Bremy15" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1780243290]
 modulate = Color(0.27450982, 0.58431375, 0.6901961, 1)
 position = Vector2(-3427, 1227)
 rotation = -1.5707964
 texture = ExtResource("14_ef0jt")
 
-[node name="Bush7Bremy67" type="Sprite2D" parent="decor/Foregrounds" unique_id=1115326284]
+[node name="Bush7Bremy67" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1115326284]
 visible = false
 modulate = Color(0.05713474, 0.45119876, 0.5394669, 1)
 position = Vector2(-958.99994, 1250)
@@ -1855,7 +1936,7 @@ rotation = -0.76325655
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("8_aq54n")
 
-[node name="Bush7Bremy72" type="Sprite2D" parent="decor/Foregrounds" unique_id=861048434]
+[node name="Bush7Bremy72" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=861048434]
 visible = false
 modulate = Color(0.05713474, 0.45119876, 0.5394669, 1)
 position = Vector2(-3558, 1235)
@@ -1863,7 +1944,7 @@ rotation = -0.62983704
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("8_aq54n")
 
-[node name="Bush7Bremy73" type="Sprite2D" parent="decor/Foregrounds" unique_id=1339828486]
+[node name="Bush7Bremy73" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1339828486]
 visible = false
 modulate = Color(0.05713474, 0.45119876, 0.5394669, 1)
 position = Vector2(-3765, 1247.0002)
@@ -1871,7 +1952,7 @@ rotation = -0.6962438
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("8_aq54n")
 
-[node name="Bush7Bremy74" type="Sprite2D" parent="decor/Foregrounds" unique_id=1766470758]
+[node name="Bush7Bremy74" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1766470758]
 visible = false
 modulate = Color(0.05713474, 0.45119876, 0.5394669, 1)
 position = Vector2(-4329, 1441.9999)
@@ -1879,7 +1960,7 @@ rotation = -0.82040954
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("8_aq54n")
 
-[node name="Bush7Bremy75" type="Sprite2D" parent="decor/Foregrounds" unique_id=1322490964]
+[node name="Bush7Bremy75" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1322490964]
 visible = false
 modulate = Color(0.05713474, 0.45119876, 0.5394669, 1)
 position = Vector2(-4901, 1456)
@@ -1887,7 +1968,7 @@ rotation = -0.62640643
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("8_aq54n")
 
-[node name="Bush7Bremy76" type="Sprite2D" parent="decor/Foregrounds" unique_id=119472542]
+[node name="Bush7Bremy76" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=119472542]
 visible = false
 modulate = Color(0.05713474, 0.45119876, 0.5394669, 1)
 position = Vector2(-5183.9995, 1365)
@@ -1895,56 +1976,56 @@ rotation = -0.22098982
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("8_aq54n")
 
-[node name="Mosswall1Bremy16" type="Sprite2D" parent="decor/Foregrounds" unique_id=1320123326]
+[node name="Mosswall1Bremy16" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1320123326]
 modulate = Color(0.27450982, 0.58431375, 0.6901961, 1)
 position = Vector2(-3324, 1225)
 rotation = -1.5707964
 texture = ExtResource("14_ef0jt")
 
-[node name="Rockycavern2Bremy3" type="Sprite2D" parent="decor/Foregrounds" unique_id=1798686345]
+[node name="Rockycavern2Bremy3" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1798686345]
 modulate = Color(0.2784314, 0.4627451, 0.53333336, 1)
 position = Vector2(-5275.0005, 1107)
 rotation = -1.4640092
-scale = Vector2(0.99999994, 0.99999994)
+scale = Vector2(0.9999999, 0.9999999)
 texture = ExtResource("13_lbm5l")
 flip_h = true
 
-[node name="Rockycavern2Bremy" type="Sprite2D" parent="decor/Foregrounds" unique_id=429129850]
+[node name="Rockycavern2Bremy" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=429129850]
 modulate = Color(0.2784314, 0.4627451, 0.53333336, 1)
 position = Vector2(-4800, 633)
 texture = ExtResource("13_lbm5l")
 flip_h = true
 
-[node name="Rockycavern2Bremy2" type="Sprite2D" parent="decor/Foregrounds" unique_id=118172721]
+[node name="Rockycavern2Bremy2" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=118172721]
 modulate = Color(0.2775941, 0.46262115, 0.5349058, 1)
 position = Vector2(-3662, 578)
 texture = ExtResource("13_lbm5l")
 
-[node name="Crystalcluster1Bremy" type="Sprite2D" parent="decor/Foregrounds" unique_id=783352655]
+[node name="Crystalcluster1Bremy" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=783352655]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-4505, 1419)
 texture = ExtResource("8_eys4j")
 
-[node name="Mosscurve1Bremy2" type="Sprite2D" parent="decor/Foregrounds" unique_id=728664670]
+[node name="Mosscurve1Bremy2" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=728664670]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-3006, 1315)
 scale = Vector2(1.44, 1.44)
 texture = ExtResource("9_gnqll")
 
-[node name="Mosscurve1Bremy3" type="Sprite2D" parent="decor/Foregrounds" unique_id=1002424347]
+[node name="Mosscurve1Bremy3" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1002424347]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-3031.9998, 1419)
 scale = Vector2(1.44, 1.44)
 texture = ExtResource("9_gnqll")
 
-[node name="Mosscurve1Bremy5" type="Sprite2D" parent="decor/Foregrounds" unique_id=1995902937]
+[node name="Mosscurve1Bremy5" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1995902937]
 modulate = Color(0.06272127, 0.21011662, 0.26621026, 1)
 position = Vector2(-4207, 1325.0001)
 rotation = -0.22772898
 texture = ExtResource("9_gnqll")
 flip_h = true
 
-[node name="Mosswall1Bremy17" type="Sprite2D" parent="decor/Foregrounds" unique_id=1375366512]
+[node name="Mosswall1Bremy17" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1375366512]
 modulate = Color(0, 0, 0, 1)
 self_modulate = Color(0.27450982, 0.58431375, 0.6901961, 1)
 position = Vector2(-4948.4, 1453.6001)
@@ -1952,64 +2033,64 @@ rotation = -1.5707964
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy18" type="Sprite2D" parent="decor/Foregrounds" unique_id=190093785]
+[node name="Mosswall1Bremy18" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=190093785]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-4710.4, 1454.6001)
 rotation = -1.5707964
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy19" type="Sprite2D" parent="decor/Foregrounds" unique_id=44184062]
+[node name="Mosswall1Bremy19" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=44184062]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-4408.4, 1455.6001)
 rotation = -1.5707964
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy20" type="Sprite2D" parent="decor/Foregrounds" unique_id=324907705]
+[node name="Mosswall1Bremy20" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=324907705]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-4206.4, 1455.6001)
 rotation = -1.5707964
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy21" type="Sprite2D" parent="decor/Foregrounds" unique_id=1074907274]
+[node name="Mosswall1Bremy21" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1074907274]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-3935.4, 1261.6001)
 rotation = -1.5707964
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy22" type="Sprite2D" parent="decor/Foregrounds" unique_id=788272821]
+[node name="Mosswall1Bremy22" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=788272821]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-3724.4, 1265.6001)
 rotation = -1.5707964
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy23" type="Sprite2D" parent="decor/Foregrounds" unique_id=1495288881]
+[node name="Mosswall1Bremy23" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1495288881]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-3435.4, 1268.6001)
 rotation = -1.5707964
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("14_ef0jt")
 
-[node name="Mosswall1Bremy24" type="Sprite2D" parent="decor/Foregrounds" unique_id=1341922517]
+[node name="Mosswall1Bremy24" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1341922517]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-3352.4, 1257.6001)
 rotation = -1.5707964
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("14_ef0jt")
 
-[node name="Rockycavern2Bremy4" type="Sprite2D" parent="decor/Foregrounds" unique_id=1373072756]
+[node name="Rockycavern2Bremy4" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1373072756]
 modulate = Color(0.014886577, 0.14672196, 0.22725496, 1)
 position = Vector2(-5391, 1033.9999)
 rotation = -1.4640092
-scale = Vector2(0.9999998, 0.9999998)
+scale = Vector2(0.99999976, 0.99999976)
 texture = ExtResource("13_lbm5l")
 flip_h = true
 
-[node name="Rockycavern2Bremy5" type="Sprite2D" parent="decor/Foregrounds" unique_id=74759346]
+[node name="Rockycavern2Bremy5" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=74759346]
 modulate = Color(0.014886577, 0.14672196, 0.22725496, 1)
 position = Vector2(-5155.9995, 490.99976)
 rotation = -0.4266602
@@ -2017,46 +2098,47 @@ scale = Vector2(0.9999998, 0.9999998)
 texture = ExtResource("13_lbm5l")
 flip_h = true
 
-[node name="Rockycavern2Bremy6" type="Sprite2D" parent="decor/Foregrounds" unique_id=2133172675]
+[node name="Rockycavern2Bremy6" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=2133172675]
 modulate = Color(0.0028694922, 0.04357861, 0.08414825, 1)
 position = Vector2(-4977.9995, 1444.0001)
 rotation = -2.6311872
-scale = Vector2(0.9999998, 0.9999998)
+scale = Vector2(0.99999976, 0.99999976)
 texture = ExtResource("13_lbm5l")
 flip_h = true
 
-[node name="Rockycavern2Bremy7" type="Sprite2D" parent="decor/Foregrounds" unique_id=367936799]
+[node name="Rockycavern2Bremy7" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=367936799]
 modulate = Color(0.0028694922, 0.04357861, 0.08414825, 1)
 position = Vector2(-4332, 1468)
-rotation = -3.7946084
+rotation = 2.488577
 scale = Vector2(0.9999998, 0.9999998)
 texture = ExtResource("13_lbm5l")
 
-[node name="Moss(m)Bremy" type="Sprite2D" parent="decor/Foregrounds" unique_id=582592112]
+[node name="Moss(m)Bremy" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=582592112]
 modulate = Color(0.09112144, 0.09112146, 0.09112144, 1)
 position = Vector2(-902.99994, 1340)
 rotation = 0.2617994
+scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("22_gwvnm")
 
-[node name="Moss(m)Bremy2" type="Sprite2D" parent="decor/Foregrounds" unique_id=1647665771]
+[node name="Moss(m)Bremy2" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1647665771]
 modulate = Color(0.09112144, 0.09112146, 0.09112144, 1)
 position = Vector2(-1100, 1290)
 rotation = 0.7853982
 scale = Vector2(0.605, 0.605)
 texture = ExtResource("22_gwvnm")
 
-[node name="Moss(m)Bremy3" type="Sprite2D" parent="decor/Foregrounds" unique_id=564710613]
+[node name="Moss(m)Bremy3" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=564710613]
 modulate = Color(0.09112144, 0.09112146, 0.09112144, 1)
 position = Vector2(-1134, 1276)
 rotation = 0.7853982
 scale = Vector2(0.605, 0.605)
 texture = ExtResource("22_gwvnm")
 
-[node name="Crystalcluster2Bremy" type="Sprite2D" parent="decor/Foregrounds" unique_id=1979609292]
+[node name="Crystalcluster2Bremy" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1979609292]
 position = Vector2(456, 1037)
 texture = ExtResource("8_nqb5h")
 
-[node name="CrystalBremy8" type="Sprite2D" parent="decor/Foregrounds" unique_id=356875636]
+[node name="CrystalBremy8" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=356875636]
 modulate = Color(0.5750975, 0.67715883, 0.7027806, 1)
 position = Vector2(500.666, 1460.2847)
 rotation = -0.5181411
@@ -2064,15 +2146,15 @@ scale = Vector2(1.3, 1.3)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy9" type="Sprite2D" parent="decor/Foregrounds" unique_id=518448501]
+[node name="CrystalBremy9" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=518448501]
 modulate = Color(0.5750975, 0.67715883, 0.7027806, 1)
 position = Vector2(798.66595, 1450.2845)
-rotation = -0.5852549
-scale = Vector2(1.3, 1.3)
+rotation = -0.58525485
+scale = Vector2(1.3000001, 1.3000001)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy10" type="Sprite2D" parent="decor/Foregrounds" unique_id=1724727666]
+[node name="CrystalBremy10" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1724727666]
 modulate = Color(0.5750975, 0.67715883, 0.7027806, 1)
 position = Vector2(245.66602, 1453.2845)
 rotation = -0.32345548
@@ -2080,15 +2162,15 @@ scale = Vector2(1.3, 1.3)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy11" type="Sprite2D" parent="decor/Foregrounds" unique_id=837241653]
+[node name="CrystalBremy11" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=837241653]
 modulate = Color(0.5750975, 0.67715883, 0.7027806, 1)
 position = Vector2(631.66595, 1451.2845)
-rotation = -0.6335348
+rotation = -0.6335347
 scale = Vector2(1.3, 1.3)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy12" type="Sprite2D" parent="decor/Foregrounds" unique_id=1300206371]
+[node name="CrystalBremy12" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1300206371]
 modulate = Color(0.5750975, 0.67715883, 0.7027806, 1)
 position = Vector2(379.666, 1441.2844)
 rotation = -0.28975856
@@ -2096,46 +2178,46 @@ scale = Vector2(1.3, 1.3)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy13" type="Sprite2D" parent="decor/Foregrounds" unique_id=2083069716]
+[node name="CrystalBremy13" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=2083069716]
 modulate = Color(0.5750975, 0.67715883, 0.7027806, 1)
 position = Vector2(1011.66595, 1432.2845)
-rotation = -0.5852549
-scale = Vector2(1.3, 1.3)
+rotation = -0.58525485
+scale = Vector2(1.3000001, 1.3000001)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy14" type="Sprite2D" parent="decor/Foregrounds" unique_id=712198460]
+[node name="CrystalBremy14" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=712198460]
 modulate = Color(0.5750975, 0.67715883, 0.7027806, 1)
 position = Vector2(96.665924, 1380.2845)
-rotation = -0.052690722
+rotation = -0.052690726
 scale = Vector2(1.3, 1.3)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="Mosscurve1Bremy11" type="Sprite2D" parent="decor/Foregrounds" unique_id=1599837667]
+[node name="Mosscurve1Bremy11" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1599837667]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-1428.3425, 1434.6062)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("9_gnqll")
 flip_h = true
 
-[node name="CrystalBremy30" type="Sprite2D" parent="decor/Foregrounds" unique_id=1829729450]
+[node name="CrystalBremy30" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1829729450]
 modulate = Color(0.5750975, 0.67715883, 0.7027806, 1)
 position = Vector2(96.865875, 1439.4027)
-rotation = -0.052690722
+rotation = -0.052690726
 scale = Vector2(1.3, 1.3)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy15" type="Sprite2D" parent="decor/Foregrounds" unique_id=1418803421]
+[node name="CrystalBremy15" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1418803421]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(389.60266, 1505.6027)
-rotation = -0.69972426
+rotation = -0.6997243
 scale = Vector2(1.3, 1.3)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy16" type="Sprite2D" parent="decor/Foregrounds" unique_id=1859101375]
+[node name="CrystalBremy16" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1859101375]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(687.60254, 1495.6025)
 rotation = -0.7668381
@@ -2143,31 +2225,31 @@ scale = Vector2(1.3, 1.3)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy17" type="Sprite2D" parent="decor/Foregrounds" unique_id=1190044405]
+[node name="CrystalBremy17" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1190044405]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(134.60269, 1498.6025)
 rotation = -0.5050387
-scale = Vector2(1.3, 1.3)
+scale = Vector2(1.3000001, 1.3000001)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy18" type="Sprite2D" parent="decor/Foregrounds" unique_id=2040083830]
+[node name="CrystalBremy18" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=2040083830]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(520.60266, 1496.6025)
 rotation = -0.81511796
-scale = Vector2(1.3, 1.3)
+scale = Vector2(1.3000001, 1.3000001)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy19" type="Sprite2D" parent="decor/Foregrounds" unique_id=652923777]
+[node name="CrystalBremy19" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=652923777]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(268.60257, 1486.6024)
 rotation = -0.47134173
-scale = Vector2(1.3, 1.3)
+scale = Vector2(1.3000001, 1.3000001)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy20" type="Sprite2D" parent="decor/Foregrounds" unique_id=286383318]
+[node name="CrystalBremy20" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=286383318]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(900.60254, 1477.6025)
 rotation = -0.7668381
@@ -2175,15 +2257,15 @@ scale = Vector2(1.3, 1.3)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy21" type="Sprite2D" parent="decor/Foregrounds" unique_id=208599199]
+[node name="CrystalBremy21" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=208599199]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-14.397522, 1425.6025)
 rotation = -0.23427391
-scale = Vector2(1.3, 1.3)
+scale = Vector2(1.2999998, 1.2999998)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy22" type="Sprite2D" parent="decor/Foregrounds" unique_id=874245928]
+[node name="CrystalBremy22" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=874245928]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1450.9327, 1480.9329)
 rotation = -0.7423078
@@ -2191,15 +2273,15 @@ scale = Vector2(1.3, 1.3)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy23" type="Sprite2D" parent="decor/Foregrounds" unique_id=291833303]
+[node name="CrystalBremy23" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=291833303]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1123.8799, 1605.0715)
-rotation = -0.8094216
+rotation = -0.80942154
 scale = Vector2(1.3, 1.3)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy24" type="Sprite2D" parent="decor/Foregrounds" unique_id=726341585]
+[node name="CrystalBremy24" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=726341585]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(570.88007, 1608.0715)
 rotation = -0.5476222
@@ -2207,12 +2289,12 @@ scale = Vector2(1.3, 1.3)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="Ground5Bremy4" type="Sprite2D" parent="decor/Foregrounds" unique_id=1829182060]
+[node name="Ground5Bremy4" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1829182060]
 modulate = Color(0.35563233, 0.57609355, 0.5884181, 1)
 position = Vector2(1610.9998, 1016)
 texture = ExtResource("15_70gv0")
 
-[node name="CrystalBremy25" type="Sprite2D" parent="decor/Foregrounds" unique_id=1580309304]
+[node name="CrystalBremy25" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1580309304]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(956.8801, 1606.0715)
 rotation = -0.8577015
@@ -2220,15 +2302,15 @@ scale = Vector2(1.3, 1.3)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy26" type="Sprite2D" parent="decor/Foregrounds" unique_id=1285897597]
+[node name="CrystalBremy26" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1285897597]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(704.88, 1596.0714)
 rotation = -0.51392525
-scale = Vector2(1.3, 1.3)
+scale = Vector2(1.3000001, 1.3000001)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy27" type="Sprite2D" parent="decor/Foregrounds" unique_id=1395573428]
+[node name="CrystalBremy27" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1395573428]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1109.4044, 1385.4045)
 rotation = -0.9589721
@@ -2236,7 +2318,7 @@ scale = Vector2(1.3, 1.3)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="Ground5Bremy15" type="Sprite2D" parent="decor/Foregrounds" unique_id=1954993813]
+[node name="Ground5Bremy15" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1954993813]
 modulate = Color(0.48876357, 0.82242155, 0.85455436, 1)
 position = Vector2(-3421.0002, 827.00006)
 scale = Vector2(1.3, 1.3)
@@ -2244,7 +2326,7 @@ texture = ExtResource("15_70gv0")
 flip_h = true
 flip_v = true
 
-[node name="CrystalBremy28" type="Sprite2D" parent="decor/Foregrounds" unique_id=1932734497]
+[node name="CrystalBremy28" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1932734497]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1136.0001, 1307.9999)
 rotation = -0.42640793
@@ -2252,7 +2334,7 @@ scale = Vector2(1.3, 1.3)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="CrystalBremy29" type="Sprite2D" parent="decor/Foregrounds" unique_id=225446685]
+[node name="CrystalBremy29" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=225446685]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-69.00003, 1311.0001)
 rotation = 0.2799784
@@ -2260,7 +2342,7 @@ scale = Vector2(1.3, 1.3)
 texture = ExtResource("22_av515")
 flip_h = true
 
-[node name="Ground5Bremy14" type="Sprite2D" parent="decor/Foregrounds" unique_id=1196719328]
+[node name="Ground5Bremy14" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1196719328]
 modulate = Color(0.48876357, 0.82242155, 0.85455436, 1)
 position = Vector2(-3136.0002, 798.00006)
 scale = Vector2(1.3, 1.3)
@@ -2268,7 +2350,7 @@ texture = ExtResource("15_70gv0")
 flip_h = true
 flip_v = true
 
-[node name="Bush7Bremy57" type="Sprite2D" parent="decor/Foregrounds" unique_id=217976810]
+[node name="Bush7Bremy57" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=217976810]
 modulate = Color(0.07732517, 0.5476539, 0.6543211, 1)
 position = Vector2(-1968, -475.0001)
 rotation = 0.82595235
@@ -2276,7 +2358,7 @@ texture = ExtResource("8_aq54n")
 flip_h = true
 flip_v = true
 
-[node name="Bush7Bremy58" type="Sprite2D" parent="decor/Foregrounds" unique_id=485192081]
+[node name="Bush7Bremy58" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=485192081]
 modulate = Color(0.1028718, 0.6439968, 0.76627433, 1)
 position = Vector2(-38, 508.00006)
 rotation = -0.8150373
@@ -2284,7 +2366,7 @@ texture = ExtResource("8_aq54n")
 flip_h = true
 flip_v = true
 
-[node name="Bush7Bremy59" type="Sprite2D" parent="decor/Foregrounds" unique_id=231486490]
+[node name="Bush7Bremy59" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=231486490]
 modulate = Color(0.1028718, 0.6439968, 0.76627433, 1)
 position = Vector2(462.00003, 460)
 rotation = -0.8150373
@@ -2292,7 +2374,7 @@ texture = ExtResource("8_aq54n")
 flip_h = true
 flip_v = true
 
-[node name="Bush7Bremy60" type="Sprite2D" parent="decor/Foregrounds" unique_id=1906576193]
+[node name="Bush7Bremy60" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1906576193]
 modulate = Color(0.1028718, 0.6439968, 0.76627433, 1)
 position = Vector2(1082, 402.99997)
 rotation = -0.6945124
@@ -2300,7 +2382,7 @@ texture = ExtResource("8_aq54n")
 flip_h = true
 flip_v = true
 
-[node name="Bush7Bremy62" type="Sprite2D" parent="decor/Foregrounds" unique_id=2022901726]
+[node name="Bush7Bremy62" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=2022901726]
 modulate = Color(0.1028718, 0.6439968, 0.76627433, 1)
 position = Vector2(1974.0002, 564)
 rotation = -0.40568203
@@ -2309,36 +2391,37 @@ texture = ExtResource("8_aq54n")
 flip_h = true
 flip_v = true
 
-[node name="Bush7Bremy63" type="Sprite2D" parent="decor/Foregrounds" unique_id=1635920329]
+[node name="Bush7Bremy63" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1635920329]
 modulate = Color(0.05713474, 0.45119876, 0.5394669, 1)
 position = Vector2(2033, 1001.0002)
 rotation = -0.77424496
-scale = Vector2(0.99999994, 0.99999994)
+scale = Vector2(0.9999999, 0.9999999)
 texture = ExtResource("8_aq54n")
 
-[node name="Bush7Bremy65" type="Sprite2D" parent="decor/Foregrounds" unique_id=187507880]
+[node name="Bush7Bremy65" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=187507880]
 modulate = Color(0.05713474, 0.45119876, 0.5394669, 1)
 position = Vector2(1283.0001, 1044.0002)
 rotation = -0.774245
 scale = Vector2(0.76500016, 0.76500016)
 texture = ExtResource("8_aq54n")
 
-[node name="Bush7Bremy64" type="Sprite2D" parent="decor/Foregrounds" unique_id=828324346]
+[node name="Bush7Bremy64" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=828324346]
 modulate = Color(0.05713474, 0.45119876, 0.5394669, 1)
 position = Vector2(1606, 1112)
 rotation = -0.77424496
-scale = Vector2(0.99999994, 0.99999994)
+scale = Vector2(0.9999999, 0.9999999)
 texture = ExtResource("8_aq54n")
 
-[node name="Bush7Bremy61" type="Sprite2D" parent="decor/Foregrounds" unique_id=1937096040]
+[node name="Bush7Bremy61" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1937096040]
 modulate = Color(0.1028718, 0.6439968, 0.76627433, 1)
 position = Vector2(1579.9999, 466.99994)
 rotation = -0.40568203
+scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("8_aq54n")
 flip_h = true
 flip_v = true
 
-[node name="Bush7Bremy54" type="Sprite2D" parent="decor/Foregrounds" unique_id=1731093493]
+[node name="Bush7Bremy54" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1731093493]
 modulate = Color(0.07732517, 0.5476539, 0.6543211, 1)
 position = Vector2(-1023, 509)
 rotation = -0.40355402
@@ -2346,15 +2429,16 @@ texture = ExtResource("8_aq54n")
 flip_h = true
 flip_v = true
 
-[node name="Bush7Bremy55" type="Sprite2D" parent="decor/Foregrounds" unique_id=1672110958]
+[node name="Bush7Bremy55" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1672110958]
 modulate = Color(0.07732517, 0.5476539, 0.6543211, 1)
 position = Vector2(-1484, 287.99997)
 rotation = -0.043636695
+scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("8_aq54n")
 flip_h = true
 flip_v = true
 
-[node name="Bush7Bremy56" type="Sprite2D" parent="decor/Foregrounds" unique_id=1838524435]
+[node name="Bush7Bremy56" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1838524435]
 modulate = Color(0.07732517, 0.5476539, 0.6543211, 1)
 position = Vector2(-1755, -64)
 rotation = 0.25897527
@@ -2362,13 +2446,70 @@ texture = ExtResource("8_aq54n")
 flip_h = true
 flip_v = true
 
-[node name="Bush7Bremy53" type="Sprite2D" parent="decor/Foregrounds" unique_id=1168936534]
+[node name="Bush7Bremy53" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1168936534]
 modulate = Color(0.07732517, 0.5476539, 0.6543211, 1)
 position = Vector2(-521, 604)
 rotation = -0.71071005
 texture = ExtResource("8_aq54n")
 flip_h = true
 flip_v = true
+
+[node name="close" parent="decor/Foregrounds" unique_id=613064469 instance=ExtResource("5_ne3w6")]
+layer = 10
+follow_viewport_scale = 1.0717734
+_distance = -1.0
+
+[node name="blur_group" parent="decor/Foregrounds/close" index="0" unique_id=114761977]
+modulate = Color(0, 0, 0, 1)
+instance_shader_parameters/blur_amount = 0.0
+
+[node name="Sprite2D" type="Sprite2D" parent="decor/Foregrounds/close/blur_group" index="0" unique_id=754652151]
+position = Vector2(1622.5444, 1096.3137)
+texture = ExtResource("32_kbsrg")
+
+[node name="Sprite2D2" type="Sprite2D" parent="decor/Foregrounds/close/blur_group" index="1" unique_id=1687924487]
+position = Vector2(-457.18628, 1054.3274)
+rotation = -0.4559319
+texture = ExtResource("32_kbsrg")
+
+[node name="Sprite2D3" type="Sprite2D" parent="decor/Foregrounds/close/blur_group" index="2" unique_id=1682484597]
+position = Vector2(-2787.9026, 1992.0251)
+rotation = -0.09592351
+texture = ExtResource("14_hplbh")
+
+[node name="Sprite2D4" type="Sprite2D" parent="decor/Foregrounds/close/blur_group" index="3" unique_id=649893578]
+position = Vector2(-3970.9888, 1131.7688)
+rotation = -0.09592351
+texture = ExtResource("33_iq0op")
+
+[node name="Sprite2D5" type="Sprite2D" parent="decor/Foregrounds/close/blur_group" index="4" unique_id=1716367187]
+position = Vector2(-1922.0479, 1399.5493)
+rotation = -0.09592351
+texture = ExtResource("33_iq0op")
+
+[node name="Sprite2D6" type="Sprite2D" parent="decor/Foregrounds/close/blur_group" index="5" unique_id=1494655360]
+position = Vector2(-1206.4116, 1335.1702)
+rotation = -0.81350625
+texture = ExtResource("34_iq0op")
+
+[node name="very close" parent="decor/Foregrounds" unique_id=1697238529 instance=ExtResource("5_ne3w6")]
+layer = 50
+follow_viewport_scale = 1.4142135
+_distance = -5.0
+blur_foreground_amount = 3.0
+
+[node name="blur_group" parent="decor/Foregrounds/very close" index="0" unique_id=114761977]
+modulate = Color(-4, -4, -4, 1)
+instance_shader_parameters/blur_amount = 3.0
+
+[node name="Sprite2D" type="Sprite2D" parent="decor/Foregrounds/very close/blur_group" index="0" unique_id=1815350248]
+position = Vector2(1336.4318, 954.5942)
+texture = ExtResource("32_kbsrg")
+
+[node name="Sprite2D2" type="Sprite2D" parent="decor/Foregrounds/very close/blur_group" index="1" unique_id=2091379790]
+position = Vector2(-3570.8892, 1235.3157)
+scale = Vector2(1.708107, 1.708107)
+texture = ExtResource("32_kbsrg")
 
 [node name="foreground tilemap" type="TileMapLayer" parent="." unique_id=1584873941]
 modulate = Color(0, 0, 0, 1)
@@ -2378,7 +2519,42 @@ tile_map_data = PackedByteArray("AABGAAcAAAABAAAAAABGAAgAAAABAAAAAABGAAkAAAABAAA
 tile_set = SubResource("TileSet_aga07")
 metadata/_edit_lock_ = true
 
-[node name="JadeVeilBase" parent="." unique_id=1654836636 instance=ExtResource("8_m7oqc")]
+[node name="Postprocessing" type="Node2D" parent="." unique_id=1372416193]
+
+[node name="JadeVeilBase" parent="Postprocessing" unique_id=1654836636 instance=ExtResource("8_m7oqc")]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Postprocessing" unique_id=1577861792]
+position = Vector2(2165, -994.00024)
+rotation = 1.3606445
+amount = 200
+texture = ExtResource("36_6c002")
+lifetime = 25.0
+preprocess = 25.0
+visibility_rect = Rect2(-2250, -100, 4500, 8000)
+process_material = SubResource("ParticleProcessMaterial_dk0nl")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="Postprocessing" unique_id=363023461]
+position = Vector2(2165, -994.00024)
+rotation = 1.3606445
+amount = 200
+texture = ExtResource("37_6bx2x")
+lifetime = 25.0
+preprocess = 25.0
+visibility_rect = Rect2(-2250, -100, 4500, 8000)
+process_material = SubResource("ParticleProcessMaterial_c4hp1")
+
+[node name="GPUParticles2D3" type="GPUParticles2D" parent="Postprocessing" unique_id=1089929790]
+z_index = 14
+position = Vector2(2165, -994.00024)
+rotation = 1.3606445
+amount = 100
+texture = ExtResource("38_06rkk")
+lifetime = 20.0
+preprocess = 10.0
+visibility_rect = Rect2(-2250, -100, 4500, 8000)
+process_material = SubResource("ParticleProcessMaterial_c4xc5")
 
 [editable path="decor/Backgrounds/far"]
 [editable path="decor/Backgrounds/med"]
+[editable path="decor/Foregrounds/close"]
+[editable path="decor/Foregrounds/very close"]

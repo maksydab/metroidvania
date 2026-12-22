@@ -7,6 +7,10 @@ extends CanvasLayer
 ## and more negative numbers mean closer to the camera
 @export var _distance: float = 0: set = _update_distance
 @export_group("Distance Configurations")
+@export_range(0.0, 8.0, 0.1) var blur_foreground_amount: float = 0.0:
+	set(value):
+		blur_foreground_amount = value
+		_update_distance_visual()
 ## User-defined minimum distance value
 @export var _distance_min: float = -10:
 	set(value):
@@ -53,18 +57,27 @@ func _update_distance(new_distance: float) -> void:
 func _update_distance_visual() -> void:
 	if not is_instance_valid(_blur_group):
 		return
+
 	if _distance_min >= _distance_max:
-		push_error("_distance_min ", _distance_min, " must be less than _distance_max ", _distance_max)
+		push_error("_distance_min must be less than _distance_max")
 		return
-	# Blur layers in the background
+
 	if _distance > 0:
-		_blur_group.set_instance_shader_parameter("blur_amount", remap(_distance, 0, _distance_max, 0, 8))
+		_blur_group.set_instance_shader_parameter(
+			"blur_amount",
+			remap(_distance, 0, _distance_max, 0, 8)
+		)
 		_blur_group.modulate = Color.WHITE
-	# Darken layers in the foreground
 	else:
-		_blur_group.set_instance_shader_parameter("blur_amount", 0)
-		_blur_group.modulate = lerp(Color.WHITE, Color.BLACK, \
-			remap(_distance, 0, _foreground_darken_distance_min, 0, 1))
+		_blur_group.set_instance_shader_parameter(
+			"blur_amount",
+			blur_foreground_amount
+		)
+		_blur_group.modulate = lerp(
+			Color.WHITE,
+			Color.BLACK,
+			remap(_distance, 0, _foreground_darken_distance_min, 0, 1)
+		)
 
 ## Update the rate at which the layer follows the camera
 func _update_parallax_scale() -> void:

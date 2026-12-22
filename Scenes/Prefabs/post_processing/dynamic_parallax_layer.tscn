@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://csbgg8hfd4ql0"]
 
-[ext_resource type="Script" uid="uid://bewq7hfchjaog" path="res://scenes/prefabs/post_processing/dynamic_parallax_layer.gd" id="1_fk720"]
-[ext_resource type="Shader" uid="uid://bblk03rw54bcc" path="res://scripts/shader/mipmap_blur.gdshader" id="1_gqxr8"]
-[ext_resource type="Script" uid="uid://b1p0eme1f1tsm" path="res://scripts/set_editable_on_ready.gd" id="2_0hypa"]
+[ext_resource type="Script" uid="uid://bewq7hfchjaog" path="res://Scenes/Prefabs/post_processing/dynamic_parallax_layer.gd" id="1_fk720"]
+[ext_resource type="Shader" uid="uid://bblk03rw54bcc" path="res://Scripts/shader/mipmap_blur.gdshader" id="1_gqxr8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0hypa"]
 shader = ExtResource("1_gqxr8")
@@ -19,8 +18,3 @@ material = SubResource("ShaderMaterial_0hypa")
 instance_shader_parameters/blur_amount = 0
 use_mipmaps = true
 metadata/_edit_lock_ = true
-
-[node name="set_editable_on_ready" type="Node" parent="." unique_id=2030164617 node_paths=PackedStringArray("_target_node")]
-script = ExtResource("2_0hypa")
-_target_node = NodePath("..")
-metadata/_custom_type_script = "uid://b1p0eme1f1tsm"
