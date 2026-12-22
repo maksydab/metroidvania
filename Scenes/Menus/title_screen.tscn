@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://datl15mq5h2yv" path="res://Scripts/systems/UI/components/button/button.tscn" id="3_o1bum"]
 [ext_resource type="PackedScene" uid="uid://bllcto72dokta" path="res://Scripts/systems/UI/components/save_choose/save_choose.tscn" id="5_uo7yt"]
 [ext_resource type="PackedScene" uid="uid://bjlefb8wc14fb" path="res://Scripts/systems/UI/components/Key_choice/key_choice.tscn" id="6_qrrr1"]
+[ext_resource type="PackedScene" uid="uid://bcxki1np5g25i" path="res://Scripts/systems/Levels/Level_subsystems/Music.tscn" id="8_wqk6i"]
 
 [node name="Title Screen" type="Control" unique_id=1027097092]
 layout_mode = 3
@@ -450,6 +451,9 @@ offset_bottom = 16.5
 grow_vertical = 2
 action = "jump"
 display_name = "Jump"
+
+[node name="Music" parent="." unique_id=516675177 instance=ExtResource("8_wqk6i")]
+music_path = "res://assets/music/starfall-naydrak.mp3"
 
 [connection signal="pressed" from="main/Selectable/play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="main/Selectable2/Settings" to="." method="_on_settings_pressed"]

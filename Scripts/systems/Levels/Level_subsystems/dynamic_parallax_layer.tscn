@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://by3miqgrrgvyx"]
+[gd_scene format=3 uid="uid://cyod3o7dr47qh"]
 
 [ext_resource type="Script" uid="uid://bewq7hfchjaog" path="res://Scenes/Prefabs/post_processing/dynamic_parallax_layer.gd" id="1_fk720"]
 [ext_resource type="Shader" uid="uid://bblk03rw54bcc" path="res://Scripts/shader/mipmap_blur.gdshader" id="1_gqxr8"]

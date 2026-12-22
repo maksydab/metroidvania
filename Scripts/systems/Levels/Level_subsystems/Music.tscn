@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bcxki1np5g25i"]
+
+[ext_resource type="Script" uid="uid://dsx3t7dfoc7pi" path="res://Scripts/systems/Levels/Level_subsystems/music.gd" id="1_cb5up"]
+
+[node name="Music" type="Node" unique_id=516675177 groups=["Music"]]
+script = ExtResource("1_cb5up")
