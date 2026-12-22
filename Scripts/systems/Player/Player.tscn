@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bg5kygks3tnev" path="res://Scripts/systems/Player/Player.gd" id="1_7bpgx"]
 [ext_resource type="Script" uid="uid://cw5aiepjv0dbg" path="res://Scripts/systems/Player/player_stats.gd" id="2_xfnku"]
+[ext_resource type="Texture2D" uid="uid://nsrp2f0lffp0" path="res://Graphics/misc/particles/particle2.png" id="3_jcd48"]
 [ext_resource type="Texture2D" uid="uid://drgbww12hoasb" path="res://Graphics/player/luna idle spritesheet.png" id="3_xfnku"]
 [ext_resource type="Texture2D" uid="uid://c7gtsvbktlcg" path="res://Graphics/player/luna spritesheet fall.png" id="4_aga07"]
 [ext_resource type="Texture2D" uid="uid://bgykb3qe1bv3f" path="res://Graphics/player/luna spritesheet jump.png" id="4_fdolc"]
@@ -394,6 +395,11 @@ z_index = 1
 script = ExtResource("1_7bpgx")
 stats = SubResource("Resource_3wppj")
 
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1300728386]
+modulate = Color(0.72041476, 0.9360573, 0.9565948, 0.24705882)
+scale = Vector2(20.41, 20.41)
+texture = ExtResource("3_jcd48")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1436218379]
 position = Vector2(-1, 5)
 shape = SubResource("CapsuleShape2D_rinbk")
@@ -406,7 +412,8 @@ vframes = 5
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1608902686]
 position = Vector2(0, -117)
-zoom = Vector2(0.8, 0.8)
+offset = Vector2(0, -64)
+zoom = Vector2(0.76, 0.76)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1495334528]
 libraries/ = SubResource("AnimationLibrary_fdolc")
