@@ -47,18 +47,6 @@ func physics_update(player: Player, delta: float) -> void:
 #endregion
 
 #region Animation
-func animation(player: Player) -> Dictionary:
-	if player.wall.kick_phase == 0:
-		return PlayerAnimator.pose(0.82, 1.10, -8.0 * float(player.facing), 0.0, {
-			"hands_visible": true,
-			"hand_l": Vector2(-14.0, -10.0),
-			"hand_r": Vector2(18.0, -2.0),
-		})
-	var span: float = maxf(player.config.wall_kick_seconds - player.config.wall_kick_windup_seconds, 0.001)
-	var t: float = 1.0 - clampf(player.wall.kick_timer / span, 0.0, 1.0)
-	return PlayerAnimator.pose(lerpf(0.78, 1.12, t), lerpf(1.32, 0.92, t), 360.0 * t * float(player.facing), 0.0, {
-		"hands_visible": true,
-		"hand_l": Vector2(-24.0, -6.0),
-		"hand_r": Vector2(24.0, -6.0),
-	})
+func animation(player: Player) -> String:
+	return "wall_kick"
 #endregion

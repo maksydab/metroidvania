@@ -23,10 +23,6 @@ func physics_update(player: Player, delta: float) -> void:
 #endregion
 
 #region Animation
-func animation(_player: Player) -> Dictionary:
-	return PlayerAnimator.pose(0.90, 1.08, 0.0, 0.0, {
-		"hands_visible": true,
-		"hand_l": Vector2(-10.0, -18.0),
-		"hand_r": Vector2(10.0, -18.0),
-	})
+func animation(_player: Player) -> String:
+	return "ledge_grab"
 #endregion

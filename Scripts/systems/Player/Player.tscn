@@ -1,56 +1,225 @@
 [gd_scene format=3 uid="uid://chtqlxtpp3rhp"]
 
 [ext_resource type="Script" uid="uid://cgbljjnleql2a" path="res://Scripts/systems/Player/player.gd" id="1_i2n3m"]
-[ext_resource type="Texture2D" uid="uid://d0ny5uw26ubxf" path="res://icon.svg" id="2_icon"]
 [ext_resource type="Resource" uid="uid://6pyiwed1rooo" path="res://Scripts/systems/Player/player_stats.tres" id="2_xs7rb"]
-[ext_resource type="Script" uid="uid://dwgkik2nflsaw" path="res://Scripts/systems/Player/player_animator.gd" id="4_i5d6h"]
+[ext_resource type="Texture2D" uid="uid://drgbww12hoasb" path="res://Graphics/player/luna idle spritesheet.png" id="3_pxfvi"]
 [ext_resource type="Script" uid="uid://70on75004vmu" path="res://Scripts/systems/Player/sensors/player_sensors.gd" id="5_fdolc"]
 [ext_resource type="Script" uid="uid://dix8ery4y3pcl" path="res://Scripts/systems/Player/sensors/ray_sensor_2d.gd" id="6_pxfvi"]
 [ext_resource type="Script" uid="uid://dhr4vd5ceilud" path="res://Scripts/systems/Player/camera_controller.gd" id="7_aga07"]
+[ext_resource type="Texture2D" uid="uid://djaexxhjjnnvt" path="res://Graphics/player/lunariawalk-palcov.png" id="7_jcd48"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(28, 30)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_agmal"]
+radius = 25.0
+height = 104.0
+
+[sub_resource type="Animation" id="Animation_aga07"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_pxfvi")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visual:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visual:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_pxfvi"]
+resource_name = "idle"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_pxfvi")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visual:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visual:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2, 0.26666668, 0.33333334, 0.4, 0.46666667, 0.53333336, 0.6, 0.6666667, 0.73333335, 0.8, 0.8666667, 0.93333334, 1, 1.0666667, 1.1333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+}
+
+[sub_resource type="Animation" id="Animation_mha87"]
+resource_name = "run"
+
+[sub_resource type="Animation" id="Animation_5oxwp"]
+resource_name = "walk"
+length = 0.8333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual:vframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visual:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.08372447, 0.16512325, 0.24884772, 0.33722353, 0.42327368, 0.50467247, 0.58839697, 0.67444706, 0.75584584),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visual:texture")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_jcd48")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aga07"]
+_data = {
+&"RESET": SubResource("Animation_aga07"),
+&"idle": SubResource("Animation_pxfvi"),
+&"run": SubResource("Animation_mha87"),
+&"walk": SubResource("Animation_5oxwp")
+}
 
 [node name="Player" type="CharacterBody2D" unique_id=364355628]
-scale = Vector2(2.5, 2.5)
 script = ExtResource("1_i2n3m")
 config = ExtResource("2_xs7rb")
+beam_unlocked = true
+hallowing_unlocked = true
+dash_unlocked = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2005145553]
-shape = SubResource("RectangleShape2D_body")
+position = Vector2(-3, 8)
+shape = SubResource("CapsuleShape2D_agmal")
 
 [node name="Visual" type="Sprite2D" parent="." unique_id=2097778530]
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("2_icon")
-
-[node name="Animator" type="Node2D" parent="." unique_id=2100000001]
-script = ExtResource("4_i5d6h")
+position = Vector2(-1.9999998, -3)
+scale = Vector2(0.573, 0.5730001)
+texture = ExtResource("3_pxfvi")
 
 [node name="Sensors" type="Node2D" parent="." unique_id=2100000002]
 script = ExtResource("5_fdolc")
 
 [node name="WallRay" type="RayCast2D" parent="Sensors" unique_id=2100000003]
-target_position = Vector2(18, 0)
+target_position = Vector2(39, 0)
 script = ExtResource("6_pxfvi")
 
 [node name="LedgeHandRay" type="RayCast2D" parent="Sensors" unique_id=2100000004]
 position = Vector2(0, -10)
-target_position = Vector2(18, 0)
+target_position = Vector2(41, 0)
 script = ExtResource("6_pxfvi")
 
 [node name="LedgeHeadRay" type="RayCast2D" parent="Sensors" unique_id=2100000005]
 position = Vector2(0, -24)
-target_position = Vector2(18, 0)
+target_position = Vector2(41, 0)
 script = ExtResource("6_pxfvi")
 
 [node name="LedgeFloorRay" type="RayCast2D" parent="Sensors" unique_id=2100000006]
-position = Vector2(0, -26)
-target_position = Vector2(0, 30)
+position = Vector2(0, -40)
+target_position = Vector2(0, 41)
 script = ExtResource("6_pxfvi")
 
 [node name="CeilingRay" type="RayCast2D" parent="Sensors" unique_id=2100000007]
 position = Vector2(0, -14)
-target_position = Vector2(0, -64)
+target_position = Vector2(0, -93)
 script = ExtResource("6_pxfvi")
 
 [node name="BeamPredictRay" type="RayCast2D" parent="Sensors" unique_id=2100000008]
@@ -60,7 +229,7 @@ script = ExtResource("6_pxfvi")
 
 [node name="DustBurst" type="CPUParticles2D" parent="." unique_id=1489519614]
 top_level = true
-position = Vector2(0, 14)
+position = Vector2(-1, 60)
 emitting = false
 amount = 10
 lifetime = 0.35
@@ -76,7 +245,7 @@ scale_amount_max = 4.0
 color = Color(0.9, 0.86, 0.78, 0.9)
 
 [node name="DashTrail" type="CPUParticles2D" parent="." unique_id=1637699684]
-position = Vector2(0, 2)
+position = Vector2(-2, 59)
 emitting = false
 amount = 16
 lifetime = 0.22
@@ -85,12 +254,12 @@ spread = 18.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 30.0
 initial_velocity_max = 70.0
-scale_amount_min = 2.0
-scale_amount_max = 3.5
+scale_amount_min = 5.0
+scale_amount_max = 6.5
 color = Color(0.85, 0.93, 1, 0.75)
 
 [node name="RunTrail" type="CPUParticles2D" parent="." unique_id=1637699685]
-position = Vector2(0, 8)
+position = Vector2(-2, 59)
 emitting = false
 lifetime = 0.25
 direction = Vector2(-1, 0)
@@ -103,7 +272,7 @@ scale_amount_max = 2.5
 color = Color(0.9, 0.88, 0.8, 0.55)
 
 [node name="WallSlideDust" type="CPUParticles2D" parent="." unique_id=1350761072]
-position = Vector2(-10, 0)
+position = Vector2(-28, 0)
 emitting = false
 amount = 10
 lifetime = 0.28
@@ -117,7 +286,7 @@ scale_amount_max = 3.0
 color = Color(0.92, 0.88, 0.8, 0.7)
 
 [node name="HallowingDust" type="CPUParticles2D" parent="." unique_id=1350761073]
-position = Vector2(0, 10)
+position = Vector2(-2, 59)
 emitting = false
 amount = 40
 lifetime = 0.45
@@ -133,3 +302,6 @@ color = Color(0.9, 0.86, 0.78, 0.9)
 [node name="PlatformerCamera" type="Camera2D" parent="." unique_id=2022400392]
 script = ExtResource("7_aga07")
 metadata/_custom_type_script = "uid://dhr4vd5ceilud"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1936454289]
+libraries/ = SubResource("AnimationLibrary_aga07")

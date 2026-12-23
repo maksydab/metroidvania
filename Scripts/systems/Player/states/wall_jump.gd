@@ -28,11 +28,6 @@ func enter(player: Player) -> void:
 #endregion
 
 #region Animation
-func animation(player: Player) -> Dictionary:
-	var t: float = 1.0 - clampf(player.wall.jump_timer / player.config.wall_lock_seconds, 0.0, 1.0)
-	return PlayerAnimator.pose(lerpf(1.16, 0.86, t), lerpf(0.86, 1.16, t), lerpf(-14.0, 10.0, t) * float(player.facing), 0.0, {
-		"hands_visible": true,
-		"hand_l": Vector2(-22.0, -8.0 + t * 4.0),
-		"hand_r": Vector2(22.0, -4.0 - t * 2.0),
-	})
+func animation(player: Player) -> String:
+	return "wall_jump"
 #endregion

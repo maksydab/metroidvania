@@ -6,3 +6,4 @@
 script = ExtResource("1_ggwqc")
 walk_speed = 450.0
 run_speed = 650.0
+jump_velocity = 1100.0

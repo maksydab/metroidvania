@@ -60,10 +60,12 @@ func physics_update(player: Player, delta: float) -> void:
 #endregion
 
 #region Animation
-func animation(_player: Player) -> Dictionary:
-	return PlayerAnimator.pose(1.8, 0.12, 0.0, 0.0, {
-		"hands_visible": true,
-		"hand_l": Vector2(-26.0, 10.0),
-		"hand_r": Vector2(26.0, 10.0),
-	})
+func animation(player: Player) -> String:
+	var elapsed: float = player.config.hallowing_buried_max_seconds- player.hallowing.buried_timer
+	var phase_t: float = minf(0.25, player.config.hallowing_buried_max_seconds * 0.2)
+	if elapsed < phase_t:
+		return "hallowing_enter"
+	if player.hallowing.buried_timer < phase_t:
+		return "hallowing_exit"
+	return "hallowing_dur"
 #endregion

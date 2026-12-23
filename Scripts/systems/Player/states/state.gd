@@ -15,6 +15,6 @@ func physics_update(_player: Player, _delta: float) -> void:
 #endregion
 
 #region Animation
-func animation(_player: Player) -> Dictionary:
-	return PlayerAnimator.pose()
+func animation(_player: Player) -> String:
+	return "idle"
 #endregion

@@ -39,11 +39,6 @@ func physics_update(player: Player, delta: float) -> void:
 #endregion
 
 #region Animation
-func animation(player: Player) -> Dictionary:
-	var t: float = 1.0 - clampf(player.dash.timer / player.config.dash_seconds, 0.0, 1.0)
-	return PlayerAnimator.pose(lerpf(1.25, 1.05, t), lerpf(0.78, 0.95, t), lerpf(6.0, 2.0, t) * float(player.facing), 0.0, {
-		"hands_visible": true,
-		"hand_l": Vector2(-26.0, 6.0),
-		"hand_r": Vector2(-10.0, 4.0),
-	})
+func animation(player: Player) -> String:
+	return "dash"
 #endregion

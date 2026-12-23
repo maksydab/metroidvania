@@ -23,10 +23,6 @@ func physics_update(player: Player, delta: float) -> void:
 #endregion
 
 #region Animation
-func animation(player: Player) -> Dictionary:
-	return PlayerAnimator.pose(0.82, 1.10, -8.0 * float(player.facing), 0.0, {
-		"hands_visible": true,
-		"hand_l": Vector2(-14.0, -10.0),
-		"hand_r": Vector2(18.0, -2.0),
-	})
+func animation(player: Player) -> String:
+	return "wall_slide"
 #endregion

@@ -11,11 +11,6 @@ func enter(player: Player) -> void:
 #endregion
 
 #region Animation
-func animation(player: Player) -> Dictionary:
-	var t: float = clampf(player.land_timer / player.config.land_seconds, 0.0, 1.0)
-	return PlayerAnimator.pose(1.0 + 0.18 * t, 1.0 - 0.16 * t, 0.0, 0.0, {
-		"hands_visible": true,
-		"hand_l": Vector2(-22.0, 4.0 + t * 4.0),
-		"hand_r": Vector2(22.0, 4.0 + t * 4.0),
-	})
+func animation(player: Player) -> String:
+	return "landing"
 #endregion

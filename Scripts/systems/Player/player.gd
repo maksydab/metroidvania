@@ -18,7 +18,6 @@ const ACTION_BEAM: String = "beam_skill"
 @export var dash_unlocked: bool = false
 
 @onready var visual: Sprite2D = $Visual
-@onready var animator: PlayerAnimator = $Animator
 @onready var sensors_node: PlayerSensors = $Sensors
 @onready var dust_burst: CPUParticles2D = $DustBurst
 @onready var dash_trail: CPUParticles2D = $DashTrail
@@ -81,7 +80,6 @@ func _ready() -> void:
 		config = PlayerConfig.new()
 	
 	_setup_collision_shapes()
-	animator.setup(visual, config)
 	fx.setup(dust_burst, dash_trail, run_trail, wall_slide_dust, hallowing_dust, func() -> int: return facing)
 	sensors_node.configure(config, self)
 	sensors_node.set_facing(facing)
@@ -442,11 +440,11 @@ func _process(delta: float) -> void:
 	
 	anim_clock += delta
 	
-	var anim: Dictionary = sm.current_state.animation(self) if sm.current_state != null else {"sx": 1.0, "sy": 1.0, "rot_deg": 0.0}
+	var anim: String = sm.current_state.animation(self) if sm.current_state != null else "idle"
 	var buried: bool = sm.current_name == &"hallowing_buried"
 	var buried_ratio: float = 1.0
-	
+	$AnimationPlayer.play(anim)
+	$Visual.flip_h = facing>0
 	if buried and config != null:
 		buried_ratio = clampf(hallowing.buried_timer / config.hallowing_buried_max_seconds, 0.0, 1.0)
-	animator.apply(anim, facing, delta, buried, buried_ratio)
 #endregion

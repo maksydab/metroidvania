@@ -51,14 +51,6 @@ func physics_update(player: Player, delta: float) -> void:
 #endregion
 
 #region Animation
-func animation(player: Player) -> Dictionary:
-	var dir := player.velocity.normalized() if player.velocity.length() > 0.001 else Vector2(float(player.facing), -1.0).normalized()
-	var angle := rad_to_deg(dir.angle())
-	# Simple stretch in movement direction.
-	return PlayerAnimator.pose(1.35, 0.55, angle, 0.0, {
-		"hands_visible": true,
-		"hand_l": Vector2(-10.0, 0.0),
-		"hand_r": Vector2(24.0, 0.0),
-		"facing_override": 1,
-	})
+func animation(player: Player) -> String:
+	return "beam"
 #endregion

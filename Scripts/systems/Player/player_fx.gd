@@ -17,7 +17,8 @@ var _dash_sfx: AudioStreamPlayer
 var _walk_sfx: AudioStreamPlayer
 var _hallow_sfx: AudioStreamPlayer
 #endregion
-
+const height_p=48
+const width_p = -32;
 #region Setup
 func setup(dust_burst: CPUParticles2D, dash_trail: CPUParticles2D, run_trail: CPUParticles2D, wall_slide_dust: CPUParticles2D, hallowing_dust: CPUParticles2D, facing_provider: Callable) -> void:
 	_dust_burst = dust_burst
@@ -104,7 +105,7 @@ func set_hallowing(active: bool) -> void:
 func spawn_dust(strength: float = 1.0) -> void:
 	if _dust_burst == null:
 		return
-	_dust_burst.position = _dust_burst.get_parent().global_position + Vector2(0.0, 14.0)
+	_dust_burst.position = _dust_burst.get_parent().global_position + Vector2(0.0, height_p)
 	_dust_burst.amount = maxi(6, int(roundf(10.0 * strength)))
 	_dust_burst.initial_velocity_min = 35.0 * strength
 	_dust_burst.initial_velocity_max = 90.0 * strength
@@ -124,7 +125,7 @@ func set_run(active: bool) -> void:
 		return
 	var facing := _facing()
 	_run_trail.direction = Vector2(-float(facing), 0.2)
-	_run_trail.position = Vector2(-8.0 * float(facing), 10.0)
+	_run_trail.position = Vector2(width_p * float(facing), height_p)
 	_run_trail.emitting = active
 
 func set_wall_slide(active: bool, wall_normal_x: float = 0.0) -> void:
@@ -137,23 +138,23 @@ func set_wall_slide(active: bool, wall_normal_x: float = 0.0) -> void:
 	var n: float = wall_normal_x
 	if n == 0.0:
 		n = -float(facing)
-	_wall_slide_dust.position = Vector2(-n * 12.0, 0.0)
+	_wall_slide_dust.position = Vector2(-n * width_p, 0.0)
 	_wall_slide_dust.direction = Vector2(n * 0.3, 1.0).normalized()
 	_wall_slide_dust.emitting = true
 
 func update_positions(facing: int, wall_normal_x: float = 0.0) -> void:
 	if _dash_trail != null and _dash_trail.emitting:
 		_dash_trail.direction = Vector2(-float(facing), 0.0)
-		_dash_trail.position = Vector2(-10.0 * float(facing), 2.0)
+		_dash_trail.position = Vector2(width_p * float(facing), 2.0)
 	if _run_trail != null and _run_trail.emitting:
 		_run_trail.direction = Vector2(-float(facing), 0.2)
-		_run_trail.position = Vector2(-8.0 * float(facing), 10.0)
+		_run_trail.position = Vector2((width_p-4.0)* float(facing), height_p)
 	if _wall_slide_dust != null and _wall_slide_dust.emitting:
 		var n := wall_normal_x
 		if n == 0.0:
 			n = -float(facing)
-		_wall_slide_dust.position = Vector2(-n * 12.0, 0.0)
+		_wall_slide_dust.position = Vector2(-n * width_p, 0.0)
 	if _hallowing_dust != null and _hallowing_dust.emitting:
-		_hallowing_dust.position = Vector2(0.0, 10.0)
+		_hallowing_dust.position = Vector2(0.0, height_p)
 		_hallowing_dust.direction = Vector2(0.0, -1.0)
 #endregion
