@@ -22,7 +22,8 @@ const DEFAULT_SETTINGS := {
 				"sprint": KEY_SHIFT,
 				"interact": KEY_E,
 				"confirm": KEY_ENTER,
-				"escape": KEY_ESCAPE
+				"escape": KEY_ESCAPE,
+				"beam_skill": KEY_Q,
 			}
 		},
 		"controller": {
@@ -35,7 +36,8 @@ const DEFAULT_SETTINGS := {
 				"sprint": JOY_BUTTON_RIGHT_SHOULDER,
 				"interact": JOY_BUTTON_X,
 				"confirm": JOY_BUTTON_A,
-				"escape": JOY_BUTTON_START
+				"escape": JOY_BUTTON_START,
+				"beam_skill": JOY_BUTTON_Y,
 			}
 		}
 	}

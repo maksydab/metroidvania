@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="PlayerConfig" format=3 uid="uid://6pyiwed1rooo"]
+
+[ext_resource type="Script" uid="uid://bsrh3olxy2ka4" path="res://Scripts/systems/Player/player_config.gd" id="1_ggwqc"]
+
+[resource]
+script = ExtResource("1_ggwqc")
+walk_speed = 450.0
+run_speed = 650.0
