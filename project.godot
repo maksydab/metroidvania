@@ -42,6 +42,7 @@ folder_colors={
 Selectable="Group used by selectable UI elements"
 player=""
 Music=""
+destructive="Bodies in this group can destory destructible objects"
 
 [input]
 
@@ -318,6 +319,10 @@ abs_escape={
 "script": null
 )]
 }
+
+[layer_names]
+
+2d_render/layer_2="Particle collision"
 
 [physics]
 

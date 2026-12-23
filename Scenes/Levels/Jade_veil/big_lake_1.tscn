@@ -35,6 +35,10 @@
 [ext_resource type="Texture2D" uid="uid://ci3c75i6d3qib" path="res://Graphics/level/jade_veil/jade veil, sprites/jade_veil/moss(m)-bremy.png" id="22_gwvnm"]
 [ext_resource type="Texture2D" uid="uid://bl7wgwh3ukbah" path="res://Graphics/level/jade_veil/jade veil, sprites/jade_veil/edge11-bremy.png" id="23_3ge4v"]
 [ext_resource type="Texture2D" uid="uid://by4nr063cwq8s" path="res://Graphics/level/jade_veil/jade veil, sprites/jade_veil/longmossyrock1-bremy.png" id="24_hplbh"]
+[ext_resource type="PackedScene" uid="uid://bsiqdi55n21wh" path="res://Scenes/Prefabs/level_design/Destructible.tscn" id="28_fr7xs"]
+[ext_resource type="Texture2D" uid="uid://buyndnj50dgaw" path="res://Graphics/level/jade_veil/decorations/jade_veil-20261221T090143Z-1-001/jade_veil/crystal2_cut-bremy.png" id="30_agmal"]
+[ext_resource type="Texture2D" uid="uid://bp8n5ooe5mma1" path="res://Graphics/level/jade_veil/decorations/jade_veil-20261221T090143Z-1-001/jade_veil/crystal2-bremy.png" id="30_bam0u"]
+[ext_resource type="Texture2D" uid="uid://drl1nduyvddhr" path="res://Graphics/misc/particles/particle4.png" id="30_nlmsw"]
 [ext_resource type="Texture2D" uid="uid://dhhbkvrmmb55s" path="res://Graphics/level/jade_veil/decorations/crystal1-bremy.png" id="32_kbsrg"]
 [ext_resource type="Texture2D" uid="uid://c1wujexajc3fl" path="res://Graphics/level/jade_veil/jade veil, sprites/jade_veil/column1-bremy.png" id="33_iq0op"]
 [ext_resource type="Texture2D" uid="uid://cagbaru13ykld" path="res://Graphics/level/jade_veil/jade veil, sprites/jade_veil/bush5-bremy.png" id="34_iq0op"]
@@ -54,6 +58,9 @@ texture_region_size = Vector2i(64, 64)
 tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_jcd48")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nlmsw"]
+size = Vector2(116, 117)
 
 [sub_resource type="Curve" id="Curve_8hn6u"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9330358, 1), 0.0, 0.0, 0, 0, Vector2(0.9955358, 0.011235952), 0.0, 0.0, 0, 0]
@@ -112,6 +119,9 @@ scale_min = 2.0
 scale_max = 2.5
 color = Color(0.8117647, 1, 1, 0.05490196)
 alpha_curve = SubResource("CurveTexture_4cnqt")
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_c4hp1"]
+polygon = PackedVector2Array(995, 1040, 1284, 1201, 934, 1368, 28, 1335, -56, 1162, 55, 1012, -862, 1007, -773, 1168, -1368, 1179, -1285, 1379, -3166, 1389, -3159, 1223, -3079, 1120, -4150, 1127, -4067, 1317, -5066, 1319, -5064, 884, -4168, 575, -3647, 814, -3089, 820, -2874, 386, -2894, -1310, -1962, -1350, -1969, -325, -1552, 254, -866, 590, -159, 604, 729, 422, 1313, 416, 1959, 564, 2315, 625, 4915, -897, -5617, -3260, -8962, 2964, -3248, 3963, 5090, 2012, 4856, -851, 2307, 658, 2315, 948, 992, 1036)
 
 [node name="JadeVeil_1_BigLake" type="Node2D" unique_id=503557919]
 
@@ -2076,6 +2086,20 @@ position = Vector2(-3676, 714)
 rotation = 0.5235988
 texture = ExtResource("12_4lgvm")
 
+[node name="Destructible" parent="decor" unique_id=2114095709 instance=ExtResource("28_fr7xs")]
+position = Vector2(-1264, 1101)
+destruct_particle = ExtResource("30_nlmsw")
+ending_sprite = ExtResource("30_agmal")
+
+[node name="CollisionShape2D" parent="decor/Destructible" index="0" unique_id=1938277525]
+position = Vector2(-1, 23)
+shape = SubResource("RectangleShape2D_nlmsw")
+
+[node name="Sprite2D" parent="decor/Destructible" index="1" unique_id=585220141]
+position = Vector2(-6.0000153, 12.000015)
+scale = Vector2(0.86816406, 0.86816406)
+texture = ExtResource("30_bam0u")
+
 [node name="Foregrounds" type="Node2D" parent="decor" unique_id=416747515]
 z_index = 12
 metadata/_edit_lock_ = true
@@ -2998,6 +3022,14 @@ preprocess = 10.0
 visibility_rect = Rect2(-2250, -100, 4500, 8000)
 process_material = SubResource("ParticleProcessMaterial_c4xc5")
 
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Postprocessing" unique_id=1822425214]
+editor_description = "this node is used to calculate the particles collsions."
+visible = false
+position = Vector2(1, -3)
+occluder = SubResource("OccluderPolygon2D_c4hp1")
+occluder_light_mask = 2
+metadata/_edit_lock_ = true
+
 [node name="lights" type="Node2D" parent="." unique_id=277889494]
 metadata/_edit_lock_ = true
 
@@ -3033,6 +3065,7 @@ texture = ExtResource("38_06rkk")
 metadata/_edit_lock_ = true
 
 [node name="Benches" type="Node2D" parent="." unique_id=173756734]
+editor_description = "Node that holds all benches in the scene"
 position = Vector2(-4001, -1131)
 
 [node name="Bench" parent="Benches" unique_id=727159080 instance=ExtResource("3_wbvcy")]
@@ -3060,5 +3093,6 @@ music_path = "res://assets/music/environmental/jade_veil_A-bubblepixel.wav"
 [editable path="decor/Backgrounds/far"]
 [editable path="decor/Backgrounds/med"]
 [editable path="decor/Backgrounds/med3"]
+[editable path="decor/Destructible"]
 [editable path="decor/Foregrounds/close"]
 [editable path="decor/Foregrounds/very close"]

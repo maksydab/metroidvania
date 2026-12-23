@@ -8,37 +8,17 @@ instance uniform float blur_amount :
 	hint_range(0.0, 5.0) = 2.0;
 
 void fragment() {
-	vec2 uv = SCREEN_UV;
+	vec2 r = (exp2(blur_amount) - 1.0) * SCREEN_PIXEL_SIZE;
+	vec2 a = vec2(0.92, 0.38) * r;
+	vec2 b = vec2(-0.38, 0.92) * r;
 
-	vec4 color = textureLod(
-		SCREEN_TEXTURE,
-		uv,
-		blur_amount
-	);
-	float radius = blur_amount * 0.0015;
-	color += textureLod(
-		SCREEN_TEXTURE,
-		uv + vec2(radius, 0.0),
-		blur_amount
-	);
-	color += textureLod(
-		SCREEN_TEXTURE,
-		uv - vec2(radius, 0.0),
-		blur_amount
-	);
-	color += textureLod(
-		SCREEN_TEXTURE,
-		uv + vec2(0.0, radius),
-		blur_amount
-	);
-	color += textureLod(
-		SCREEN_TEXTURE,
-		uv - vec2(0.0, radius),
-		blur_amount
-	);
-	COLOR = color / 5.0;
+	vec4 color = textureLod(SCREEN_TEXTURE, SCREEN_UV + a, blur_amount);
+	color += textureLod(SCREEN_TEXTURE, SCREEN_UV - a, blur_amount);
+	color += textureLod(SCREEN_TEXTURE, SCREEN_UV + b, blur_amount);
+	color += textureLod(SCREEN_TEXTURE, SCREEN_UV - b, blur_amount);
+
+	COLOR = color * 0.25;
 }
-
 
 //void light() {
 //	// Called for every pixel for every light affecting the CanvasItem.

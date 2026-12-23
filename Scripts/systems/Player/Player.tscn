@@ -390,7 +390,7 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aga07"]
 size = Vector2(39, 18)
 
-[node name="Player" type="CharacterBody2D" unique_id=958394304 groups=["player"]]
+[node name="Player" type="CharacterBody2D" unique_id=958394304 groups=["destructive", "player"]]
 z_index = 1
 script = ExtResource("1_7bpgx")
 stats = SubResource("Resource_3wppj")

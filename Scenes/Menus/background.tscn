@@ -187,10 +187,18 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture2D_a17fv")
 
-[node name="bg_far" type="Node2D" parent="." unique_id=1775059238]
+[node name="bg_far" type="Control" parent="." unique_id=524588800]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
 
 [node name="crystal_particles" type="GPUParticles2D" parent="bg_far" unique_id=1918766088]
-position = Vector2(1727, 1276)
+position = Vector2(252, 789)
 rotation = -0.35591727
 amount = 100
 texture = ExtResource("1_a17fv")
@@ -201,7 +209,7 @@ trail_sections = 5
 process_material = SubResource("ParticleProcessMaterial_kek77")
 
 [node name="orb_particles" type="GPUParticles2D" parent="bg_far" unique_id=4501879]
-position = Vector2(1750, 1290)
+position = Vector2(275, 803)
 rotation = -0.35591727
 amount = 50
 texture = ExtResource("2_8vjjl")
@@ -212,7 +220,7 @@ trail_sections = 5
 process_material = SubResource("ParticleProcessMaterial_4c57u")
 
 [node name="ellipse_particles" type="GPUParticles2D" parent="bg_far" unique_id=1873527908]
-position = Vector2(1750, 1290)
+position = Vector2(275, 803)
 rotation = -0.35591727
 amount = 50
 texture = ExtResource("3_pmh33")
@@ -223,7 +231,7 @@ trail_sections = 5
 process_material = SubResource("ParticleProcessMaterial_yaehf")
 
 [node name="fragment_particles" type="GPUParticles2D" parent="bg_far" unique_id=769461153]
-position = Vector2(1719, 1272)
+position = Vector2(244, 785)
 rotation = -0.35591727
 amount = 50
 texture = ExtResource("4_gvixm")
@@ -236,16 +244,24 @@ process_material = SubResource("ParticleProcessMaterial_1u8w0")
 [node name="far_blur" parent="." unique_id=1734950868 instance=ExtResource("1_ht41h")]
 layout_mode = 1
 
-[node name="bg_mid" type="Node2D" parent="." unique_id=1818864219]
+[node name="bg_mid" type="Control" parent="." unique_id=745560049]
 modulate = Color(0.70588666, 0.7058868, 0.7058864, 1)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
 
 [node name="rocks" type="Sprite2D" parent="bg_mid" unique_id=1885543482]
-position = Vector2(824.5, 272.99997)
+position = Vector2(-392.50006, -411.00003)
 scale = Vector2(0.43603513, 0.4755859)
 texture = ExtResource("6_8vjjl")
 
 [node name="crystal_particles" type="GPUParticles2D" parent="bg_mid" unique_id=918138707]
-position = Vector2(1727, 1276)
+position = Vector2(509.99982, 592)
 rotation = -0.35591727
 amount = 100
 texture = ExtResource("1_a17fv")
@@ -256,7 +272,7 @@ trail_sections = 5
 process_material = SubResource("ParticleProcessMaterial_kek77")
 
 [node name="orb_particles" type="GPUParticles2D" parent="bg_mid" unique_id=242534934]
-position = Vector2(1750, 1290)
+position = Vector2(532.9999, 606)
 rotation = -0.35591727
 amount = 50
 texture = ExtResource("2_8vjjl")
@@ -267,7 +283,7 @@ trail_sections = 5
 process_material = SubResource("ParticleProcessMaterial_4c57u")
 
 [node name="ellipse_particles" type="GPUParticles2D" parent="bg_mid" unique_id=952378694]
-position = Vector2(1750, 1290)
+position = Vector2(532.9999, 606)
 rotation = -0.35591727
 amount = 50
 texture = ExtResource("3_pmh33")
@@ -278,7 +294,7 @@ trail_sections = 5
 process_material = SubResource("ParticleProcessMaterial_yaehf")
 
 [node name="fragment_particles" type="GPUParticles2D" parent="bg_mid" unique_id=1912576664]
-position = Vector2(1719, 1272)
+position = Vector2(501.99982, 588)
 rotation = -0.35591727
 amount = 50
 texture = ExtResource("4_gvixm")
@@ -292,14 +308,23 @@ process_material = SubResource("ParticleProcessMaterial_1u8w0")
 layout_mode = 1
 blur_strength = 1.0
 
-[node name="main_subject" type="Node2D" parent="." unique_id=118239056]
+[node name="main_subject" type="Control" parent="." unique_id=1064187787]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
 
 [node name="scissor_in_rocks" type="Sprite2D" parent="main_subject" unique_id=195176116]
-position = Vector2(928.00006, 428.99997)
+position = Vector2(-282.99994, -279.00003)
 scale = Vector2(0.58203137, 0.58203137)
 texture = ExtResource("7_pmh33")
 
 [node name="fg_particles" type="Node2D" parent="main_subject" unique_id=619577782]
+position = Vector2(-1211, -708)
 
 [node name="crystal_particles" type="GPUParticles2D" parent="main_subject/fg_particles" unique_id=2078011386]
 position = Vector2(1727, 1276)
