@@ -12,5 +12,5 @@ func enter(player: Player) -> void:
 
 #region Animation
 func animation(player: Player) -> String:
-	return "landing"
+	return "land"
 #endregion

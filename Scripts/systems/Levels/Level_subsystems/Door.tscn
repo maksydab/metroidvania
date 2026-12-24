@@ -10,3 +10,5 @@ script = ExtResource("1_lwqmr")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=678066905]
 position = Vector2(-27, 0)
 shape = SubResource("RectangleShape2D_lwqmr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -29,6 +29,8 @@ extends Resource
 @export var coyote_seconds: float = 0.10
 ## Jump buffer window before landing.
 @export var buffer_seconds: float = 0.12
+## Duration of the jump>fall transition animation.
+@export var jump_trans_seconds: float = 0.12
 #endregion
 
 #region Wall

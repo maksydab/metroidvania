@@ -47,7 +47,7 @@
 [ext_resource type="Texture2D" uid="uid://nsrp2f0lffp0" path="res://Graphics/misc/particles/particle2.png" id="38_06rkk"]
 [ext_resource type="PackedScene" uid="uid://bcxki1np5g25i" path="res://Scripts/systems/Levels/Level_subsystems/Music.tscn" id="39_6bx2x"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jcd48"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_85m57"]
 texture = ExtResource("1_of50j")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
@@ -57,7 +57,7 @@ texture_region_size = Vector2i(64, 64)
 [sub_resource type="TileSet" id="TileSet_aga07"]
 tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_jcd48")
+sources/0 = SubResource("TileSetAtlasSource_85m57")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nlmsw"]
 size = Vector2(116, 117)
@@ -66,7 +66,7 @@ size = Vector2(116, 117)
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9330358, 1), 0.0, 0.0, 0, 0, Vector2(0.9955358, 0.011235952), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_4cnqt"]
+[sub_resource type="CurveTexture" id="CurveTexture_kqy0c"]
 curve = SubResource("Curve_8hn6u")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dk0nl"]
@@ -84,7 +84,7 @@ gravity = Vector3(0, 0, 0)
 scale_min = 0.14999999
 scale_max = 0.29999998
 color = Color(0.7643357, 0.91887516, 0.864537, 0.44705883)
-alpha_curve = SubResource("CurveTexture_4cnqt")
+alpha_curve = SubResource("CurveTexture_kqy0c")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c4hp1"]
 particle_flag_disable_z = true
@@ -101,7 +101,7 @@ gravity = Vector3(0, 0, 0)
 scale_min = 0.14999999
 scale_max = 0.5
 color = Color(1, 1, 1, 0.44705883)
-alpha_curve = SubResource("CurveTexture_4cnqt")
+alpha_curve = SubResource("CurveTexture_kqy0c")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c4xc5"]
 particle_flag_disable_z = true
@@ -118,7 +118,7 @@ gravity = Vector3(0, 0, 0)
 scale_min = 2.0
 scale_max = 2.5
 color = Color(0.8117647, 1, 1, 0.05490196)
-alpha_curve = SubResource("CurveTexture_4cnqt")
+alpha_curve = SubResource("CurveTexture_kqy0c")
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_c4hp1"]
 polygon = PackedVector2Array(995, 1040, 1284, 1201, 934, 1368, 28, 1335, -56, 1162, 55, 1012, -862, 1007, -773, 1168, -1368, 1179, -1285, 1379, -3166, 1389, -3159, 1223, -3079, 1120, -4150, 1127, -4067, 1317, -5066, 1319, -5064, 884, -4168, 575, -3647, 814, -3089, 820, -2874, 386, -2894, -1310, -1962, -1350, -1969, -325, -1552, 254, -866, 590, -159, 604, 729, 422, 1313, 416, 1959, 564, 2315, 625, 4915, -897, -5617, -3260, -8962, 2964, -3248, 3963, 5090, 2012, 4856, -851, 2307, 658, 2315, 948, 992, 1036)
@@ -141,6 +141,14 @@ position = Vector2(-8995, -739)
 rotation = 1.5568327
 scale = Vector2(14.922479, 60.30181)
 door_id = 1
+destination_door_id = 1
+
+[node name="Door2" parent="Doors" unique_id=1442608439 instance=ExtResource("5_hplbh")]
+position = Vector2(-4386, 815.00006)
+rotation = 3.1367204
+scale = Vector2(2.7593827, 16.772676)
+door_id = 2
+destination_level = "res://Scenes/Levels/Jade_veil/Parkour_room_1.tscn"
 destination_door_id = 1
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=907852462]

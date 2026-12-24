@@ -19,7 +19,8 @@ func change_level(new_level: PackedScene, spawn_door_id: int) -> void:
 		if not is_instance_valid(player):
 			player = PLAYER.instantiate()
 			add_child(player)
-
+		await get_tree().process_frame
+		print("tree: ",get_tree().current_scene)
 		var spawn_points = get_tree().current_scene.get_node("Doors")
 		for spawn in spawn_points.get_children():
 			if spawn.door_id == to_door_id:

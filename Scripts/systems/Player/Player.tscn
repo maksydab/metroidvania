@@ -7,6 +7,10 @@
 [ext_resource type="Script" uid="uid://dix8ery4y3pcl" path="res://Scripts/systems/Player/sensors/ray_sensor_2d.gd" id="6_pxfvi"]
 [ext_resource type="Script" uid="uid://dhr4vd5ceilud" path="res://Scripts/systems/Player/camera_controller.gd" id="7_aga07"]
 [ext_resource type="Texture2D" uid="uid://djaexxhjjnnvt" path="res://Graphics/player/lunariawalk-palcov.png" id="7_jcd48"]
+[ext_resource type="Texture2D" uid="uid://c7gtsvbktlcg" path="res://Graphics/player/luna spritesheet fall.png" id="7_mha87"]
+[ext_resource type="Texture2D" uid="uid://bgykb3qe1bv3f" path="res://Graphics/player/luna spritesheet jump.png" id="8_mha87"]
+[ext_resource type="Texture2D" uid="uid://cnxsdw0ol4wg6" path="res://Graphics/player/luna spritesheet jump transition.png" id="9_tdu4o"]
+[ext_resource type="Texture2D" uid="uid://bcqaid1kdovsr" path="res://Graphics/player/land spritesheet luna.png" id="10_1i2ix"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_agmal"]
 radius = 25.0
@@ -36,7 +40,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [1]
+"values": [4]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -48,7 +52,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [1]
+"values": [5]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -61,6 +65,60 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_tdu4o"]
+resource_name = "fall"
+length = 0.322
+loop_mode = 1
+step = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual:hframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual:vframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visual:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_mha87")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visual:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.04788685, 0.098434076, 0.1516417, 0.2048493, 0.2580569),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
 }
 
 [sub_resource type="Animation" id="Animation_pxfvi"]
@@ -116,12 +174,173 @@ tracks/3/keys = {
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
 }
 
+[sub_resource type="Animation" id="Animation_1i2ix"]
+resource_name = "jump_dur"
+length = 0.423
+loop_mode = 1
+step = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual:hframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual:vframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visual:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("8_mha87")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visual:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.04788685, 0.10109446, 0.15430208, 0.20750968, 0.2607173, 0.31658527, 0.36979288),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_txqot"]
+resource_name = "jump_trans"
+length = 0.511
+step = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("9_tdu4o")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual:vframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visual:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visual:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.03990571, 0.09311332, 0.14100017, 0.1915474, 0.24209462, 0.29264185, 0.3405287, 0.3937363, 0.4522647),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+}
+
+[sub_resource type="Animation" id="Animation_fu8x8"]
+resource_name = "land"
+step = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual:hframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual:vframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visual:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("10_1i2ix")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visual:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.04522647, 0.1090756, 0.165, 0.226, 0.28200033, 0.3405287, 0.40171745, 0.4655666, 0.52409494, 0.5852837, 0.64381206, 0.7050008, 0.7635292, 0.8220576, 0.88058597, 0.93645394),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+}
+
 [sub_resource type="Animation" id="Animation_mha87"]
 resource_name = "run"
 
 [sub_resource type="Animation" id="Animation_5oxwp"]
 resource_name = "walk"
-length = 0.8333333
+length = 0.609
+loop_mode = 1
+step = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -153,7 +372,7 @@ tracks/2/path = NodePath("Visual:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.08372447, 0.16512325, 0.24884772, 0.33722353, 0.42327368, 0.50467247, 0.58839697, 0.67444706, 0.75584584),
+"times": PackedFloat32Array(-0.007845819, 0.049, 0.112, 0.174, 0.236, 0.301, 0.358, 0.424, 0.486, 0.551),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
@@ -174,12 +393,16 @@ tracks/3/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aga07"]
 _data = {
 &"RESET": SubResource("Animation_aga07"),
+&"fall": SubResource("Animation_tdu4o"),
 &"idle": SubResource("Animation_pxfvi"),
+&"jump_dur": SubResource("Animation_1i2ix"),
+&"jump_trans": SubResource("Animation_txqot"),
+&"land": SubResource("Animation_fu8x8"),
 &"run": SubResource("Animation_mha87"),
 &"walk": SubResource("Animation_5oxwp")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=364355628]
+[node name="Player" type="CharacterBody2D" unique_id=364355628 groups=["player"]]
 script = ExtResource("1_i2n3m")
 config = ExtResource("2_xs7rb")
 beam_unlocked = true
@@ -194,6 +417,8 @@ shape = SubResource("CapsuleShape2D_agmal")
 position = Vector2(-1.9999998, -3)
 scale = Vector2(0.573, 0.5730001)
 texture = ExtResource("3_pxfvi")
+hframes = 4
+vframes = 5
 
 [node name="Sensors" type="Node2D" parent="." unique_id=2100000002]
 script = ExtResource("5_fdolc")

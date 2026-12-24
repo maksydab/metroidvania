@@ -32,6 +32,7 @@ const ACTION_BEAM: String = "beam_skill"
 var facing: int = 1
 var land_timer: float = 0.0
 var turn_timer: float = 0.0
+var jump_trans_timer: float = 0.0
 
 var beam_timer: float = 0.0
 var beam_speed: float = 1600.0
@@ -237,6 +238,7 @@ func _physics_process(delta: float) -> void:
 
 	if was_airborne and is_on_floor() and velocity.y >= 0.0:
 		land_timer = config.land_seconds
+		jump_trans_timer = 0.0
 		wall.reset_on_land()
 		dash.reset_on_land()
 		beam_skill.reset_on_land()
@@ -258,6 +260,7 @@ func _tick_timers(delta: float) -> void:
 	
 	land_timer = maxf(0.0, land_timer - delta)
 	turn_timer = maxf(0.0, turn_timer - delta)
+	jump_trans_timer = maxf(0.0, jump_trans_timer - delta)
 	jump.tick(delta, is_on_floor(), config.coyote_seconds)
 	wall.tick(delta)
 	dash.tick(delta)
