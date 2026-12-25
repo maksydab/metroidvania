@@ -10,6 +10,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
 func interact(player:Player):
 	print("sat on bench: ",bench_id)
 	Manager.save.write(["last","room_path"], scene)

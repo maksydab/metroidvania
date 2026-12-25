@@ -32,6 +32,11 @@ extends Resource
 ## Duration of the jump>fall transition animation.
 @export var jump_trans_seconds: float = 0.12
 #endregion
+#region Air
+@export_group("Air")
+## the multiplier by which the velocity is multipled in air
+@export var air_drag: float = 0.9
+#endregion
 
 #region Wall
 @export_group("Wall")

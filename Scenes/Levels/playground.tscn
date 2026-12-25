@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bn2vsax4yjnu"]
 
 [ext_resource type="Texture2D" uid="uid://d0ny5uw26ubxf" path="res://icon.svg" id="1_0dhml"]
+[ext_resource type="PackedScene" uid="uid://chtqlxtpp3rhp" path="res://Scripts/systems/Player/Player.tscn" id="2_yhtqf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yhtqf"]
 size = Vector2(128, 128)
@@ -9,11 +10,13 @@ size = Vector2(128, 128)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=387755218]
 position = Vector2(27, 710)
-scale = Vector2(21.618107, 1.6979617)
+scale = Vector2(943.7813, 1.1274279)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1450872738]
 shape = SubResource("RectangleShape2D_yhtqf")
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1431971454]
-modulate = Color(0, 0, 0, 1)
 texture = ExtResource("1_0dhml")
+
+[node name="Player" parent="." unique_id=364355628 instance=ExtResource("2_yhtqf")]
+position = Vector2(496, 343)

@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://c1irncbhjpuns" path="res://Scripts/systems/Levels/Level_subsystems/Door.tscn" id="2_1xnaw"]
 [ext_resource type="Texture2D" uid="uid://d0ny5uw26ubxf" path="res://icon.svg" id="3_5my3w"]
 [ext_resource type="PackedScene" uid="uid://csbgg8hfd4ql0" path="res://Scenes/Prefabs/post_processing/dynamic_parallax_layer.tscn" id="4_0kcl1"]
+[ext_resource type="PackedScene" uid="uid://rqpheftd4hod" path="res://Scripts/systems/Levels/Level_subsystems/bench.tscn" id="9_htbdr"]
+[ext_resource type="PackedScene" uid="uid://dqyrk04i0l3nq" path="res://Scripts/systems/Levels/Level_subsystems/bench_sprite.tscn" id="10_pnyom"]
+[ext_resource type="PackedScene" uid="uid://vgnov6iq1a2q" path="res://Scenes/Prefabs/in_game/NPCs/Faunn/Faunn.tscn" id="11_pnyom"]
 [ext_resource type="PackedScene" uid="uid://ccwfur6djffv5" path="res://Scenes/Prefabs/post_processing/environmental/Jade_veil_base.tscn" id="40_27tm5"]
 [ext_resource type="Texture2D" uid="uid://dhfkbimh6okiu" path="res://Graphics/misc/particles/particle1.png" id="41_geasq"]
 [ext_resource type="Texture2D" uid="uid://0syt18nnh2js" path="res://Graphics/misc/particles/particle3.png" id="42_j36fp"]
@@ -277,6 +280,19 @@ position = Vector2(-583.00006, 2325)
 scale = Vector2(11.775, 11.775)
 texture = ExtResource("43_rq2r8")
 metadata/_edit_lock_ = true
+
+[node name="Bench" parent="Benches" unique_id=727159080 instance=ExtResource("9_htbdr")]
+position = Vector2(-997, 2582)
+scale = Vector2(0.946161, 0.946161)
+
+[node name="BenchSprite" parent="Benches/Bench" unique_id=659313702 instance=ExtResource("10_pnyom")]
+position = Vector2(-2.1136832, -35.934715)
+scale = Vector2(0.92164826, 0.92164826)
+scene = "res://Scenes/Levels/Jade_veil/Parkour_room_1.tscn"
+bench_id = -1
+
+[node name="Faunn" parent="Benches/Bench" unique_id=566568537 instance=ExtResource("11_pnyom")]
+position = Vector2(451.29736, -54.958984)
 
 [node name="Music" parent="." unique_id=516675177 instance=ExtResource("46_px3yg")]
 music_path = "res://assets/music/environmental/jade_veil_A-bubblepixel.wav"

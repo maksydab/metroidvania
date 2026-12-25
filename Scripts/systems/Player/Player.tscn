@@ -14,7 +14,7 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_agmal"]
 radius = 25.0
-height = 104.0
+height = 132.0
 
 [sub_resource type="Animation" id="Animation_aga07"]
 length = 0.001
@@ -414,8 +414,7 @@ position = Vector2(-3, 8)
 shape = SubResource("CapsuleShape2D_agmal")
 
 [node name="Visual" type="Sprite2D" parent="." unique_id=2097778530]
-position = Vector2(-1.9999998, -3)
-scale = Vector2(0.573, 0.5730001)
+scale = Vector2(0.6745, 0.67450005)
 texture = ExtResource("3_pxfvi")
 hframes = 4
 vframes = 5
@@ -530,3 +529,6 @@ metadata/_custom_type_script = "uid://dhr4vd5ceilud"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1936454289]
 libraries/ = SubResource("AnimationLibrary_aga07")
+
+[node name="NPC_UI" type="CanvasLayer" parent="." unique_id=1056225810]
+layer = 2

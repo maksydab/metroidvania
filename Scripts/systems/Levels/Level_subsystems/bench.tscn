@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dw3oo3d12fs6k" path="res://Scripts/systems/Levels/Level_subsystems/Interactable.gd" id="1_iluwd"]
 [ext_resource type="Theme" uid="uid://h46qe4f5emwh" path="res://assets/misc/theme.tres" id="2_6r2yl"]
 [ext_resource type="Texture2D" uid="uid://blt4lwiu0gfa7" path="res://Graphics/misc/UI/arrow_placeholder.png" id="3_tdsje"]
+[ext_resource type="Script" uid="uid://bywhlci32bxp3" path="res://Scripts/systems/Translation/Label.gd" id="4_2r0oq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tdsje"]
 size = Vector2(164, 91.5)
@@ -11,17 +12,20 @@ size = Vector2(164, 91.5)
 script = ExtResource("1_iluwd")
 text = NodePath("Label")
 anim = Array[Texture2D]([ExtResource("3_tdsje")])
+text_contents = "rest"
 metadata/_custom_type_script = "uid://dw3oo3d12fs6k"
 
-[node name="Label" type="Label" parent="." unique_id=1337062790]
+[node name="Label" type="Label" parent="." unique_id=888164555]
 offset_left = -33.0
 offset_top = -166.0
-offset_right = 33.08696
-offset_bottom = -128.0
+offset_right = 36.0
+offset_bottom = -123.0
 theme = ExtResource("2_6r2yl")
 theme_override_font_sizes/font_size = 31
 text = "Rest"
 horizontal_alignment = 1
+script = ExtResource("4_2r0oq")
+metadata/_custom_type_script = "uid://bywhlci32bxp3"
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1948941607]
 position = Vector2(-0.99999905, -118)

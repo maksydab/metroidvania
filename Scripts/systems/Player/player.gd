@@ -244,8 +244,8 @@ func _physics_process(delta: float) -> void:
 		beam_skill.reset_on_land()
 		jump.reset_on_land()
 		# If still sprinting on landing, restart the dash cycle.
-		if dash.run_active and Manager.inputs.is_pressed(ACTION_RUN) and dash_unlocked:
-			dash.run_dash_consumed = false
+		#if dash.run_active and Manager.inputs.is_pressed(ACTION_RUN) and dash_unlocked:
+		#	dash.run_dash_consumed = false
 
 	sensors_node.set_facing(facing)
 	fx.update_positions(facing, sensor.wall_normal_x())
@@ -451,3 +451,6 @@ func _process(delta: float) -> void:
 	if buried and config != null:
 		buried_ratio = clampf(hallowing.buried_timer / config.hallowing_buried_max_seconds, 0.0, 1.0)
 #endregion
+func show_UI(ui:PackedScene):
+	var newui = ui.instantiate()
+	

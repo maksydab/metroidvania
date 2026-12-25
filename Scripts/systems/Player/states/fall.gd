@@ -12,6 +12,7 @@ func enter(player: Player) -> void:
 func physics_update(player: Player, delta: float) -> void:
 	player.fx.set_dash(false)
 	player.fx.set_wall_slide(false)
+
 	super.physics_update(player, delta)
 #endregion
 
