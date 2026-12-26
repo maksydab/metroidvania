@@ -7,6 +7,8 @@ var destiny_text=""
 var cur_index = 0;
 var time_since_place = 0;
 func set_text():
+	if Manager.translate.lang == "arabic":
+		content.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	destiny_text=Manager.translate.get_translation(dialogs_keys[cur_dialog],dialogs[cur_dialog])
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

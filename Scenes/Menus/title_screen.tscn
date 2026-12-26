@@ -7,7 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://datl15mq5h2yv" path="res://Scripts/systems/UI/components/button/button.tscn" id="3_o1bum"]
 [ext_resource type="PackedScene" uid="uid://bllcto72dokta" path="res://Scripts/systems/UI/components/save_choose/save_choose.tscn" id="5_uo7yt"]
 [ext_resource type="PackedScene" uid="uid://bjlefb8wc14fb" path="res://Scripts/systems/UI/components/Key_choice/key_choice.tscn" id="6_qrrr1"]
+[ext_resource type="Theme" uid="uid://3jopc2dnfmkj" path="res://assets/misc/small_letter.tres" id="7_6a4bo"]
+[ext_resource type="Script" uid="uid://bywhlci32bxp3" path="res://Scripts/systems/Translation/Label.gd" id="8_u16dj"]
 [ext_resource type="PackedScene" uid="uid://bcxki1np5g25i" path="res://Scripts/systems/Levels/Level_subsystems/Music.tscn" id="8_wqk6i"]
+[ext_resource type="PackedScene" uid="uid://diyyj1p43nlvh" path="res://Scripts/systems/UI/components/Choice/Choice.tscn" id="9_rga2t"]
 
 [node name="Title Screen" type="Control" unique_id=1027097092]
 layout_mode = 3
@@ -123,6 +126,49 @@ save_slot = 2
 layout_mode = 2
 save_slot = 3
 
+[node name="Game" type="VBoxContainer" parent="." unique_id=614073168]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 171.0
+offset_right = -1.0
+offset_bottom = -169.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="HBoxContainer" parent="Game" unique_id=1107702818]
+layout_mode = 2
+alignment = 1
+
+[node name="TransLabel" type="Label" parent="Game/Control" unique_id=432567423]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme = ExtResource("7_6a4bo")
+theme_type_variation = &"HeaderMedium"
+text = "Language:"
+script = ExtResource("8_u16dj")
+metadata/_custom_type_script = "uid://bywhlci32bxp3"
+
+[node name="Selectable2" parent="Game/Control" unique_id=1952350151 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+
+[node name="Choice" parent="Game/Control/Selectable2" unique_id=1353212103 groups=["Selectable"] instance=ExtResource("9_rga2t")]
+layout_mode = 1
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -43.0
+offset_top = -11.5
+offset_right = 43.0
+offset_bottom = 11.5
+grow_vertical = 2
+choices_keys = Array[String](["english", "spanish", "arabic", "polish"])
+choices_content = Array[String](["English", "Spanish", "Arabic", "Polish"])
+is_lang_switch = true
+
 [node name="settings" type="VBoxContainer" parent="." unique_id=107977560]
 visible = false
 layout_mode = 1
@@ -134,11 +180,12 @@ offset_bottom = -159.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Selectable" parent="settings" unique_id=780218704 instance=ExtResource("2_ry43i")]
-custom_minimum_size = Vector2(117.675, 48)
+[node name="Selectable4" parent="settings" unique_id=2091055374 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(67.84, 48)
 layout_mode = 2
+numrows = 4
 
-[node name="Controller" parent="settings/Selectable" unique_id=202610393 instance=ExtResource("3_o1bum")]
+[node name="Game" parent="settings/Selectable4" unique_id=1594324727 instance=ExtResource("3_o1bum")]
 layout_mode = 1
 anchors_preset = 8
 anchor_top = 0.5
@@ -148,12 +195,13 @@ offset_top = -16.5
 offset_right = 102.0
 offset_bottom = 16.5
 grow_vertical = 2
-text = "Controller"
+text = "Game"
 
 [node name="Selectable2" parent="settings" unique_id=2104983165 instance=ExtResource("2_ry43i")]
-custom_minimum_size = Vector2(112.365, 48)
+custom_minimum_size = Vector2(115.365, 48)
 layout_mode = 2
 row = 1
+numrows = 4
 
 [node name="keyboard" parent="settings/Selectable2" unique_id=485749019 instance=ExtResource("3_o1bum")]
 layout_mode = 1
@@ -167,10 +215,29 @@ offset_bottom = 16.5
 grow_vertical = 2
 text = "Keyboard"
 
-[node name="Selectable3" parent="settings" unique_id=2063439359 instance=ExtResource("2_ry43i")]
-custom_minimum_size = Vector2(112.365, 48)
+[node name="Selectable" parent="settings" unique_id=780218704 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(142.755, 48)
 layout_mode = 2
 row = 2
+numrows = 4
+
+[node name="Controller" parent="settings/Selectable" unique_id=202610393 instance=ExtResource("3_o1bum")]
+layout_mode = 1
+anchors_preset = 8
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -102.0
+offset_top = -16.5
+offset_right = 102.0
+offset_bottom = 16.5
+grow_vertical = 2
+text = "Controller"
+
+[node name="Selectable3" parent="settings" unique_id=2063439359 instance=ExtResource("2_ry43i")]
+custom_minimum_size = Vector2(70, 48)
+layout_mode = 2
+row = 3
+numrows = 4
 
 [node name="Audio" parent="settings/Selectable3" unique_id=866384714 instance=ExtResource("3_o1bum")]
 layout_mode = 1
@@ -457,5 +524,6 @@ music_path = "res://assets/music/starfall-naydrak.mp3"
 
 [connection signal="pressed" from="main/Selectable/play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="main/Selectable2/Settings" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="settings/Selectable/Controller" to="." method="_on_controller_pressed"]
+[connection signal="pressed" from="settings/Selectable4/Game" to="." method="_on_game_pressed"]
 [connection signal="pressed" from="settings/Selectable2/keyboard" to="." method="_on_keyboard_pressed"]
+[connection signal="pressed" from="settings/Selectable/Controller" to="." method="_on_controller_pressed"]

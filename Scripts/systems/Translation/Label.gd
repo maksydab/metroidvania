@@ -1,10 +1,16 @@
 @tool
 extends Label
 class_name TransLabel
-
-var lasttrans = ""
-func _process(dt):
-	if text != lasttrans:
-		lasttrans=text
-		text=Manager.translate.get_translation(text,text)
-		
+@export var translate: bool = true
+var lasttrans: String = ""
+var lastlang:String = ""
+func _process(_dt):
+	if not translate:
+		return
+	if Engine.is_editor_hint():
+		return
+	if text != lasttrans or lastlang != Manager.translate.lang:
+		lasttrans = text
+		await get_tree().process_frame
+		text = Manager.translate.get_translation(lasttrans, lasttrans)
+		lastlang = Manager.translate.lang

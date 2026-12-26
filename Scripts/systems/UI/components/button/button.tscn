@@ -3,13 +3,13 @@
 [ext_resource type="Theme" uid="uid://h46qe4f5emwh" path="res://assets/misc/theme.tres" id="1_ett76"]
 [ext_resource type="Script" uid="uid://dhmbb34wy3ufm" path="res://Scripts/systems/UI/components/button/button.gd" id="2_hv5oi"]
 
-[node name="Button" type="Label" unique_id=1965329110 groups=["Selectable"]]
+[node name="Button" type="Label" unique_id=370197542 groups=["Selectable"]]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -29.5
-offset_right = 29.5
-offset_bottom = 22.0
+offset_left = -39.0
+offset_right = 39.0
+offset_bottom = 33.0
 grow_horizontal = 2
 theme = ExtResource("1_ett76")
 theme_type_variation = &"HeaderMedium"
@@ -17,3 +17,4 @@ text = "Empty"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("2_hv5oi")
+metadata/_custom_type_script = "uid://bywhlci32bxp3"

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://diyyj1p43nlvh"]
+
+[ext_resource type="Script" uid="uid://ufy0odsqvfb6" path="res://Scripts/systems/UI/components/Choice/choice.gd" id="1_18jwx"]
+[ext_resource type="Theme" uid="uid://h46qe4f5emwh" path="res://assets/misc/theme.tres" id="1_anp61"]
+
+[node name="Choice" type="Label" unique_id=1353212103]
+custom_minimum_size = Vector2(86, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -81.0
+offset_right = 82.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme = ExtResource("1_anp61")
+theme_type_variation = &"HeaderMedium"
+script = ExtResource("1_18jwx")
+key = "lang"
+metadata/_custom_type_script = "uid://bywhlci32bxp3"

@@ -5,6 +5,7 @@ var lang = "english"
 var translations: Dictionary = {}
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	lang = Manager.settings.get_setting("lang","english")
 	load_translations()
 
 func _process(delta: float) -> void:
@@ -15,11 +16,12 @@ func get_translation(key: String, def: String = "Error") -> String:
 		return val
 	return def
 func change_lang(lange:String):
+	print("changed lang to ",lange)
 	Manager.settings.set_setting("lang",lange)
 	lang=lange
 	load_translations()
 func load_translations():
-	var file = FileAccess.open("res://assets/translations/english/main.csv", FileAccess.READ)
+	var file = FileAccess.open("res://assets/translations/"+lang+"/main.csv", FileAccess.READ)
 
 	if file == null:
 		return

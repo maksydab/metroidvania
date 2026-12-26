@@ -21,8 +21,8 @@ var mouse_active := false
 var input_cooldown := 0.15
 var input_timer := 0.0
 
-
-
+func play_sfx():
+	$sfx.play()
 func select():
 	if is_selected:
 		return

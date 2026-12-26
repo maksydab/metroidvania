@@ -1,6 +1,6 @@
 extends Node
 
-@onready var panels = [$main, $choose_save, $settings, $Controller_change, $keyboard_change]
+@onready var panels = [$main, $choose_save, $settings, $Controller_change, $keyboard_change,$Game]
 var parent_map: Dictionary = {}
 var current: Node = null
 
@@ -11,6 +11,7 @@ func _ready() -> void:
 		$settings: $main,
 		$Controller_change: $settings,
 		$keyboard_change: $settings,
+		$Game:$settings
 	}
 	hideall()
 	goto($main)
@@ -56,4 +57,9 @@ func _on_controller_pressed() -> void:
 
 func _on_keyboard_pressed() -> void:
 	goto_deferred($keyboard_change)
+	get_viewport().set_input_as_handled()
+
+
+func _on_game_pressed() -> void:
+	goto_deferred($Game)
 	get_viewport().set_input_as_handled()
