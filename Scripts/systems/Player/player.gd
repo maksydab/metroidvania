@@ -70,7 +70,7 @@ var motor := PlayerMotor.new()
 var jump_logic := PlayerJumpLogic.new()
 var state_selector := PlayerStateSelector.new()
 var input := PlayerInputFrame.new()
-
+var old_ui;
 #endregion
 
 #region Lifecycle
@@ -451,6 +451,10 @@ func _process(delta: float) -> void:
 	if buried and config != null:
 		buried_ratio = clampf(hallowing.buried_timer / config.hallowing_buried_max_seconds, 0.0, 1.0)
 #endregion
-func show_UI(ui:PackedScene):
+func show_UI(ui: PackedScene):
 	var newui = ui.instantiate()
+	$NPC_UI.add_child(newui)
+	if old_ui != null:
+		old_ui.queue_free()
+	old_ui = newui
 	

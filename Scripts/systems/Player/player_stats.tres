@@ -14,5 +14,5 @@ buffer_seconds = 0.4
 land_seconds = 0.25
 beam_speed = 2500.0
 beam_initial_duration_seconds = 0.1
-dash_seconds = 0.08
-dash_speed = 2250.0
+dash_seconds = 0.18
+dash_speed = 1800.0
