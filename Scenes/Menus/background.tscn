@@ -319,7 +319,7 @@ grow_horizontal = 0
 grow_vertical = 0
 
 [node name="scissor_in_rocks" type="Sprite2D" parent="main_subject" unique_id=195176116]
-position = Vector2(-282.99994, -279.00003)
+position = Vector2(-267, -244)
 scale = Vector2(0.58203137, 0.58203137)
 texture = ExtResource("7_pmh33")
 

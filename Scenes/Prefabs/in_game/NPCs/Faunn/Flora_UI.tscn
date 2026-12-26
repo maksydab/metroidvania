@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bgct6hxh4mcs2"]
+
+[ext_resource type="PackedScene" uid="uid://c0og485wkjbmn" path="res://Scripts/systems/UI/components/dialog/dialog.tscn" id="1_him30"]
+
+[node name="FloraUI" type="Control" unique_id=1365287103]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dialog" parent="." unique_id=1729025145 instance=ExtResource("1_him30")]
+layout_mode = 1
+offset_left = 152.0
+offset_top = 4.0
+offset_right = -162.0
+offset_bottom = -359.0
+dialogs_keys = Array[String](["Flora_dialog_1", "Flora_dialog_2"])
+dialogs = Array[String](["Hello there traveller, what do you seek in such distant land?", "Well i wish you pleasant road."])

@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://vgnov6iq1a2q"]
+
+[ext_resource type="Script" uid="uid://dw3oo3d12fs6k" path="res://Scripts/systems/Levels/Level_subsystems/Interactable.gd" id="1_bbfdl"]
+[ext_resource type="Texture2D" uid="uid://blt4lwiu0gfa7" path="res://Graphics/misc/UI/arrow_placeholder.png" id="2_bq8w4"]
+[ext_resource type="Theme" uid="uid://3jopc2dnfmkj" path="res://assets/misc/small_letter.tres" id="3_bq8w4"]
+[ext_resource type="Script" uid="uid://bywhlci32bxp3" path="res://Scripts/systems/Translation/Label.gd" id="3_k6wly"]
+[ext_resource type="Texture2D" uid="uid://d0ny5uw26ubxf" path="res://icon.svg" id="4_shg3w"]
+[ext_resource type="Script" uid="uid://cqpab7fpi4q26" path="res://Scripts/systems/Levels/Level_subsystems/NPC.gd" id="5_hc3b4"]
+[ext_resource type="PackedScene" uid="uid://bgct6hxh4mcs2" path="res://Scenes/Prefabs/in_game/NPCs/Faunn/Flora_UI.tscn" id="6_hd671"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4olcu"]
+size = Vector2(131, 127)
+
+[node name="Faunn" type="Area2D" unique_id=613865213 node_paths=PackedStringArray("text")]
+script = ExtResource("1_bbfdl")
+text = NodePath("Label")
+anim = Array[Texture2D]([ExtResource("2_bq8w4")])
+text_contents = "interact"
+
+[node name="Label" type="Label" parent="." unique_id=2130870680]
+offset_left = -31.0
+offset_top = -60.0
+offset_right = 31.0
+offset_bottom = -37.0
+theme = ExtResource("3_bq8w4")
+text = "Interact"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_k6wly")
+metadata/_custom_type_script = "uid://bywhlci32bxp3"
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=746287055]
+position = Vector2(0, -26)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=677803447]
+position = Vector2(-2, 51)
+texture = ExtResource("4_shg3w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=241043756]
+position = Vector2(-1.5, 53.5)
+shape = SubResource("RectangleShape2D_4olcu")
+
+[node name="Logic" type="Node2D" parent="." unique_id=1760788209]
+script = ExtResource("5_hc3b4")
+UI = ExtResource("6_hd671")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://csbgg8hfd4ql0" path="res://Scenes/Prefabs/post_processing/dynamic_parallax_layer.tscn" id="4_0kcl1"]
 [ext_resource type="PackedScene" uid="uid://rqpheftd4hod" path="res://Scripts/systems/Levels/Level_subsystems/bench.tscn" id="9_htbdr"]
 [ext_resource type="PackedScene" uid="uid://dqyrk04i0l3nq" path="res://Scripts/systems/Levels/Level_subsystems/bench_sprite.tscn" id="10_pnyom"]
-[ext_resource type="PackedScene" uid="uid://vgnov6iq1a2q" path="res://Scenes/Prefabs/in_game/NPCs/Faunn/Faunn.tscn" id="11_pnyom"]
+[ext_resource type="PackedScene" uid="uid://vgnov6iq1a2q" path="res://Scenes/Prefabs/in_game/NPCs/Faunn/Flora.tscn" id="11_pnyom"]
 [ext_resource type="PackedScene" uid="uid://ccwfur6djffv5" path="res://Scenes/Prefabs/post_processing/environmental/Jade_veil_base.tscn" id="40_27tm5"]
 [ext_resource type="Texture2D" uid="uid://dhfkbimh6okiu" path="res://Graphics/misc/particles/particle1.png" id="41_geasq"]
 [ext_resource type="Texture2D" uid="uid://0syt18nnh2js" path="res://Graphics/misc/particles/particle3.png" id="42_j36fp"]

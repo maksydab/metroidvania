@@ -52,7 +52,7 @@ var _normal_shape_size := Vector2(28, 30)
 var _normal_collision_pos := Vector2.ZERO
 var _hallowing_shape: RectangleShape2D
 
-
+var input_locked: bool = false
 var jump := PlayerRuntime.Jump.new()
 var wall := PlayerRuntime.Wall.new()
 var dash := PlayerRuntime.Dash.new()
@@ -121,6 +121,8 @@ func _ensure_input_actions() -> void:
 		InputMap.action_add_event(ACTION_BEAM, ev)
 
 func _read_input() -> PlayerInputFrame:
+	if input_locked:
+		return PlayerInputFrame.new()
 	var inputs := Manager.inputs
 	
 	var dir_pressed: int = 0
@@ -141,6 +143,11 @@ func _read_input() -> PlayerInputFrame:
 
 #region Physics & State Orchestration
 func _physics_process(delta: float) -> void:
+	if input_locked:
+		input = PlayerInputFrame.new()
+		velocity.x = 0.0
+		return
+
 	input = _read_input()
 
 	var run_held := Manager.inputs.is_pressed(ACTION_RUN) and dash_unlocked
@@ -149,6 +156,7 @@ func _physics_process(delta: float) -> void:
 		dash.run_dash_consumed = false
 	if run_held:
 		dash.run_active = true
+		
 	else:
 		dash.run_active = false
 
@@ -440,7 +448,11 @@ func can_stand_at(global_pos: Vector2) -> bool:
 #endregion
 #region Visual Update
 func _process(delta: float) -> void:
-	
+	if input_locked:
+		input = PlayerInputFrame.new()
+		velocity.x = 0.0
+		return
+
 	anim_clock += delta
 	
 	var anim: String = sm.current_state.animation(self) if sm.current_state != null else "idle"
@@ -451,10 +463,14 @@ func _process(delta: float) -> void:
 	if buried and config != null:
 		buried_ratio = clampf(hallowing.buried_timer / config.hallowing_buried_max_seconds, 0.0, 1.0)
 #endregion
+func lock_input() -> void:
+	input_locked = true
+func unlock_input() -> void:
+	input_locked = false
 func show_UI(ui: PackedScene):
 	var newui = ui.instantiate()
 	$NPC_UI.add_child(newui)
 	if old_ui != null:
 		old_ui.queue_free()
 	old_ui = newui
-	
+	lock_input()

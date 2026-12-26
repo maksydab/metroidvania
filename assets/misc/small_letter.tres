@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://3jopc2dnfmkj"]
+
+[ext_resource type="FontFile" uid="uid://c5csp8runcn1i" path="res://assets/fonts/Cardo/Cardo-Regular.ttf" id="1_skqiv"]
+
+[resource]
+default_font = ExtResource("1_skqiv")

@@ -624,6 +624,7 @@ _data = {
 }
 
 [node name="Player" type="CharacterBody2D" unique_id=364355628 groups=["player"]]
+z_index = 1
 script = ExtResource("1_i2n3m")
 config = ExtResource("2_xs7rb")
 beam_unlocked = true
@@ -635,6 +636,7 @@ position = Vector2(-3, 8)
 shape = SubResource("CapsuleShape2D_agmal")
 
 [node name="Visual" type="Sprite2D" parent="." unique_id=2097778530]
+z_index = 1
 scale = Vector2(0.6745, 0.67450005)
 texture = ExtResource("3_pxfvi")
 hframes = 4
@@ -750,3 +752,5 @@ metadata/_custom_type_script = "uid://dhr4vd5ceilud"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1936454289]
 libraries/ = SubResource("AnimationLibrary_aga07")
+
+[node name="NPC_UI" type="CanvasLayer" parent="." unique_id=20297452]
