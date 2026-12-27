@@ -28,7 +28,7 @@ func enter(player: Player) -> void:
 
 	if absf(player.velocity.x) < player.config.dash_speed:
 		player.velocity.x = dir * player.config.dash_speed
-
+	
 	player.fx.set_wall_slide(false)
 	player.fx.set_run(false)
 	player.fx.play_dash()
@@ -44,7 +44,7 @@ func exit(player: Player) -> void:
 #region Physics
 func physics_update(player: Player, delta: float) -> void:
 	transition_timer = maxf(transition_timer - delta, 0.0)
-
+	player.velocity.y = 0
 	if player.is_on_floor():
 		player.motor.apply_ground_movement(delta)
 	else:

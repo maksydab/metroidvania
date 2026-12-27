@@ -4,13 +4,11 @@
 
 [resource]
 script = ExtResource("1_ggwqc")
-walk_speed = 350.0
-run_speed = 650.0
-gravity = 2500.0
-max_fall = 1200.0
-jump_velocity = 1050.0
+walk_speed = 430.0
+run_speed = 786.0
+jump_velocity_multiplier = 2.1
+gravity_multiplier = 1.7
 jump_cut = 0.1
-buffer_seconds = 0.4
 land_seconds = 0.25
 beam_speed = 2500.0
 beam_initial_duration_seconds = 0.1

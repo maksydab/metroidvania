@@ -1,19 +1,26 @@
+
 @tool
 extends Label
 class_name TransLabel
+
 @export var translate: bool = true
+
 var lasttrans: String = ""
-var lastlang:String = ""
-var og_text:String
+var lastlang: String = ""
+var og_text: String = ""
+var updating_translation: bool = false
 func _ready():
-	og_text = text;
+	og_text = text
+	lasttrans = text
 func _process(_dt):
-	if not translate:
+	if Engine.is_editor_hint() or not translate:
 		return
-	if Engine.is_editor_hint():
-		return
-	if text != lasttrans or lastlang != Manager.translate.lang:
-		lasttrans = og_text
-		await get_tree().process_frame
-		text = Manager.translate.get_translation(lasttrans, lasttrans)
+	if not updating_translation and text != lasttrans:
+		og_text = text
+		lasttrans = text
+	if lastlang != Manager.translate.lang or text != lasttrans:
+		updating_translation = true
+		text = Manager.translate.get_translation(og_text, og_text)
+		lasttrans = text
 		lastlang = Manager.translate.lang
+		updating_translation = false

@@ -22,7 +22,12 @@ extends Resource
 ## Maximum falling speed.
 @export var max_fall: float = 950.0
 ## Initial upward jump velocity.
+## Initial upward jump velocity.
 @export var jump_velocity: float = 620.0
+## Jump initial velocity multiplier (b in v = b*v0-a*g*t).
+@export var jump_velocity_multiplier: float = 1.0
+## Gravity multiplier (a in v = b*v0-a*g*t).
+@export var gravity_multiplier: float = 1.0
 ## Jump cut multiplier when releasing jump early (0-1).
 @export var jump_cut: float = 0.45
 ## Coyote time window after leaving the ground.

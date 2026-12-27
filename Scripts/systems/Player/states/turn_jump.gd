@@ -3,6 +3,9 @@ extends AirborneState
 
 #region Lifecycle
 func enter(player: Player) -> void:
+	if not player.high_jump_unlocked:
+		player.sm.transition_to(&"jump")
+		return
 	if player.is_on_wall() and not player.is_on_floor():
 		player.wall.jump_count += 1
 	var dir: int = player.jump.high_dir

@@ -16,7 +16,7 @@ const ACTION_BEAM: String = "beam_skill"
 @export var beam_unlocked: bool = false
 @export var hallowing_unlocked: bool = false
 @export var dash_unlocked: bool = false
-
+@export var high_jump_unlocked: bool = false
 @onready var visual: Sprite2D = $Visual
 @onready var sensors_node: PlayerSensors = $Sensors
 @onready var dust_burst: CPUParticles2D = $DustBurst
@@ -111,7 +111,6 @@ func _ready() -> void:
 	}, &"idle")
 
 #endregion
-
 #region Input
 func _ensure_input_actions() -> void:
 	if not InputMap.has_action(ACTION_BEAM):
@@ -168,7 +167,7 @@ func _physics_process(delta: float) -> void:
 		beam_skill.pressed = false
 	if input.jump_pressed:
 		beam_skill.consumed = false
-
+	
 	if skill_pressed and sm.current_name != &"beam" and is_on_floor() and sm.current_name != &"hallowing_buried" and sm.current_name != &"hallowing_bury_enter":
 		if hallowing_unlocked:
 			sm.transition_to(&"hallowing_bury_enter")
@@ -337,7 +336,7 @@ func _convert_beam_bounce_to_midpoint_jump(normal: Vector2) -> void:
 	beam_convert_wall_jump = true
 	beam_prediction_pending = false
 	var t_apex: float = config.beam_wall_jump_apex_seconds if config != null else 0.7
-	var gravity: float = config.gravity if config != null else 1900.0
+	var gravity: float = (config.gravity * config.gravity_multiplier) if config != null else 1900.0
 	var a := beam_wall_xs[0]
 	var b := beam_wall_xs[1]
 	var left_x := minf(a, b)

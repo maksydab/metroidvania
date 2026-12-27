@@ -24,19 +24,26 @@ func get_run_speed() -> float:
 func apply_ground_movement(delta: float) -> void:
 	var input_dir: float = p.input.axis
 	var sprint_held := Manager.inputs.is_pressed(p.ACTION_RUN) and p.dash_unlocked
+	var dashing: bool = p.dash.timer > 0.0
 	if is_zero_approx(input_dir):
 		if sprint_held:
 			input_dir = float(p.facing)
 		else:
 			p.dash.run_active = false
-			p.velocity.x = move_toward(p.velocity.x, 0.0, p.config.friction_ground * delta)
+			if dashing:
+				p.velocity.x = move_toward(p.velocity.x, 0.0, p.config.friction_ground * delta)
+			else:
+				p.velocity.x = 0.0
 			return
 	elif sprint_held:
 		p.dash.run_active = true
-	var speed: float = get_run_speed() if (p.dash.run_active or sprint_held) else p.config.walk_speed
+	var is_running: bool = p.dash.run_active or sprint_held
+	if not is_running and not dashing and not is_zero_approx(p.velocity.x):
+		if signf(input_dir) != signf(p.velocity.x):
+			p.velocity.x = 0.0
+	var speed: float = get_run_speed() if is_running else p.config.walk_speed
 	var target_speed: float = input_dir * speed
 	p.velocity.x = move_toward(p.velocity.x, target_speed, p.config.accel_ground * delta)
-
 func apply_air_movement(delta: float) -> void:
 	if p.beam_midpoint_timer > 0.0:
 		return
@@ -50,14 +57,14 @@ func apply_air_movement(delta: float) -> void:
 
 func apply_gravity(delta: float) -> void:
 	if not p.is_on_floor():
-		p.velocity.y = minf(p.velocity.y + p.config.gravity * delta, p.config.max_fall)
-
+		var g: float = p.config.gravity * p.config.gravity_multiplier
+		p.velocity.y = minf(p.velocity.y + g * delta, p.config.max_fall)
 #endregion
 
 #region Jump
 func start_jump(is_high: bool, dir: int) -> void:
 	if not p.jump.impulse_active:
-		p.velocity.y = -p.config.jump_velocity
+		p.velocity.y = -p.config.jump_velocity * p.config.jump_velocity_multiplier
 		p.jump.impulse_active = true
 		p.fx.play_jump()
 	p.jump.buffer = 0.0
@@ -75,7 +82,7 @@ func start_jump(is_high: bool, dir: int) -> void:
 		p.jump.turn_jump_timer = p.config.turn_jump_seconds
 		p.fx.spawn_dust(0.9)
 	else:
-		p.jump.decision_pending = true
+		p.jump.decision_pending = p.high_jump_unlocked
 		p.jump.decision_timer = maxf(p.current_jump_decision_window(), 0.12)
 		p.jump.decision_base_facing = p.facing
 		p.jump.turn_jump_timer = 0.0
@@ -108,17 +115,18 @@ func simulate_high_jump_velocity_from_start(dir: int, elapsed: float, start_vx: 
 	var dt := 1.0 / 60.0
 	var t := 0.0
 	var vx := start_vx
-	var vy := -p.config.jump_velocity
+	var vy := -p.config.jump_velocity * p.config.jump_velocity_multiplier
 	var target_speed := float(dir) * p.config.turn_jump_h_speed
+	var base_gravity: float = p.config.gravity * p.config.gravity_multiplier
 	var steps := int(ceil(maxf(elapsed, 0.0) / dt))
 	for i in range(steps):
 		var step := minf(dt, elapsed - t)
 		if step <= 0.0:
 			break
 		vx = move_toward(vx, target_speed, p.config.turn_jump_accel * step)
-		var g := p.config.gravity
+		var g := base_gravity
 		if vy < 0.0:
-			g = p.config.gravity * p.config.jump_high_gravity_scale
+			g = base_gravity * p.config.jump_high_gravity_scale
 		vy = minf(vy + g * step, p.config.max_fall)
 		t += step
 	return Vector2(vx, vy)
@@ -132,12 +140,11 @@ func apply_jump_air_movement(delta: float) -> void:
 
 func apply_jump_gravity(delta: float) -> void:
 	if not p.is_on_floor():
-		var g: float = p.config.gravity
+		var g: float = p.config.gravity * p.config.gravity_multiplier
 		if p.jump.high and p.velocity.y < 0.0:
-			g = p.config.gravity * p.config.jump_high_gravity_scale
+			g *= p.config.jump_high_gravity_scale
 		p.velocity.y = minf(p.velocity.y + g * delta, p.config.max_fall)
 		_cap_high_jump_ceiling()
-
 func _cap_high_jump_ceiling() -> void:
 	var should_cap := (p.jump.high or p.beam_midpoint_timer > 0.0) and p.velocity.y < 0.0
 	if not should_cap:

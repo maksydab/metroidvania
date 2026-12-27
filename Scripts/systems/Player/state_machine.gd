@@ -48,5 +48,5 @@ func _update_turn_jump_permission(state_name: StringName) -> void:
 	var st: PlatformerState = states.get(state_name)
 	if st == null:
 		return
-	player.can_turn_jump = st is GroundedState
+	player.can_turn_jump = st is GroundedState and player.high_jump_unlocked
 #endregion
