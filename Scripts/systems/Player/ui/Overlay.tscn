@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://duxgf6lkyoqd2"]
+
+[ext_resource type="Script" uid="uid://c4oeka44gcgqm" path="res://Scripts/systems/Player/ui/overlay.gd" id="1_1j1rv"]
+[ext_resource type="Texture2D" uid="uid://d3qlyeeiogp0v" path="res://Graphics/misc/UI/in_game_UI/Mask_full.png" id="2_ldaf2"]
+[ext_resource type="Texture2D" uid="uid://daa3e0f15mjg" path="res://Graphics/misc/UI/in_game_UI/Mask_slot.png" id="3_iyugk"]
+
+[node name="Overlay" type="Control" unique_id=2041763198]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1j1rv")
+front_mask = ExtResource("2_ldaf2")
+back_mask = ExtResource("3_iyugk")
+
+[node name="health" type="Control" parent="." unique_id=656612497]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="health_back_cont" type="HBoxContainer" parent="health" unique_id=1790909116]
+custom_maximum_size = Vector2(-1, 86)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 75.0
+offset_top = 30.0
+offset_right = 975.0
+offset_bottom = -628.0
+grow_vertical = 2
+
+[node name="health_front_cont" type="HBoxContainer" parent="health" unique_id=904845682]
+custom_maximum_size = Vector2(-1, 86)
+layout_mode = 0
+offset_left = 75.0
+offset_top = 30.0
+offset_right = 75.0
+offset_bottom = 72.0
+grow_vertical = 2

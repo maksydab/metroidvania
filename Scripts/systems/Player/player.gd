@@ -1,5 +1,6 @@
 class_name Player
-extends CharacterBody2D
+extends Entity
+
 
 #region Constants
 const ACTION_LEFT: String = "move_left"
@@ -33,7 +34,8 @@ var facing: int = 1
 var land_timer: float = 0.0
 var turn_timer: float = 0.0
 var jump_trans_timer: float = 0.0
-
+var last_safe_position: Vector2 = Vector2.ZERO
+var _has_safe_position: bool = false
 var beam_timer: float = 0.0
 var beam_speed: float = 1600.0
 var beam_predicted_next_wall_bounce: bool = false
@@ -87,7 +89,8 @@ func _ready() -> void:
 	sensor.setup(self, sensors_node)
 	motor.setup(self)
 	jump_logic.setup(self)
-	
+	max_health = Manager.save.read(["player","max_health"],5.0)
+	health = max_health
 	sm.init(self, {
 		&"idle": IdleState.new(),
 		&"walk": WalkState.new(),
@@ -259,7 +262,9 @@ func _physics_process(delta: float) -> void:
 
 	if sensor.should_wall_kick():
 		sm.transition_to(&"wall_kick")
-
+	if is_on_floor() and sm.current_name != &"beam":
+		last_safe_position = global_position
+		_has_safe_position = true
 	state_selector.update(self)
 
 
@@ -473,3 +478,51 @@ func show_UI(ui: PackedScene):
 		old_ui.queue_free()
 	old_ui = newui
 	lock_input()
+
+func _on_damage_col_area_entered(area: Area2D) -> void:
+	print("enterecd",area)
+	_handle_damage(area)
+
+func _on_damage_col_body_entered(body: Node2D) -> void:
+	_handle_damage(body)
+
+func _handle_damage(source: Node) -> void:
+	if input_locked or source == null:
+		return
+	if source.is_in_group("env_damage"):
+		_apply_damage_knockback(source)
+		await get_tree().create_timer(0.2).timeout
+		_respawn_at_safe()
+	elif source.is_in_group("damage"):
+		_apply_damage_knockback(source)
+
+func _apply_damage_knockback(source: Node) -> void:
+	health = maxf(0.0, health - 1.0)
+	if health <= 0.0:
+		_respawn_at_safe()
+		return
+	var src_pos: Vector2 = global_position
+	if source is Node2D:
+		src_pos = (source as Node2D).global_position
+	var dir := signf(global_position.x - src_pos.x)
+	if dir == 0.0:
+		dir = float(-facing)
+	velocity.x = dir * 250.0
+	velocity.y = -300.0
+	if is_on_floor():
+		sm.transition_to(&"jump")
+
+func _respawn_at_safe() -> void:
+	print("respawning",_has_safe_position,last_safe_position)
+	if _has_safe_position:
+		print("respawned at ",last_safe_position)
+		global_position = last_safe_position
+	velocity = Vector2.ZERO
+	jump.reset_on_land()
+	dash.reset_on_land()
+	wall.reset_on_land()
+	beam_skill.reset_on_land()
+	beam_wall_xs.clear()
+	beam_bounce_count = 0
+	beam_prediction_pending = false
+	sm.transition_to(&"idle")

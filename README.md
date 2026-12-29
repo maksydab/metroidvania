@@ -47,3 +47,9 @@ go to `docs` for more info
 ## What this is
 This is a rewrite of an hk fangame that i was working on for quiet some time, this time i put more thought into the design of the systems so that development later down the line isn't a horrible horrible pain.
 The game plans to be a lot more with areas npcs and so on, but currently i could only get done so much. This version is currently only the groundworks for the far bigger game this plans to be.
+## Canvas layers
+Canvas layers 1-9 are reserved for in game world stuff like decor and so on
+Canvas layers 10-19 are reserved for in game all time overlays - like health
+Canvas layers 20-29 are reserved for occasional stuff like npc dialog
+Canvas layer 30 is reserved for inventory
+canvas layer 32 is reserved for escape menu

@@ -113,18 +113,29 @@ alignment = 1
 
 [node name="save_choose" parent="choose_save" unique_id=1515235622 instance=ExtResource("5_uo7yt")]
 layout_mode = 2
+p_col = 3
+numrows = 1
+numcols = 4
 
 [node name="save_choose2" parent="choose_save" unique_id=1718283241 instance=ExtResource("5_uo7yt")]
 layout_mode = 2
 save_slot = 1
+p_col = 2
+numrows = 1
+numcols = 4
 
 [node name="save_choose3" parent="choose_save" unique_id=572555277 instance=ExtResource("5_uo7yt")]
 layout_mode = 2
 save_slot = 2
+p_col = 1
+numrows = 1
+numcols = 4
 
 [node name="save_choose4" parent="choose_save" unique_id=1846288455 instance=ExtResource("5_uo7yt")]
 layout_mode = 2
 save_slot = 3
+numrows = 1
+numcols = 4
 
 [node name="Game" type="VBoxContainer" parent="." unique_id=614073168]
 visible = false
