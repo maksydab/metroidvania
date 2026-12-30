@@ -10,23 +10,27 @@ var _run_trail: CPUParticles2D
 var _wall_slide_dust: CPUParticles2D
 var _hallowing_dust: CPUParticles2D
 var _facing_provider: Callable
-
+var _beam_burst:GPUParticles2D
 var _jump_sfx: AudioStreamPlayer
 var _land_sfx: AudioStreamPlayer
 var _dash_sfx: AudioStreamPlayer
 var _walk_sfx: AudioStreamPlayer
 var _hallow_sfx: AudioStreamPlayer
 #endregion
+
 const height_p=48
 const width_p = -32;
+
 #region Setup
-func setup(dust_burst: CPUParticles2D, dash_trail: CPUParticles2D, run_trail: CPUParticles2D, wall_slide_dust: CPUParticles2D, hallowing_dust: CPUParticles2D, facing_provider: Callable) -> void:
+
+func setup(dust_burst: CPUParticles2D, dash_trail: CPUParticles2D, run_trail: CPUParticles2D, wall_slide_dust: CPUParticles2D, hallowing_dust: CPUParticles2D, beamBurst:GPUParticles2D, facing_provider: Callable) -> void:
 	_dust_burst = dust_burst
 	_dash_trail = dash_trail
 	_run_trail = run_trail
 	_wall_slide_dust = wall_slide_dust
 	_hallowing_dust = hallowing_dust
 	_facing_provider = facing_provider
+	_beam_burst = beamBurst
 	_setup_sfx()
 
 #endregion
@@ -157,4 +161,11 @@ func update_positions(facing: int, wall_normal_x: float = 0.0) -> void:
 	if _hallowing_dust != null and _hallowing_dust.emitting:
 		_hallowing_dust.position = Vector2(0.0, height_p)
 		_hallowing_dust.direction = Vector2(0.0, -1.0)
+	if _beam_burst != null:
+		_beam_burst.position.x = width_p * float(facing) 
+		_beam_burst.rotation = 45*float(facing) 
+func beam_burst():
+	_beam_burst.emitting=true
+	
+	
 #endregion

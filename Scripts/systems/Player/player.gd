@@ -24,9 +24,10 @@ const ACTION_BEAM: String = "beam_skill"
 @onready var dash_trail: CPUParticles2D = $DashTrail
 @onready var run_trail: CPUParticles2D = $RunTrail
 @onready var wall_slide_dust: CPUParticles2D = $WallSlideDust
+@onready var beam_burst:GPUParticles2D = $BeamBurst
 @onready var hallowing_dust: CPUParticles2D = $HallowingDust
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
-
+@onready var sprite_material: ShaderMaterial = $Visual.material as ShaderMaterial
 #endregion
 
 #region Runtime State
@@ -83,7 +84,7 @@ func _ready() -> void:
 		config = PlayerConfig.new()
 	
 	_setup_collision_shapes()
-	fx.setup(dust_burst, dash_trail, run_trail, wall_slide_dust, hallowing_dust, func() -> int: return facing)
+	fx.setup(dust_burst, dash_trail, run_trail, wall_slide_dust, hallowing_dust,beam_burst, func() -> int: return facing)
 	sensors_node.configure(config, self)
 	sensors_node.set_facing(facing)
 	sensor.setup(self, sensors_node)

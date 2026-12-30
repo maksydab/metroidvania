@@ -5,6 +5,7 @@ extends PlatformerState
 
 #region Lifecycle
 func enter(player: Player) -> void:
+	player.sprite_material.set_shader_parameter("enabled_abbr",true)
 	player.beam_timer = player.config.beam_initial_duration_seconds
 	player.visual.modulate = Color(3.0, 3.0, 3.0, 1.0)
 	player.beam_skill.air_once = true
@@ -22,6 +23,7 @@ func enter(player: Player) -> void:
 	player.fx.set_run(false)
 	player.fx.set_walk(false)
 	player.fx.set_wall_slide(false)
+	player.fx.beam_burst()
 	player.floor_snap_length = 0.0
 	var angle := deg_to_rad(player.config.beam_angle_degrees)
 	var dir := Vector2(cos(angle) * float(player.facing), -sin(angle)).normalized()
@@ -29,6 +31,7 @@ func enter(player: Player) -> void:
 	print("[beam] enter facing=", player.facing, " vel=", player.velocity, " pos=", player.global_position)
 
 func exit(player: Player) -> void:
+	player.sprite_material.set_shader_parameter("enabled_abbr",false)
 	player.visual.modulate = Color(1.0, 1.0, 1.0, 1.0)
 	print("[beam] exit vel=", player.velocity, " pos=", player.global_position)
 	# Lose speed quickly but gradually after beam ends (unless converted to wall jump).
@@ -53,4 +56,5 @@ func physics_update(player: Player, delta: float) -> void:
 #region Animation
 func animation(player: Player) -> String:
 	return "beam"
+
 #endregion
