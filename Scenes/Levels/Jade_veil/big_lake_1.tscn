@@ -191,7 +191,7 @@ position = Vector2(-4386, 815.00006)
 rotation = 3.1367204
 scale = Vector2(2.7593827, 16.772676)
 door_id = 2
-destination_level = "res://Scenes/Levels/Jade_veil/Parkour_room_1.tscn"
+destination_level = "res://Scenes/Levels/room_2_tscn.tscn"
 destination_door_id = 1
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=907852462]
@@ -2194,21 +2194,21 @@ texture = ExtResource("8_aq54n")
 
 [node name="Bush7Bremy69" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=409513250]
 modulate = Color(0.05713474, 0.45119876, 0.5394669, 1)
-position = Vector2(-1939.0002, 1541.0002)
+position = Vector2(-1936, 1574)
 rotation = -0.62983704
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("8_aq54n")
 
 [node name="Bush7Bremy70" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1840183844]
 modulate = Color(0.05713474, 0.45119876, 0.5394669, 1)
-position = Vector2(-2561, 1592)
+position = Vector2(-2572, 1556.0002)
 rotation = -0.62983704
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("8_aq54n")
 
 [node name="Bush7Bremy71" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=1505866378]
 modulate = Color(0.05713474, 0.45119876, 0.5394669, 1)
-position = Vector2(-3047.9998, 1498.9999)
+position = Vector2(-3071, 1498.0001)
 rotation = -0.62983704
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("8_aq54n")
@@ -2443,7 +2443,7 @@ texture = ExtResource("8_eys4j")
 
 [node name="Mosscurve1Bremy2" type="Sprite2D" parent="decor/Foregrounds/stationary" unique_id=728664670]
 modulate = Color(0, 0, 0, 1)
-position = Vector2(-3006, 1315)
+position = Vector2(-3002.9998, 1398)
 scale = Vector2(1.44, 1.44)
 texture = ExtResource("9_gnqll")
 
@@ -2976,7 +2976,7 @@ rotation = -0.4559319
 texture = ExtResource("32_kbsrg")
 
 [node name="Sprite2D3" type="Sprite2D" parent="decor/Foregrounds/close/blur_group" index="14" unique_id=1682484597]
-position = Vector2(-2787.9026, 1992.0251)
+position = Vector2(-2624.6218, 2026.5476)
 rotation = -0.09592351
 texture = ExtResource("14_hplbh")
 
@@ -2986,7 +2986,7 @@ rotation = -0.09592351
 texture = ExtResource("33_iq0op")
 
 [node name="Sprite2D5" type="Sprite2D" parent="decor/Foregrounds/close/blur_group" index="16" unique_id=1716367187]
-position = Vector2(-1922.0479, 1399.5493)
+position = Vector2(-1896.856, 1487.2545)
 rotation = -0.09592351
 texture = ExtResource("33_iq0op")
 
